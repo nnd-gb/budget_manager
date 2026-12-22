@@ -1,4 +1,4 @@
-<h1 align="center">FinPilot</h1>
+<h1 align="center">Budget_manager : FinPilot</h1>
 
 <p align="center">
   <a href="#français">Français</a> · <a href="#english">English</a>
