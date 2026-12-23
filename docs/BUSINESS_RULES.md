@@ -1,0 +1,37 @@
+# Règles de gestion
+
+Les montants entiers sont exprimés en centimes sauf XAF et XOF (francs). Le compte d'une entrée est crédité, celui d'une dépense débité. Un transfert a une source et une destination distinctes. Les deux écritures sont les projections d'une seule ligne. Un retrait inverse le trajet et réduit l'enveloppe. Une opération en attente ne participe jamais au réalisé.
+
+La date bancaire commande l'historique, le mois choisi commande le budget. Le report cumule les ouvertures incluses et les mouvements antérieurs selon leur mois d'imputation afin de ne pas recompter la paie anticipée. Le rapprochement avec le solde bancaire peut donc comporter un décalage. Le reste à vivre est le revenu net de dépenses avant épargne. Le reste à dépenser ajoute le report et retire l'épargne nette.
+
+Une dette est comprise dans les dépenses. Seul le versement hors intérêts réduit le capital. Un remboursement reçu réduit les dépenses. Le couple conserve les montants communs dans une colonne distincte.
+
+## Journal et compte
+
+| Type v1 | Banque | Réalisation mensuelle |
+|---|---|---|
+| 0 Dépense | − montant | Dépenses + montant |
+| 1 Revenu | + montant | Revenus + montant |
+| 2 Transfert | − source, + destination | Neutre, sauf objectif associé qui augmente l'épargne |
+| 3 Épargne ou investissement | − source, + destination | Épargne + montant |
+| 4 Remboursement de dette | − montant | Dépense totale, capital réduit du montant hors intérêts |
+| 5 Remboursement reçu | + montant | Dépenses − montant |
+| 6 Retrait d'épargne | − livret, + destination | Épargne − montant |
+
+Le solde est nul avant l'ouverture puis vaut ouverture + mouvements validés jusqu'au minimum entre aujourd'hui et la fin du mois choisi. Le prévisionnel par compte ajoute les attentes jusqu'au mois choisi et les restes de plans qui désignent ce compte, y compris les crédits des objectifs liés. Les rappels libres et mensualités de dettes non planifiées ne changent pas le budget.
+
+## Plan, calendrier et synthèse
+
+- Une prévision est identifiée par type, catégorie et éventuel objectif. Pour le mois demandé, retenir le début le plus récent parmi les plans applicables (fin incluse). Une exception ponctuelle expire dès le mois suivant. Une prévision globale d'épargne est réduite du montant des prévisions ciblées, avec un minimum de zéro. Les versements ciblés sont exclus du réalisé global résiduel.
+- Reste à enregistrer par ligne = max(0, prévu − réalisé − attentes). Les échéances au jour 31 sont ramenées au dernier jour valide. Un remboursement déjà saisi dans le mois masque le rappel de la dette. Un rappel manuel reste informatif.
+- Dépenses à venir = somme des max(0, prévu − réalisé) des dépenses. Les attentes déjà prévues ne sont pas déduites une seconde fois. Une attente hors plan est visible dans les comptes. Projection de fin de mois = reste à dépenser − dépenses à venir. Cette projection reste budgétaire et ignore revenus et épargne à venir.
+- Reste sur revenus = revenus − dépenses nettes − épargne nette. Écart = réel − prévu. Taux d'épargne = épargne nette / revenus. Les moyennes annuelles divisent les flux par douze, y compris les mois sans activité. Les stocks de dette et de solde ne sont pas additionnés.
+- Les montants communs sont répartis selon la clé du profil, arrondis à l'unité monétaire minimale pour la première personne. La seconde reçoit la différence exacte. L'attribution utilise le titulaire du compte source, y compris pour un versement vers un livret.
+
+## Objectifs et dettes
+
+Le cumul d'objectif vaut initial + versements − retraits à date réelle. Progression = cumul / cible. Reste = max(0, cible − cumul). La moyenne répartit les versements nets cumulés depuis le début entre les mois budgétaires à solde d'épargne positif. Le rythme requis divise le reste par les mois entiers encore disponibles, au moins un, avec arrondi supérieur. Projection = cumul + moyenne × mois entiers restants. Cette adaptation actualise le rythme au lieu de repartir de la date initiale. Un investissement suit des versements, sans valorisation boursière.
+
+Le capital remboursé vaut capital déjà payé + somme des paiements hors intérêts. Le capital restant est le capital initial diminué du capital remboursé. L'estimation simple des intérêts vaut capital restant × taux annuel en pourcentage × mois entiers restants / 1 200, arrondie à l'unité minimale. Aucun tableau d'amortissement contractuel n'est déduit.
+
+Un changement de devise de même précision conserve les chiffres après confirmation. Les changements entre francs entiers et devises en centimes sont bloqués en présence de montants.

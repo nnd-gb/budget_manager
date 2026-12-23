@@ -1,0 +1,7 @@
+# Audit de départ
+
+Le dépôt cible ne contient initialement que son README. Les sources voisines restent intactes. Les trois README et les cinq documents de référence décrivent Vue global 3.5.48, un journal en centimes et deux espaces localStorage. La relecture du classeur s'appuie sur le rapport Analyse-Template-Budget-Planner, ses 23 feuilles et ses références. Les 3 571 fonctions encapsulées et les résultats de QUERY ne permettent pas une validation par recalcul Excel.
+
+Le lancement local dans Edge montre l'accueil asymétrique avec solde à gauche et trois tendances sous le portrait. index.html rassemble navigation, neuf vues et dialogue. app.js mélange les calculs, les mutations et la persistance. model.js définit les types 0 à 6, les démos et l'import v1. Les filtres appliquent le mois budgétaire même aux comptes. La courbe suppose que toutes les ouvertures sont antérieures au suivi. Le remboursement amortit aussi les intérêts. Les plans n'ont pas de fin. Le cache de sw.js réclame grain.png absent. Le manifeste ne propose que le PNG 512. Les icônes Lucide, les licences et les polices locales sont réutilisables.
+
+Les deux bocaux verticaux (JPEG et Voyage, 736 × 1104, brun) conviennent à un détail. Voyage2 (1536 × 1024) réunit Paris au couchant, bocal et guide à gauche du bocal. Voyage3 supprime le guide. Ambre et portrait.webp (1536 × 1024) montrent le buste à halo or sur anthracite. Choix du WebP existant et de Voyage2 converti en WebP. Les points de rupture de la référence sont conservés avec contrôles de débordement.

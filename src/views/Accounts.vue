@@ -1,0 +1,42 @@
+<script setup lang="ts">
+import { useUI } from "../composables/ui";
+const { page, edit, listFor, short, money, dateLimit, accounts, total, db } = useUI();
+</script>
+<template>
+  <section v-if="page === 2" class="stack">
+    <div class="panel summary">
+      <div>
+        Solde au {{ short(dateLimit) }}
+        <strong>{{ money(total) }}</strong>
+      </div>
+      <button class="outline" @click="edit('tx', null, { kind: 2 })">
+        <Icon name="ArrowLeftRight"></Icon>
+        Transfert
+      </button>
+    </div>
+    <div class="two">
+      <article v-for="a of accounts" class="panel">
+        <div class="head">
+          <h2>{{ a.name }} {{ a.archived ? "· Archivé" : "" }}</h2>
+          <button class="circle" aria-label="Modifier le compte" @click="edit('accounts', a)">
+            <Icon name="Pencil"></Icon>
+          </button>
+        </div>
+        <p>{{ a.bank }}</p>
+        <strong>{{ money(a.balance) }}</strong>
+        <p>
+          Solde initial au {{ a.begin || db.start }} · {{ money(a.start) }}
+          <br />
+          En attente · {{ money(a.pending) }}<br />Prévision avec attentes et plans liés ·
+          {{ money(a.balance + a.pending + a.upcoming) }}<br />{{
+            a.exclude ? "Hors report" : "Inclus dans le report"
+          }}
+        </p>
+        <button class="text bottom" @click="listFor({ account: a.id, all: true })">
+          Voir les transactions
+        </button>
+      </article>
+    </div>
+    <p v-if="!accounts.length">Ajoute un premier compte pour enregistrer tes opérations.</p>
+  </section>
+</template>
