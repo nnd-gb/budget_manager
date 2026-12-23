@@ -117,11 +117,16 @@ try {
   await save();
   await page.reload();
   await page.waitForSelector("text=Test musique");
+  const beforeTransfer = await page.locator(".hero .amount").innerText();
+  assert.equal(await page.getByText("Livret A", { exact: false }).count(), 0);
   await click(".hero .outline");
   await field("Montant").fill("23,95");
   await field("Libellé").fill("Transfert test");
   await field("Affecter aussi").selectOption({ index: 1 });
   await save();
+  assert.equal(await page.getByText("Transfert test").count(), 0);
+  assert.notEqual(await page.locator(".hero .amount").innerText(), beforeTransfer);
+  await page.goto(base + "#/transactions");
   await page.getByText("Transfert test", { exact: false }).first().click();
   await field("Montant").fill("25");
   await save();
@@ -130,7 +135,9 @@ try {
   await click("dialog .danger");
   await page.locator("dialog").waitFor({ state: "hidden" });
   assert.equal(await page.getByText("Transfert test").count(), 0);
+  await page.goto(base + "#/");
   const demoAmount = await page.locator(".hero .amount").innerText();
+  assert.equal(demoAmount, beforeTransfer);
   await click(".welcome .learn");
   const forward = () => click(".planner .primary");
   await page.locator(".practice-name input").fill("Test fictif");
@@ -195,7 +202,7 @@ try {
   await click(".practice input[type=checkbox]");
   assert.match(await page.locator(".bank-total").innerText(), /480/);
   await advance();
-  assert.match(await page.locator(".bank-total").innerText(), /480/);
+  assert.match(await page.locator(".bank-total").innerText(), /380/);
   assert.match(await page.locator(".sample").innerText(), /380/);
   await click(".tabs button:last-child");
   await page.getByRole("searchbox").fill("salaire");
@@ -273,16 +280,48 @@ try {
   await click("dialog .setup .primary");
   await page.locator("dialog input[type=radio]").last().check();
   await save();
-  await page.waitForSelector("text=Hors report");
+  await page.waitForSelector("text=Hors solde disponible");
   await page.locator("article").filter({ hasText: "Réserve" }).getByLabel("Modifier le compte").click();
   await field("Solde initial").fill("80");
   await save();
+  assert.match(
+    await page.locator("article").filter({ hasText: "Réserve" }).locator("strong").innerText(),
+    /80/,
+  );
+  assert.match(await page.locator(".summary strong").innerText(), /420/);
+  await page.goto(base + "#/epargne");
+  assert.match(await page.locator(".voyage .amount").innerText(), /^0,/);
+  await page.goto(base + "#/comptes");
+  await page.locator("article").filter({ hasText: "Réserve" }).getByLabel("Modifier le compte").click();
+  await field("Garder ce solde de côté").uncheck();
+  await save();
+  assert.match(await page.locator(".summary strong").innerText(), /500/);
+  await page.goto(base + "#/epargne");
+  await click(".voyage .primary");
+  await field("Nom").fill("Voyage test");
+  await field("Déjà épargné").fill("25");
+  await field("Objectif (").fill("300");
+  await field("Compte d’épargne lié").selectOption({ label: "Réserve" });
+  await save();
+  assert.match(await page.locator(".voyage .amount").innerText(), /^25,/);
   await page.goto(base + "#/");
+  await page.reload();
+  await page.waitForSelector(".hero .amount");
+  assert.equal(await page.getByText("Réserve").count(), 0);
+  assert.match(
+    await page
+      .locator(".panel")
+      .filter({ hasText: "Évolution du solde" })
+      .locator(".row small")
+      .last()
+      .innerText(),
+    /420/,
+  );
   await page.waitForSelector(".amount");
-  assert.match(await page.locator(".hero .amount").innerText(), /500/);
+  assert.match(await page.locator(".hero .amount").innerText(), /420/);
   await click(".welcome .later");
   assert.equal(await page.locator(".welcome").count(), 0);
-  assert.match(await page.locator(".hero .amount").innerText(), /500/);
+  assert.match(await page.locator(".hero .amount").innerText(), /420/);
   await page.goto(base + "#/budget");
   await page.getByText("Initialiser mon budget", { exact: true }).click();
   await forward();
@@ -354,7 +393,7 @@ try {
   if (midMonth) await page.getByText("Revenir au mois en cours").click();
   await page.goto(base + "#/");
   await page.waitForSelector(".amount");
-  assert.match(await page.locator(".hero .amount").innerText(), /500/);
+  assert.match(await page.locator(".hero .amount").innerText(), /420/);
   console.log("Tutoriel, recherche, initialisation obligatoire et modification vérifiés");
   await page.reload();
   await page.waitForSelector("text=Courant test");

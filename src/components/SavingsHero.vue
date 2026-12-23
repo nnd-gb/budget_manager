@@ -30,11 +30,12 @@ const target = computed(() => sum(db.value.goals, (g) => g.target));
       <div class="amount" :class="{ long: amount[0].length > 7 }">
         {{ amount[0] }}<span v-if="amount[1]">,{{ amount[1] }}</span>
       </div>
-      <p v-if="target">sur un objectif de <b>{{ money(target) }}</b></p>
+      <p v-if="target">
+        sur un objectif de <b>{{ money(target) }}</b>
+      </p>
+      <small class="scope">Montants affectés aux objectifs uniquement.</small>
       <div class="ctas">
-        <button class="primary" @click="edit('goals')">
-          <Icon name="Plus" />Nouvel objectif
-        </button>
+        <button class="primary" @click="edit('goals')"><Icon name="Plus" />Nouvel objectif</button>
         <button v-if="db.goals.length" class="outline" @click="edit('tx', null, { kind: 3 })">
           <Icon name="PiggyBank" />Verser
         </button>
@@ -52,7 +53,8 @@ const target = computed(() => sum(db.value.goals, (g) => g.target));
   top: 50%;
   transform: translateY(-50%);
   right: -5%;
-  mask-image: radial-gradient(ellipse 50% 55% at 50% 50%, black 47%, #000b 70%, transparent 98%),
+  mask-image:
+    radial-gradient(ellipse 50% 55% at 50% 50%, black 47%, #000b 70%, transparent 98%),
     linear-gradient(transparent, black 16%, black 82%, transparent);
   mask-composite: intersect;
 }
@@ -81,6 +83,19 @@ const target = computed(() => sum(db.value.goals, (g) => g.target));
   font-weight: 500;
   color: var(--ink);
 }
+.voyage .scope {
+  display: block;
+  max-width: 28ch;
+  margin-top: 6px;
+  line-height: 1.35;
+  text-shadow: 0 1px 5px #000;
+}
+@media (max-width: 560px) {
+  .voyage .scope {
+    max-width: 54%;
+    font-size: 13px;
+  }
+}
 .voyage .intro {
   min-width: 0;
 }
@@ -90,7 +105,8 @@ const target = computed(() => sum(db.value.goals, (g) => g.target));
 @media (max-width: 960px) {
   .voyage .portrait {
     width: 73%;
-    mask-image: linear-gradient(90deg, transparent 6%, black 49%, black 80%, transparent),
+    mask-image:
+      linear-gradient(90deg, transparent 6%, black 49%, black 80%, transparent),
       linear-gradient(transparent, black 17%, black 81%, transparent);
   }
 }
@@ -99,7 +115,8 @@ const target = computed(() => sum(db.value.goals, (g) => g.target));
     width: 100%;
     height: 100%;
     object-position: 28% center;
-    mask-image: linear-gradient(90deg, transparent 5%, #0002 38%, black 69%, black 90%, transparent),
+    mask-image:
+      linear-gradient(90deg, transparent 5%, #0002 38%, black 69%, black 90%, transparent),
       linear-gradient(transparent, black 24%, black 70%, transparent);
   }
   .voyage h1 {

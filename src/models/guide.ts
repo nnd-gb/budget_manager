@@ -36,7 +36,7 @@ export const topics = [
         page: 2,
         steps: [
           "Dans Comptes, utilise le crayon. Tu peux modifier le nom, la date, le solde initial et le report. Corriger le solde initial recalcule tout l’historique.",
-          "Pour arrêter d’utiliser le compte, coche « Archiver ce compte ». Son historique et son solde restent dans les totaux. La suppression est bloquée si un autre élément l’utilise.",
+          "Pour arrêter d’utiliser le compte, coche « Archiver ce compte ». L’archivage conserve son historique et ne change pas sa participation au solde disponible. La suppression est bloquée si un autre élément l’utilise.",
         ],
       },
       {
@@ -182,7 +182,7 @@ export const topics = [
         page: 0,
         steps: [
           "Sur l’accueil, clique sur Transfert. Sélectionne le compte débité puis le compte crédité. Pour un virement interne ordinaire, laisse l’objectif vide.",
-          "Pour épargner, associe l’objectif au même transfert. Avec 100 € vers le livret, le courant baisse de 100 €, le livret et l’objectif gagnent 100 €. Le solde total reste identique.",
+          "Pour épargner, associe l’objectif au même transfert. Avec 100 € vers le livret, le courant baisse de 100 €, le livret et l’objectif gagnent 100 €. Le solde disponible baisse de 100 €, sans créer de dépense.",
           "Pour reprendre de l’épargne, ouvre Épargne → Retirer et saisis un montant positif. Vérifie que le livret est débité et le courant crédité.",
         ],
       },
@@ -202,11 +202,20 @@ export const topics = [
     icon: "ShieldCheck",
     articles: [
       {
+        q: "Où sont mes livrets et mes réserves ?",
+        page: 2,
+        steps: [
+          "L’accueil affiche les comptes disponibles. Dans Comptes, tu peux toujours consulter chaque solde, y compris les réserves.",
+          "Pour mettre un compte de côté, utilise le crayon puis coche « Garder ce solde de côté ». Décoche cette option pour le réintégrer.",
+          "Un compte lié à un objectif dans Épargne reste hors du solde disponible tant que le lien existe. Épargne additionne seulement les montants affectés aux projets. Le journal complet reste accessible dans Transactions.",
+        ],
+      },
+      {
         q: "Pourquoi mon solde diffère-t-il du reste à dépenser ?",
         page: 0,
         steps: [
-          "Le solde total réunit les comptes à la date réelle, y compris les livrets. Le report reprend les soldes inclus au départ du mois budgétaire.",
-          "Le reste à vivre correspond aux revenus moins les dépenses nettes. Le reste à dépenser y ajoute le report et retire l’épargne nette.",
+          "Le solde disponible additionne les comptes utilisables à la date réelle, hors réserves et comptes liés aux objectifs d’épargne. Le report reprend les soldes inclus au départ du mois budgétaire.",
+          "Le reste à vivre correspond aux revenus moins les dépenses nettes. Le reste à dépenser tient compte du report et des virements vers ou depuis les comptes mis de côté.",
           "La fin de mois estimée retire ensuite les dépenses prévues encore à payer. Vérifie aussi les attentes sans prévision dans Comptes.",
         ],
       },

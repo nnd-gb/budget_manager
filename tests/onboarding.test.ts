@@ -8,7 +8,7 @@ import { today, now } from "../src/utils/date";
 
 it("distingue le solde de départ, le budget prévu, le paiement en attente et le débit", () => {
   const stages = [1, 2, 3, 4, 5].map((i) => validate(exercise(i, 50000, 2000)));
-  expect(stages.map((b) => summary(b, now).balance)).toEqual([50000, 50000, 50000, 48000, 48000]);
+  expect(stages.map((b) => summary(b, now).balance)).toEqual([50000, 50000, 50000, 48000, 38000]);
   expect(plansFor(stages[2], now)[0]).toMatchObject({ value: 8000, used: 0, pending: 2000 });
   expect(plansFor(stages[3], now)[0]).toMatchObject({ used: 2000, pending: 0, remaining: 6000 });
   const b = stages[4];

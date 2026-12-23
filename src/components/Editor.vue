@@ -125,8 +125,12 @@ const choices = [
               </select></label
             >
             <label class="check"
-              ><input type="checkbox" v-model="form.exclude" />Garder le solde de côté (hors report
-              budgétaire)</label
+              ><input type="checkbox" v-model="form.exclude" />Garder ce solde de côté (hors accueil et
+              solde disponible)</label
+            >
+            <small v-if="db.goals.some((g) => g.account === form.id)"
+              >Ce compte est lié à un objectif. Son solde reste hors de l’accueil tant que ce lien existe,
+              même si tu décoches la case.</small
             >
             <label v-if="form.id" class="check"
               ><input type="checkbox" v-model="form.archived" />Archiver ce compte</label
@@ -151,12 +155,16 @@ const choices = [
           <template v-if="kind === 'goals'"
             ><label class="check"><input type="checkbox" v-model="form.investment" />Investissement</label
             ><label
-              >Compte lié<select v-model="form.account">
+              >Compte d’épargne lié<select v-model="form.account">
                 <option value="">Aucun</option>
                 <option v-for="a of active" :value="a.id">{{ a.name }}</option>
               </select></label
-            ></template
-          >
+            >
+            <small v-if="form.account"
+              >Tout le solde de ce compte sera exclu de l’accueil et du solde disponible. Choisis un compte
+              dédié à l’épargne.</small
+            >
+          </template>
           <template v-if="kind === 'debts'"
             ><label>Capital déjà remboursé<input inputmode="decimal" required v-model="form.start" /></label
             ><label>Taux annuel (%)<input type="number" step="0.001" min="0" v-model="form.rate" /></label

@@ -184,8 +184,10 @@ function selectName() {
           <option value="">À lier plus tard</option>
           <option v-for="a of active" :value="a.id" :disabled="a.id === line.account">
             {{ a.name }}{{ book.couple ? " · " + holder(book, a.owner) : "" }}
-          </option>
-        </select></label
+          </option></select
+        ><small v-if="line.destination"
+          >Tout le solde de ce compte sera exclu de l’accueil et du solde disponible.</small
+        ></label
       >
       <label class="check"><input type="checkbox" v-model="line.investment" />Investissement</label>
     </div>

@@ -4,11 +4,12 @@ import type { Account, Book } from "../models/book";
 import { holder } from "../models/profile";
 import { useUI } from "../composables/ui";
 import { today, uid } from "../utils/date";
-import { cents } from "../services/finance";
+import { cents, availableAccountIds } from "../services/finance";
 import GuideArrow from "./GuideArrow.vue";
 const props = defineProps<{ practice: boolean; book: Book; money: (n: number) => string }>();
 const emit = defineEmits<{ change: [accounts: Account[]]; editing: [open: boolean] }>();
 const { edit, s, busy } = useUI();
+const availableIds = computed(() => availableAccountIds(props.book));
 const accounts = computed(() => props.book.accounts.filter((a) => !a.archived));
 const current = ref<Account>();
 const amount = ref("");
@@ -98,7 +99,9 @@ defineExpose({ confirmDemo });
         >{{ a.name
         }}<small v-if="holder(book, a.owner)" class="holder"
           >Titulaire · <bdi>{{ holder(book, a.owner) }}</bdi></small
-        ><small>{{ a.exclude ? "Hors report" : "Inclus dans le budget" }}</small></span
+        ><small>{{
+          availableIds.has(a.id) ? "Inclus dans le budget" : "Hors solde disponible"
+        }}</small></span
       ><b>{{ money(a.start) }}<small>Solde initial</small></b>
     </div>
     <div v-if="!current" class="actions">

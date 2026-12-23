@@ -7,6 +7,11 @@
 - Reconstruction du cache à partir du contenu réel de dist. Suppression de la référence à la texture manquante.
 - Tests Vitest et parcours navigateur isolés avec Edge.
 
+## Argent disponible
+
+- Le solde de l’accueil, sa courbe et les comptes affichés excluent les réserves et les comptes liés aux objectifs d’épargne.
+- Comptes conserve les soldes individuels. Épargne affiche les projets et le journal complet reste accessible dans Transactions.
+
 ## Passage à l’espace personnel
 
 - Le tutoriel peut être passé à tout moment, y compris entre la préparation et le suivi. L’écran final propose de commencer son budget.

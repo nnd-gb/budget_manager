@@ -2,9 +2,17 @@
 
 Les montants entiers sont exprimés en centimes sauf XAF et XOF (francs). Le compte d'une entrée est crédité, celui d'une dépense débité. Un transfert a une source et une destination distinctes. Les deux écritures sont les projections d'une seule ligne. Un retrait inverse le trajet et réduit l'enveloppe. Une opération en attente ne participe jamais au réalisé.
 
-La date bancaire commande l'historique, le mois choisi commande le budget. Le report cumule les ouvertures incluses et les mouvements antérieurs selon leur mois d'imputation afin de ne pas recompter la paie anticipée. Le rapprochement avec le solde bancaire peut donc comporter un décalage. Le reste à vivre est le revenu net de dépenses avant épargne. Le reste à dépenser ajoute le report et retire l'épargne nette.
+La date bancaire commande l'historique, le mois choisi commande le budget. Le report cumule les ouvertures incluses et les mouvements antérieurs selon leur mois d'imputation afin de ne pas recompter la paie anticipée. Le rapprochement avec le solde bancaire peut donc comporter un décalage. Le reste à vivre est le revenu net de dépenses avant épargne. Le reste à dépenser suit les mouvements du mois budgétaire sur les comptes disponibles et le report.
 
 Une dette est comprise dans les dépenses. Seul le versement hors intérêts réduit le capital. Un remboursement reçu réduit les dépenses. Le couple conserve les montants communs dans une colonne distincte.
+
+## Solde disponible
+
+Les comptes marqués comme réservés et ceux liés à un objectif sont exclus du solde disponible, du report, de la courbe et du solde du bilan annuel. La règle est appliquée aux comptes existants et à l’historique selon les réglages actuels. Un compte lié à plusieurs objectifs est exclu une seule fois. La suppression du dernier lien le réintègre si la mise de côté manuelle est désactivée. Le solde disponible vaut zéro si tous les comptes sont mis de côté.
+
+Les virements entre deux comptes disponibles sont neutres. Un versement vers un compte exclu réduit le disponible, un retour l’augmente. Une opération entre deux comptes exclus n’a aucun effet sur le disponible. Une affectation à un objectif est déduite une seule fois du reste à dépenser, même si le livret est déjà exclu. Les dépenses prévues sur un compte exclu ne réduisent pas la projection du disponible.
+
+L’accueil filtre aussi les opérations récentes et les indicateurs de revenus et dépenses. Les mouvements complets restent dans Transactions. Les soldes individuels restent dans Comptes. L’espace Épargne additionne les progressions des projets, sans ajouter les soldes bancaires des livrets.
 
 ## Journal et compte
 

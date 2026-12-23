@@ -12,7 +12,7 @@ import {
   simulation,
   type DraftLine,
 } from "../services/monthSetup";
-import { summary, cents, sum } from "../services/finance";
+import { summary, cents, sum, availableAccountIds } from "../services/finance";
 import { unit } from "../models/catalog";
 import { today, monthText, last } from "../utils/date";
 import GuideArrow from "./GuideArrow.vue";
@@ -133,15 +133,18 @@ const net = computed(() => total(1) - total(0) - total(3));
 const preview = ref<ReturnType<typeof summary>>();
 const opening = computed(() => {
   const d = book.value;
+  const ids = availableAccountIds(d);
+  for (const l of lines.value)
+    if (groups[l.group].kind === 3 && !l.goal && l.destination) ids.delete(l.destination);
   if (
     d.tx.length ||
     d.plans.length ||
     d.accounts.some((a) => a.archived) ||
-    lines.value.some((l) => numeric(l.bridge) && d.accounts.find((a) => a.id === l.account)?.exclude)
+    lines.value.some((l) => numeric(l.bridge) && !ids.has(l.account))
   )
     return null;
   return sum(
-    active.value.filter((a) => !a.exclude),
+    active.value.filter((a) => ids.has(a.id)),
     (a) => a.start,
   );
 });

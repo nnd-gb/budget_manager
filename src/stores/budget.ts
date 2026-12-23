@@ -17,7 +17,8 @@ import {
   stats,
   actual,
   out,
-  inc,
+  availableAccountIds,
+  availableChange,
 } from "../services/finance";
 import { unit, cats, catIcons } from "../models/catalog";
 import type { Secret } from "../services/crypto";
@@ -97,7 +98,9 @@ export const useBudget = defineStore("budget", () => {
       return { ...a, upcoming, balance: balance(db.value, a, dateLimit.value), pending };
     }),
   );
-  const total = computed(() => sum(accounts.value, (a) => a.balance));
+  const availableIds = computed(() => availableAccountIds(db.value));
+  const availableAccounts = computed(() => accounts.value.filter((a) => availableIds.value.has(a.id)));
+  const total = computed(() => summaryNow.value.balance);
   const aname = (id: string) => accounts.value.find((a) => a.id === id)?.name || "";
   const money = (n: number) =>
     masked.value
@@ -166,7 +169,13 @@ export const useBudget = defineStore("budget", () => {
             : 0,
       ),
   );
-  const recent = computed(() => rows.value.filter((t) => t.m === month.value).slice(0, 5));
+  const visibleAtHome = (t: Entry) =>
+    availableIds.value.has(t.account) && (!t.to || availableIds.value.has(t.to)) && !t.goal;
+  const recent = computed(() =>
+    rows.value.filter((t) => t.m === month.value && visibleAtHome(t)).slice(0, 5),
+  );
+  const homeStats = (m: string) => stats(actual(db.value, m).filter(visibleAtHome));
+  const homeStatsNow = computed(() => homeStats(month.value));
   const history = (id: string) => rows.value.filter((t) => t.goal === id || t.debt === id);
   const detail = (g: Project) => project(db.value, g, dateLimit.value);
   const achieved = (g: Project) => progress(db.value, g, dateLimit.value);
@@ -203,8 +212,9 @@ export const useBudget = defineStore("budget", () => {
       if (date < first) current += value;
       else changes.set(date, (changes.get(date) || 0) + value);
     }
-    for (const a of db.value.accounts) apply(a.begin || db.value.start, a.start);
-    for (const t of db.value.tx) if (!t.wait && !t.to) apply(t.date, inc(t) - out(t));
+    for (const a of db.value.accounts)
+      if (availableIds.value.has(a.id)) apply(a.begin || db.value.start, a.start);
+    for (const t of db.value.tx) if (!t.wait) apply(t.date, availableChange(t, availableIds.value));
     for (const dt = new Date(first + "T12:00"); iso(dt) <= dateLimit.value; dt.setDate(dt.getDate() + 1)) {
       current += changes.get(iso(dt)) || 0;
       values.push(current);
@@ -225,8 +235,8 @@ export const useBudget = defineStore("budget", () => {
         .join(" "),
     };
   });
-  function line(key: "i" | "e" | "s") {
-    const a = Array.from({ length: 6 }, (_, i) => stats(actual(db.value, shift(month.value, i - 5)))[key]);
+  function line(key: "i" | "e") {
+    const a = Array.from({ length: 6 }, (_, i) => homeStats(shift(month.value, i - 5))[key]);
     const lo = Math.min(...a),
       span = Math.max(...a) - lo;
     return a.map((n, i) => [i * 22, span ? 31 - ((n - lo) * 27) / span : 17].join(",")).join(" ");
@@ -249,6 +259,9 @@ export const useBudget = defineStore("budget", () => {
     commit,
     dateLimit,
     accounts,
+    availableAccounts,
+    availableIds,
+    homeStatsNow,
     total,
     aname,
     money,

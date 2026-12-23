@@ -5,7 +5,7 @@ const { short, money, dateLimit, total, period, curve } = useUI();
 <template>
   <div class="panel">
     <div class="head">
-      <h2>Évolution du solde</h2>
+      <h2>Évolution du solde disponible</h2>
       <select v-model="period" aria-label="Durée du graphique" style="width: auto; margin: 0">
         <option v-for="i of [1, 3, 6, 12]" :value="i">{{ i }} mois</option>
       </select>
@@ -15,7 +15,7 @@ const { short, money, dateLimit, total, period, curve } = useUI();
       viewBox="0 0 640 160"
       preserveAspectRatio="none"
       role="img"
-      aria-label="Solde total, hors opérations en attente"
+      aria-label="Solde disponible, hors épargne, réserves et opérations en attente"
     >
       <defs>
         <linearGradient id="wash" x1="0" x2="0" y1="0" y2="1">

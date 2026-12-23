@@ -28,7 +28,22 @@ export const balance = (d: Book, a: Account, date: string) =>
         d.tx.filter((t) => !t.wait && t.date <= date),
         (t) => change(t, a.id),
       );
-export const totalAt = (d: Book, date: string) => sum(d.accounts, (a) => balance(d, a, date));
+// Le solde disponible exclut les réserves et les comptes liés à un objectif d’épargne.
+// Les soldes individuels et le journal complet restent intacts.
+export function availableAccountIds(d: Book) {
+  const savings = new Set(d.goals.map((g) => g.account));
+  return new Set(d.accounts.filter((a) => !a.exclude && !savings.has(a.id)).map((a) => a.id));
+}
+export function availableChange(t: Entry, ids: ReadonlySet<string>) {
+  const source = ids.has(t.account) ? change(t, t.account) : 0;
+  return source + (t.to && ids.has(t.to) ? t.value : 0);
+}
+export function totalAt(d: Book, date: string, ids = availableAccountIds(d)) {
+  return sum(
+    d.accounts.filter((a) => ids.has(a.id)),
+    (a) => balance(d, a, date),
+  );
+}
 export function stats(rows: Entry[]) {
   const i = sum(rows, inc),
     e = sum(rows, out),
@@ -88,10 +103,12 @@ export function plansFor(d: Book, m: string) {
   });
 }
 export function summary(d: Book, m: string) {
-  const s = stats(actual(d, m)),
+  const ids = availableAccountIds(d),
+    entries = actual(d, m),
+    s = stats(entries),
     plans = plansFor(d, m);
   const carry = sum(
-    d.accounts.filter((a) => !a.exclude && (a.begin || d.start) <= end(m)),
+    d.accounts.filter((a) => ids.has(a.id) && (a.begin || d.start) <= end(m)),
     (a) =>
       a.start +
       sum(
@@ -99,9 +116,13 @@ export function summary(d: Book, m: string) {
         (t) => change(t, a.id),
       ),
   );
-  const available = s.left + carry;
+  // Un virement vers une réserve sort déjà du périmètre disponible.
+  // Seule une affectation entre deux comptes inclus reste à déduire du budget.
+  const available =
+    carry +
+    sum(entries, (t) => availableChange(t, ids) - (ids.has(t.account) && ids.has(t.to) ? saved(t) : 0));
   const due = sum(
-    plans.filter((p) => p.kind === 0),
+    plans.filter((p) => p.kind === 0 && (!p.account || ids.has(p.account))),
     (p) => Math.max(0, p.value - p.used),
   );
   const incomePlan = sum(plans.filter((p) => p.kind === 1)),
@@ -120,7 +141,7 @@ export function summary(d: Book, m: string) {
     forecast: available - due,
     planned,
     delta: s.left - planned,
-    balance: totalAt(d, limit(m)),
+    balance: totalAt(d, limit(m), ids),
     debt: sum(
       d.debts.filter((g) => (g.begin || d.start) <= limit(m)),
       (g) => g.target - progress(d, g, limit(m)),

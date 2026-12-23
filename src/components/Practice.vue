@@ -53,7 +53,7 @@ const lessons = computed(() => [
   },
   {
     title: "Fais le point sur ton mois",
-    body: "Le virement a fait progresser ton voyage sans réduire ton total bancaire. Regarde ton reste à dépenser, puis vérifie les prélèvements à venir dans Calendrier.",
+    body: "Les 100 € versés sur le livret ont fait progresser ton voyage. Ils ne font plus partie du solde disponible. Retrouve le livret dans Comptes et ton objectif dans Épargne.",
     action: "",
   },
 ]);
@@ -135,7 +135,7 @@ function back(n: number) {
     <aside class="sample" aria-live="polite">
       <small class="eyebrow"><Icon name="Wallet" /> Exemple fictif</small>
       <div class="bank-total">
-        <small>Solde bancaire total</small><strong>{{ step ? eur(totals.balance) : "—" }}</strong>
+        <small>Solde disponible</small><strong>{{ step ? eur(totals.balance) : "—" }}</strong>
       </div>
       <div class="figures" v-for="a of book.accounts">
         <span>{{ a.name }}</span><b>{{ step ? eur(balance(book, a, today)) : "—" }}</b>

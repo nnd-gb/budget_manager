@@ -11,11 +11,14 @@ const {
   aname,
   iconFor,
   accounts,
+  availableAccounts,
   filter,
   transactions,
   recent,
   db,
 } = useUI();
+import { computed } from "vue";
+const homeAccounts = computed(() => availableAccounts.value.filter((a) => !a.archived));
 </script>
 <template>
   <div class="dashboard" v-if="!page || page === 1">
@@ -77,17 +80,12 @@ const {
     </section>
     <section class="panel" v-if="!page">
       <div class="head">
-        <h2>Mes comptes</h2>
+        <h2>Comptes disponibles</h2>
         <button class="circle" @click="edit('accounts')" aria-label="Ajouter un compte">
           <Icon name="Plus"></Icon>
         </button>
       </div>
-      <button
-        v-for="a of accounts.filter((a) => !a.archived)"
-        :key="a.id"
-        class="item"
-        @click="listFor({ account: a.id })"
-      >
+      <button v-for="a of homeAccounts" :key="a.id" class="item" @click="listFor({ account: a.id })">
         <span class="bank" :class="'c' + a.color"></span>
         <span class="stretch">
           {{ a.name }}
@@ -99,7 +97,10 @@ const {
         Commence avec le solde de ton compte.
         <button class="text" @click="edit('accounts')">Créer mon premier compte</button>
       </div>
-      <button class="text bottom" v-else @click="go(2)">Gérer mes comptes</button>
+      <template v-else>
+        <p v-if="!homeAccounts.length">Aucun compte disponible pour les dépenses.</p>
+        <button class="text bottom" @click="go(2)">Voir tous mes comptes</button>
+      </template>
     </section>
   </div>
 </template>

@@ -7,13 +7,16 @@ const indicators = [
   ["forecast", "Fin de mois estimée"],
 ] as const;
 import { useUI } from "../composables/ui";
-const { money, summaryNow } = useUI();
+import { computed } from "vue";
+const { money, summaryNow, homeStatsNow, page } = useUI();
+const overview = computed(() =>
+  page.value ? summaryNow.value : { ...summaryNow.value, living: homeStatsNow.value.living },
+);
 </script>
 <template>
   <section class="overview">
     <div v-for="[key, title] of indicators">
-      <small>{{ title }}</small
-      ><b :class="{ warn: summaryNow[key] < 0 }">{{ money(summaryNow[key]) }}</b>
+      <small>{{ title }}</small><b :class="{ warn: overview[key] < 0 }">{{ money(overview[key]) }}</b>
     </div>
   </section>
 </template>

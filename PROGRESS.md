@@ -2,6 +2,8 @@
 
 ## Terminé
 
+- Solde disponible distinct des réserves et des comptes liés aux objectifs. Les soldes individuels sont consultables dans Comptes et les projets dans Épargne.
+
 - Tutoriel facultatif. En fin de démo, accès explicite au budget personnel. Après création du premier compte, affichage immédiat de l’accueil et choix entre initialiser le budget, le faire plus tard et revoir la démo.
 
 - Nom d’utilisateur facultatif au premier compte, modifiable dans les préférences. Accueil personnalisé, titulaires et suggestions de salaires en solo ou en couple. Le tutoriel utilise un nom fictif indépendant.
@@ -12,7 +14,7 @@
 - Douze routes Vue, guide interactif, initialisation obligatoire à chaque création, journal, comptes, budget et bilan annuel, calendrier, épargne, investissements, dettes, analyses, couple facultatif et paramètres.
 - Deux espaces locaux Dexie, contrôle des relations et des révisions, reprise v1, sauvegardes JSON, export CSV et chiffrement optionnel.
 - PWA, cache versionné, dist compilé et workflow Pages prêt. Sources de référence et classeur inchangés.
-- TypeScript strict, 50 tests unitaires, parcours Edge sur huit largeurs et essai hors connexion réussis. Voir [les résultats](docs/TESTS.md).
+- TypeScript strict, 55 tests unitaires, parcours Edge sur huit largeurs et essai hors connexion réussis. Voir [les résultats](docs/TESTS.md).
 
 ## Décisions et limites
 

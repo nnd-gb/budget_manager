@@ -31,13 +31,26 @@ Le champ **Nom d’utilisateur** accepte un prénom ou un pseudo facultatif. Par
 
 L’accueil, le sélecteur d’espace personnel et les titulaires reprennent le nom enregistré. Avec « Gérer à deux », l’accueil peut saluer les deux personnes. Le menu des revenus fixes propose alors « Salaire · Alex » et « Salaire · Camille ». Vérifier le compte crédité avant de continuer. Chaque ligne déjà enregistrée conserve son nom même si le profil change. Un nom d’utilisateur ne crée pas de connexion en ligne.
 
-Pour un livret réservé à un projet, choisir **Non, je le garde de côté**. Le livret figure dans le total bancaire et reste hors du montant disponible pour les dépenses. Le crayon dans **Comptes** permet de corriger les choix.
+### Séparer argent disponible et argent mis de côté
+
+Choisir **Non, je le garde de côté** pour un livret ou une réserve. Pour un compte existant, ouvrir **Comptes**, utiliser le crayon et cocher **Garder ce solde de côté**.
+
+| Écran | Montants affichés |
+| --- | --- |
+| Accueil | Solde disponible, comptes utilisables et opérations courantes. La tuile Épargne indique le nombre d’objectifs. |
+| Comptes | Tous les soldes individuels, y compris les réserves et livrets. Le total en haut reste limité aux fonds disponibles. |
+| Épargne | Sommes affectées aux objectifs et investissements. Une réserve de précaution ne devient pas automatiquement un objectif. |
+| Transactions | Journal complet, y compris les virements vers les livrets et les retraits. |
+
+**Lier un compte à un objectif exclut tout son solde de l’accueil.** Choisir un livret dédié. Pour rendre le compte de nouveau disponible, retirer les liens dans **Épargne → Modifier** et décocher la mise de côté dans **Comptes**. Le nom du compte seul ne détermine pas son usage.
+
+Avec 420 € sur le compte courant et 80 € sur une réserve, le solde disponible est de 420 €. Si 25 € de cette réserve sont affectés à un objectif, Épargne affiche 25 € pour cet objectif. Les 80 € restent consultables dans Comptes.
 
 ![Création d’un compte sur mobile](initialisation.png)
 
 ### Après la création du premier compte
 
-Dès la confirmation du premier compte, l’accueil personnel affiche le nom et le solde sans rechargement. Les données fictives restent séparées.
+Dès la confirmation du premier compte, l’accueil personnel affiche le nom et le solde disponible sans rechargement. Les données fictives restent séparées.
 
 | Choix | Résultat |
 | --- | --- |
@@ -92,7 +105,7 @@ Pour l’épargne, choisir un objectif existant ou saisir la cible totale et le 
 
 **Le 1er**, l’assistant prépare directement le mois en cours. **Dès le 2**, il prépare le mois complet suivant et propose **Finir le mois en cours**. La date de démarrage de l’assistant détermine cette règle, même si le solde initial est daté d’un jour antérieur.
 
-Exemple d’une arrivée le 23 décembre avec 500 € disponibles et un livret de 200 € hors report.
+Exemple d’une arrivée le 23 décembre avec 500 € disponibles et un livret de 200 € hors solde disponible.
 
 | Ligne | À saisir pour janvier | À saisir pour la fin de décembre |
 | --- | ---: | --- |

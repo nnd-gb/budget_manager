@@ -1,14 +1,15 @@
 <script setup lang="ts">
 import { holder } from "../models/profile";
 import { useUI } from "../composables/ui";
-const { page, edit, listFor, short, money, dateLimit, accounts, total, db } = useUI();
+const { page, edit, listFor, short, money, dateLimit, accounts, availableIds, total, db } = useUI();
 </script>
 <template>
   <section v-if="page === 2" class="stack">
     <div class="panel summary">
       <div>
-        Solde au {{ short(dateLimit) }}
+        Solde disponible au {{ short(dateLimit) }}
         <strong>{{ money(total) }}</strong>
+        <small v-if="accounts.length > availableIds.size">Hors épargne et réserves</small>
       </div>
       <button class="outline" @click="edit('tx', null, { kind: 2 })">
         <Icon name="ArrowLeftRight"></Icon>
@@ -33,7 +34,11 @@ const { page, edit, listFor, short, money, dateLimit, accounts, total, db } = us
           <br />
           En attente · {{ money(a.pending) }}<br />Prévision avec attentes et plans liés ·
           {{ money(a.balance + a.pending + a.upcoming) }}<br />{{
-            a.exclude ? "Hors report" : "Inclus dans le report"
+            availableIds.has(a.id)
+              ? "Inclus dans le solde disponible"
+              : db.goals.some((g) => g.account === a.id)
+                ? "Épargne · Hors solde disponible"
+                : "Réserve · Hors solde disponible"
           }}
         </p>
         <button class="text bottom" @click="listFor({ account: a.id, all: true })">

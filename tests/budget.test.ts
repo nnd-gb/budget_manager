@@ -50,7 +50,46 @@ function add(kind: number, fields: Partial<Entry> = {}) {
   d.tx.push(row);
   return row;
 }
-const total = () => totalAt(validate(d), date);
+// Contrôle de conservation de l’argent entre les soldes individuels, réserves comprises.
+const total = () => validate(d).accounts.reduce((n, a) => n + balance(d, a, date), 0);
+it("exclut la réserve du solde disponible et conserve son détail", () => {
+  expect(totalAt(d, date)).toBe(100000);
+  expect(balance(d, d.accounts[1], date)).toBe(20000);
+  d.accounts[1].exclude = false;
+  expect(totalAt(d, date)).toBe(120000);
+  d.goals[0].account = "b";
+  expect(summary(d, m)).toMatchObject({ balance: 100000, available: 100000, carry: 100000 });
+  d.accounts[0].exclude = true;
+  expect(summary(d, m)).toMatchObject({ balance: 0, available: 0, carry: 0 });
+});
+it("ne compte pas les versements ou achats internes à une réserve dans le disponible", () => {
+  add(1, { account: "b" });
+  add(0, { account: "b", value: 2500 });
+  expect(balance(d, d.accounts[1], date)).toBe(27500);
+  expect(summary(d, m)).toMatchObject({ balance: 100000, available: 100000, forecast: 100000 });
+  expect(summary(d, "2024-02").carry).toBe(100000);
+});
+it("suit le virement simple vers la réserve puis le retour sans créer de dépense", () => {
+  add(2);
+  expect(summary(d, m)).toMatchObject({ balance: 90000, available: 90000, e: 0 });
+  add(2, { account: "b", to: "a", value: 4000 });
+  add(2, { wait: true });
+  expect(summary(d, m)).toMatchObject({ balance: 94000, available: 94000, e: 0 });
+  expect(summary(d, "2024-02").carry).toBe(94000);
+});
+it("compte une seule fois un versement et un retrait associés à un objectif", () => {
+  d.goals[0].account = "b";
+  add(3);
+  add(6, { account: "b", to: "a", value: 4000 });
+  expect(summary(d, m)).toMatchObject({ balance: 94000, available: 94000, s: 6000 });
+  expect(progress(d, d.goals[0], date)).toBe(6000);
+  expect(balance(d, d.accounts[1], date)).toBe(26000);
+});
+it("laisse les virements entre comptes disponibles neutres", () => {
+  d.accounts[1].exclude = false;
+  add(2);
+  expect(summary(d, m)).toMatchObject({ balance: 120000, available: 120000, e: 0 });
+});
 it("crée les comptes", () => expect(total()).toBe(120000));
 it("modifie le solde de départ", () => {
   d.accounts[1].start = -500;

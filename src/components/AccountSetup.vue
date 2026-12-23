@@ -159,15 +159,17 @@ function submit() {
             >{{ label
             }}<small>{{
               i
-                ? "Livret, réserve… Le solde reste visible dans le total, hors report budgétaire."
-                : "Compte courant… Le solde entre dans le calcul du reste à dépenser."
+                ? "Livret ou réserve. Son solde reste dans Comptes, hors de l’accueil et du budget disponible."
+                : "Compte courant. Ce solde apparaît sur l’accueil et entre dans le budget disponible."
             }}</small></span
           >
         </label>
       </fieldset>
       <p v-if="fresh && mode === 'own'">
-        Ton solde apparaîtra sur l’accueil. Tu pourras ensuite choisir de préparer ton budget maintenant ou
-        plus tard.
+        {{
+          form.exclude ? "Retrouve cette réserve dans Comptes." : "Ton solde apparaîtra sur l’accueil."
+        }}
+        Tu pourras ensuite choisir de préparer ton budget maintenant ou plus tard.
       </p>
       <p v-else>Tu peux modifier le compte dans <b>Comptes</b> et ton nom dans <b>Paramètres</b>.</p>
     </template>

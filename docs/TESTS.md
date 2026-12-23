@@ -6,7 +6,7 @@ Lancer `npm ci`, `npm test`, `npm run build` puis `npm run smoke`. Le dernier sc
 
 ## Résultats de cette livraison
 
-- 50 tests Vitest réussis dans tests/budget.test.ts, tests/onboarding.test.ts, tests/monthSetup.test.ts et tests/profile.test.ts. Les cas couvrent comptes, soldes, dépenses, revenus, transferts, épargne, dettes, intérêts, attentes, corrections, suppression, report, année, mois court, récurrences, enveloppes, migration, import, CSV, arrondis, intégrité, déchiffrement et concurrence. Dexie est exercé avec fake-indexeddb puis dans un navigateur réel.
+- 55 tests Vitest réussis dans tests/budget.test.ts, tests/onboarding.test.ts, tests/monthSetup.test.ts et tests/profile.test.ts. Les cas couvrent comptes, soldes, dépenses, revenus, transferts, épargne, dettes, intérêts, attentes, corrections, suppression, report, année, mois court, récurrences, enveloppes, migration, import, CSV, arrondis, intégrité, déchiffrement et concurrence. Dexie est exercé avec fake-indexeddb puis dans un navigateur réel.
 - TypeScript strict et compilation Vite réussis. L'accueil a aussi été ouvert via le serveur de développement Vite.
 - scripts/smoke.mjs a parcouru les douze routes à 320, 375, 390, 430, 768, 1024, 1440 et 1920 pixels dans Edge sans débordement horizontal de la page. Les tableaux défilent localement. Pas d'erreur JavaScript observée dans le parcours principal.
 - Création d'une sous-catégorie avec icône, d'un rappel, d'une prévision, d'un investissement, d'une dette et d'une dépense. Ajout, modification et suppression d'un transfert affecté. Vérification du rechargement et passage à l'espace personnel.
@@ -31,13 +31,17 @@ Dans le tutoriel, le parcours Edge coche **Aucune pour le moment**, vérifie le 
 
 Les dix tests de monthSetup couvrent le 1er et le 2, le 29 février, décembre vers janvier, les cinq groupes, deux salaires distincts, un objectif existant, la récurrence, les dates passées, les montants invalides, les doublons, les opérations en attente et l’absence de mouvement bancaire. Ils vérifient aussi la répartition des paiements, remboursements et attentes entre dépenses d’une même catégorie, le calcul du complément sur une ligne générique et la création d’une catégorie personnalisée.
 
-Dans Edge, le scénario crée deux comptes fictifs, vérifie la limite, en modifie un, en supprime un, enchaîne les deux exercices puis initialise un budget personnel à 375 px. Il modifie et retire un compte provisoire, saisit deux revenus fixes, Netflix et Amazon dans Abonnements, Concerts dans une catégorie créée à la volée et Courses dans Alimentation. Il contrôle le préremplissage d’un paiement Netflix. En cours de mois, il vérifie que 420 € disponibles et 80 € hors report donnent une estimation de 360 € après 60 € de courses prévues, avec un total bancaire inchangé de 500 €. Il ouvre le mois préparé puis revient au mois courant.
+Dans Edge, le scénario crée deux comptes fictifs, vérifie la limite, en modifie un, en supprime un, enchaîne les deux exercices puis initialise un budget personnel à 375 px. Il modifie et retire un compte provisoire, saisit deux revenus fixes, Netflix et Amazon dans Abonnements, Concerts dans une catégorie créée à la volée et Courses dans Alimentation. Il contrôle le préremplissage d’un paiement Netflix. En cours de mois, il vérifie que 420 € disponibles et 80 € hors report donnent une estimation de 360 € après 60 € de courses prévues, avec un solde disponible de 420 € et 80 € consultables séparément dans Comptes. Il ouvre le mois préparé puis revient au mois courant.
 
 Un essai Edge complémentaire à 375 px avec la date locale simulée du 1er janvier 2027 vérifie le profil en couple, la conservation du titulaire dans l’éditeur, la création d’un seul revenu variable en janvier et l’absence d’étape de transition.
 
+## Solde disponible
+
+Les tests couvrent les comptes mis de côté, la liaison d’un objectif, les transferts dans les deux sens, les attentes, le cas où tous les comptes sont exclus et les virements internes neutres. Dans Edge, le scénario vérifie la séparation des 420 € disponibles et des 80 € en réserve. Il réintègre le second compte, puis le lie à un objectif de 300 € déjà alimenté à hauteur de 25 €. Après rechargement, l’accueil et la courbe indiquent 420 €. La page Épargne indique 25 €.
+
 ## Comparaisons avec les règles du classeur
 
-Avec 1 000 € et 200 €, un transfert de 100 € donne 900 € et 300 €. Le total reste à 1 200 € même avec un objectif. Une paie de 100 € le 28 janvier affectée à février augmente la banque de janvier sans entrer dans ses revenus. Pour 1 500 € de revenus, 600 € de dépenses et 100 € de versement, les restes hors report avant et après épargne sont 900 € et 800 €. Ces exemples sont testés par le moteur. Ils comparent les calculs aux règles documentées, sans exécuter le classeur.
+Avec 1 000 € et 200 €, un transfert de 100 € donne 900 € et 300 €. La somme des soldes individuels reste à 1 200 €. Si le second compte est mis de côté, le disponible passe de 1 000 € à 900 €. Une paie de 100 € le 28 janvier affectée à février augmente la banque de janvier sans entrer dans ses revenus. Pour 1 500 € de revenus, 600 € de dépenses et 100 € de versement, les restes hors report avant et après épargne sont 900 € et 800 €. Ces exemples sont testés par le moteur. Ils comparent les calculs aux règles documentées, sans exécuter le classeur.
 
 ## Vérifications complémentaires
 

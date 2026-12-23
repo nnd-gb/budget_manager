@@ -2,7 +2,7 @@
 import { displayNames } from "../models/profile";
 import { computed } from "vue";
 import { useUI } from "../composables/ui";
-const { db, page, metrics, edit, go, monthText, money, line, month, masked, splitBalance, summaryNow } =
+const { db, page, metrics, edit, go, monthText, money, line, month, masked, splitBalance, homeStatsNow } =
   useUI();
 import Welcome from "../components/Welcome.vue";
 import Ledger from "./Ledger.vue";
@@ -25,7 +25,7 @@ const portrait = import.meta.env.BASE_URL + "portrait.webp";
         <Icon name="ChevronDown"></Icon>
       </button>
       <h1>
-        Solde total
+        Solde disponible
         <button @click="masked = !masked" aria-label="Masquer ou afficher les montants">
           <Icon :name="masked ? 'EyeOff' : 'Eye'"></Icon>
         </button>
@@ -57,9 +57,15 @@ const portrait = import.meta.env.BASE_URL + "portrait.webp";
           <span><Icon :name="icon"></Icon></span>
           {{ label }}
         </div>
-        <strong>{{ money(summaryNow[key]) }}</strong>
+        <strong v-if="key === 's'" class="goal-link">{{
+          db.goals.length
+            ? db.goals.length + (db.goals.length === 1 ? " objectif" : " objectifs")
+            : "Découvrir"
+        }}</strong>
+        <strong v-else>{{ money(homeStatsNow[key]) }}</strong>
       </div>
-      <svg class="trend" viewBox="-1 -2 112 39" fill="none" aria-hidden="true">
+      <Icon v-if="key === 's'" class="goal-arrow" name="ChevronRight" />
+      <svg v-else class="trend" viewBox="-1 -2 112 39" fill="none" aria-hidden="true">
         <defs>
           <linearGradient :id="key" x2="0" y2="1">
             <stop stop-color="currentColor" stop-opacity=".24" />
@@ -81,6 +87,21 @@ const portrait = import.meta.env.BASE_URL + "portrait.webp";
 </template>
 
 <style scoped>
+.goal-arrow {
+  color: var(--accent);
+  width: 24px;
+}
+@media (max-width: 850px) {
+  .goal-arrow {
+    display: none;
+  }
+}
+@media (max-width: 480px) {
+  .metrics .goal-link {
+    font-size: clamp(13px, 3.8vw, 16px);
+  }
+}
+
 .greeting {
   display: -webkit-box;
   -webkit-box-orient: vertical;

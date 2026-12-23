@@ -84,7 +84,7 @@ export function useUI() {
   function edit(k: string, row: any = null, override: any = {}) {
     menu.value = mobile.value = false;
     error.value = "";
-    const first = s.accounts.find((a) => !a.archived);
+    const first = s.availableAccounts.find((a) => !a.archived) ?? s.accounts.find((a) => !a.archived);
     if (k === "tx" && !first && !row) {
       k = "accounts";
       override = {};

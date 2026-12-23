@@ -1,7 +1,7 @@
 import { blank, type Book, type Plan } from "../models/book";
 import { cats, unit } from "../models/catalog";
 import { today, shift, uid } from "../utils/date";
-import { cents, plansFor } from "./finance";
+import { cents, plansFor, availableAccountIds } from "./finance";
 import { check, validate } from "./validate";
 
 export const groups = [
@@ -76,8 +76,9 @@ export function simulation() {
   return data;
 }
 export function newLine(group: number, book: Book, example = false): DraftLine {
+  const available = availableAccountIds(book);
   const source =
-    book.accounts.find((a) => !a.archived && !a.exclude) ?? book.accounts.find((a) => !a.archived);
+    book.accounts.find((a) => !a.archived && available.has(a.id)) ?? book.accounts.find((a) => !a.archived);
   return {
     group,
     id: uid(),
@@ -89,7 +90,13 @@ export function newLine(group: number, book: Book, example = false): DraftLine {
     day: example ? [1, 0, 5, 0, 10][group] || "" : "",
     bridge: example && group === 3 ? "60" : "",
     target: example ? "1200" : "",
-    destination: book.accounts.find((a) => a.exclude && !a.archived && a !== source)?.id || "",
+    destination:
+      book.accounts.find(
+        (a) =>
+          !a.archived &&
+          a !== source &&
+          (example ? !available.has(a.id) : book.goals.some((g) => g.account === a.id)),
+      )?.id || "",
     goal: "",
     deadline: "",
     investment: false,

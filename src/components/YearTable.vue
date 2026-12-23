@@ -13,7 +13,14 @@ const columns = computed(() =>
         left: "Réel",
         delta: "Écart",
       }
-    : { i: "Revenus", e: "Dépenses", s: "Épargne", left: "Reste", balance: "Solde", debt: "Dettes" },
+    : {
+        i: "Revenus",
+        e: "Dépenses",
+        s: "Épargne",
+        left: "Reste",
+        balance: "Solde disponible",
+        debt: "Dettes",
+      },
 );
 </script>
 <template>

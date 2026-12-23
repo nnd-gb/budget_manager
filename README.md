@@ -22,7 +22,7 @@ FinPilot est une application web de gestion de budget personnel développée ave
 | **Sauvegardes** | Exportez vos données dans un fichier JSON et restaurez-les sur un autre appareil. |
 
 > **Exemple**  
-> Vous mettez 100 € de côté pour un voyage. Enregistrez un transfert de votre compte courant vers votre livret et associez-le à votre objectif « Voyage ». Votre épargne progresse de 100 €, votre solde total reste identique et aucune dépense n’est ajoutée.
+> Vous mettez 100 € de côté pour un voyage. Enregistrez un transfert de votre compte courant vers votre livret et associez-le à votre objectif « Voyage ». Votre épargne progresse de 100 € et votre solde disponible baisse de 100 €. Le livret reste visible dans Comptes. Aucune dépense n’est ajoutée.
 
 ### Confidentialité
 
@@ -34,7 +34,7 @@ FinPilot conserve vos données dans le navigateur de votre appareil. Elles ne so
 
 ### Première visite
 
-La première visite ouvre la démo. Choisissez **Passer à mon budget** pour créer votre compte directement. Votre solde apparaît sur l’accueil dès la confirmation. Vous pouvez initialiser votre budget, choisir **Plus tard** ou **Revoir la démo**.
+La première visite ouvre la démo. Choisissez **Passer à mon budget** pour créer votre compte directement. L’accueil affiche le solde disponible, hors réserves et comptes liés aux objectifs d’épargne. Retrouvez le détail de chaque solde dans Comptes. Vous pouvez initialiser votre budget, choisir **Plus tard** ou **Revoir la démo**.
 
 Pour vous entraîner, choisissez **Essayer le tutoriel**. Suivez les flèches dans **Préparer** puis **Suivre**. Les deux exercices sont fictifs. Dans votre espace, **Budget → Initialiser mon budget** vous accompagne page par page. Ajoutez vos sources de revenus et vos dépenses une à une. Choisissez **Autre** pour les nommer librement ou pour créer une catégorie. Dans le tutoriel, vous pouvez créer et modifier jusqu’à deux comptes fictifs. Le 1er, préparez le mois en cours. À partir du 2, préparez le mois suivant et indiquez seulement ce qu’il reste à recevoir ou à payer ce mois-ci. Retrouvez les explications dans **Guide → Mode d’emploi**. Au premier compte, vous pouvez indiquer votre nom d’utilisateur ou un pseudo. Modifiez-le ensuite dans **Paramètres → Préférences**. Chaque nouveau compte demande son nom, son solde daté et le choix d’inclure ce solde dans le budget. Le crayon dans Comptes permet de corriger les informations.
 
@@ -67,7 +67,7 @@ FinPilot is a personal budgeting web app built with **Vue.js**. See all your acc
 | **Backups** | Export your data to a JSON file and restore it on another device. |
 
 > **Example**  
-> You set aside €100 for a trip. Record a transfer from your current account to your savings account and link it to your travel goal. You’re €100 closer to your goal, your total balance stays the same and the transfer doesn’t count as spending.
+> You set aside €100 for a trip. Record a transfer from your current account to your savings account and link it to your travel goal. You’re €100 closer to your goal, your available balance decreases by €100 and the transfer doesn’t count as spending.
 
 ### Privacy
 
@@ -77,7 +77,7 @@ FinPilot stores your data locally in your browser. It doesn’t automatically sy
 
 ### First visit
 
-The first visit opens the demo. Choose **Passer à mon budget** to set up your account right away. Your balance appears on the home screen. You can plan now, defer setup or revisit the demo. Choose **Essayer le tutoriel** to practise without changing your data. Follow the arrows to plan a month and track payments. In your own space, open **Budget → Initialiser mon budget** to add income sources and expenses one at a time. Choose **Autre** for a custom name or category. The tutorial lets you try up to two fictional accounts. After the first day of the month, plan the next full month and enter only the amounts still due this month. Use **Guide → Mode d’emploi** to search the help topics. Enter an optional display name when creating your first account. You can edit it in **Paramètres → Préférences**. Set up each account with a name, dated opening balance and a choice of whether to include that balance in your monthly budget. Use the pencil in Comptes to edit it later.
+The first visit opens the demo. Choose **Passer à mon budget** to set up your account right away. The home screen shows your available balance, excluding reserves and accounts linked to savings goals. You can plan now, defer setup or revisit the demo. Choose **Essayer le tutoriel** to practise without changing your data. Follow the arrows to plan a month and track payments. In your own space, open **Budget → Initialiser mon budget** to add income sources and expenses one at a time. Choose **Autre** for a custom name or category. The tutorial lets you try up to two fictional accounts. After the first day of the month, plan the next full month and enter only the amounts still due this month. Use **Guide → Mode d’emploi** to search the help topics. Enter an optional display name when creating your first account. You can edit it in **Paramètres → Préférences**. Set up each account with a name, dated opening balance and a choice of whether to include that balance in your monthly budget. Use the pencil in Comptes to edit it later.
 
 ### Getting started
 
