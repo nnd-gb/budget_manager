@@ -1,0 +1,9 @@
+node_modules/
+dist/
+*.local
+*.log
+.env*
+FinPilot-*.json
+FinPilot-*.csv
+playwright-report/
+test-results/

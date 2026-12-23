@@ -1,0 +1,190 @@
+body {
+  padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
+}
+.unlock {
+  max-width: 420px;
+  margin: 12vh auto;
+}
+.overview {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 22px;
+  padding: 26px 8px;
+}
+.overview small {
+  margin-bottom: 7px;
+}
+.overview b {
+  font: 500 clamp(16px, 1.5vw, 22px) var(--display);
+}
+.overview div:nth-child(3) b,
+.tags svg,
+.icons button[aria-pressed="true"],
+.line svg {
+  color: #ffce62;
+}
+.warn {
+  color: #ffbd81;
+}
+.tags,
+.tools,
+.icons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 20px 0;
+}
+.tags button,
+.icons button {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+.icons button[aria-pressed="true"] {
+  border-color: currentColor;
+}
+fieldset {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+summary {
+  cursor: pointer;
+  color: var(--lime);
+  padding: 16px 0;
+}
+.facts,
+.sort,
+.backup {
+  margin: 18px 0;
+}
+.sort select {
+  max-width: 52%;
+  margin: 0;
+}
+.sort label {
+  margin: 0;
+}
+.row,
+.head,
+.summary,
+.tools,
+footer,
+form .actions {
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.row > * {
+  min-width: 0;
+}
+.panel,
+.stack,
+.two,
+.dashboard,
+article,
+select,
+input,
+label,
+.metrics button,
+.metrics button > div,
+.item b,
+.inside {
+  min-width: 0;
+  max-width: 100%;
+}
+.panel,
+.overview,
+.amount,
+.inside {
+  overflow-wrap: anywhere;
+}
+.panel + .panel,
+.dashboard + .panel {
+  margin-top: 24px;
+}
+.stack > .panel,
+.two > .panel,
+.dashboard > .panel {
+  margin-top: 0;
+}
+.dashboard {
+  margin-bottom: 24px;
+}
+input[type="date"],
+input[type="month"] {
+  appearance: none;
+  min-height: 44px;
+}
+svg {
+  vertical-align: middle;
+}
+@media (max-width: 760px) {
+  .overview {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .overview div:last-child {
+    grid-column: span 2;
+  }
+  .summary strong {
+    font-size: 21px;
+  }
+  .tags button {
+    font-size: 14px;
+    padding: 8px;
+  }
+  .item b {
+    white-space: normal;
+    max-width: 47%;
+    text-align: right;
+  }
+  .item .stretch {
+    min-width: 0;
+  }
+  .tools button {
+    flex: 1;
+  }
+  .pagehead .actions {
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 440px) {
+  header .actions {
+    gap: 5px;
+  }
+  .actions .space {
+    padding: 0 7px;
+  }
+  .metric-label {
+    font-size: 12px;
+  }
+  .calendar button {
+    min-width: 0;
+  }
+  .sort select {
+    max-width: 100%;
+  }
+  .amount.long {
+    white-space: normal;
+  }
+  .unlock {
+    margin-top: 40px;
+  }
+}
+
+.table {
+  max-width: 100%;
+  overflow: auto;
+}
+
+.annual-chart {
+  width: 100%;
+  height: auto;
+  margin: 20px auto 0;
+}

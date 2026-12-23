@@ -22,15 +22,32 @@ FinPilot est une application web de gestion de budget personnel développée ave
 | **Sauvegardes** | Exportez vos données dans un fichier JSON et restaurez-les sur un autre appareil. |
 
 > **Exemple**  
-> Vous mettez 100 € de côté pour un voyage. Enregistrez un transfert de votre compte courant vers votre livret et associez-le à votre objectif « Voyage ». Votre épargne progresse de 100 €, votre solde total reste identique et aucune dépense n’est ajoutée.
+> Vous mettez 100 € de côté pour un voyage. Enregistrez un transfert de votre compte courant vers votre livret et associez-le à votre objectif « Voyage ». Votre épargne progresse de 100 € et votre solde disponible baisse de 100 €. Le livret reste visible dans Comptes. Aucune dépense n’est ajoutée.
 
 ### Confidentialité
 
 FinPilot conserve vos données dans le navigateur de votre appareil. Elles ne sont pas synchronisées automatiquement entre vos appareils.
 
-**Pensez à exporter une sauvegarde** avant d’effacer les données du navigateur ou de changer de téléphone. Le fichier JSON contient vos informations financières en clair. Conservez-le dans un endroit privé et ne le publiez pas sur GitHub.
+**Pensez à exporter une sauvegarde** avant d’effacer les données du navigateur ou de changer de téléphone. Le JSON simple et le CSV contiennent vos informations en clair. Vous pouvez aussi chiffrer votre espace et vos sauvegardes dans Paramètres. Conservez-le dans un endroit privé et ne le publiez pas sur GitHub.
 
 ---
+
+### Première visite
+
+La première visite ouvre la démo. Choisissez **Passer à mon budget** pour créer votre compte directement. L’accueil affiche le solde disponible, hors réserves et comptes liés aux objectifs d’épargne. Retrouvez le détail de chaque solde dans Comptes. Vous pouvez initialiser votre budget, choisir **Plus tard** ou **Revoir la démo**.
+
+Pour vous entraîner, choisissez **Essayer le tutoriel**. Suivez les flèches dans **Préparer** puis **Suivre**. Les deux exercices sont fictifs. Dans votre espace, **Budget → Initialiser mon budget** vous accompagne page par page. Ajoutez vos sources de revenus et vos dépenses une à une. Choisissez **Autre** pour les nommer librement ou pour créer une catégorie. Dans le tutoriel, vous pouvez créer et modifier jusqu’à deux comptes fictifs. Le 1er, préparez le mois en cours. À partir du 2, préparez le mois suivant et indiquez seulement ce qu’il reste à recevoir ou à payer ce mois-ci. Retrouvez les explications dans **Guide → Mode d’emploi**. Au premier compte, vous pouvez indiquer votre nom d’utilisateur ou un pseudo. Modifiez-le ensuite dans **Paramètres → Préférences**. Chaque nouveau compte demande son nom, son solde daté et le choix d’inclure ce solde dans le budget. Le crayon dans Comptes permet de corriger les informations.
+
+[Guide d’initialisation et exemple chiffré](docs/INITIALISATION.md) · [Aperçu du tutoriel](docs/tutoriel.png) · [Initialisation sur mobile](docs/initialisation.png)
+
+### Démarrer
+
+Avec Node 22.12 ou ultérieur, lancez `npm install` puis `npm run dev` dans le dossier du dépôt. Ouvrez le chemin /budget_manager/ indiqué par Vite. Le premier lancement utilise la démo si aucun ancien espace personnel n’est sélectionné. Choisissez Mode démo → Passer à mon budget.
+
+- `npm test` exécute les tests métier. `npm run build` crée dist. `npm run preview` sert la livraison. `npm run smoke` vérifie dist dans Edge.
+- [Installation](docs/INSTALLATION.md) · [Publication](docs/DEPLOYMENT.md) · [Confidentialité](docs/SECURITY.md) · [Sauvegardes](docs/BACKUP_RESTORE.md)
+- [Architecture](docs/ARCHITECTURE.md) · [Données](docs/DATABASE.md) · [Calculs](docs/BUSINESS_RULES.md) · [Excel](docs/EXCEL_MAPPING.md) · [Design](docs/DESIGN_SYSTEM.md)
+- [Tests](docs/TESTS.md) · [Avancement et limites](PROGRESS.md)
 
 ## English
 
@@ -50,10 +67,20 @@ FinPilot is a personal budgeting web app built with **Vue.js**. See all your acc
 | **Backups** | Export your data to a JSON file and restore it on another device. |
 
 > **Example**  
-> You set aside €100 for a trip. Record a transfer from your current account to your savings account and link it to your travel goal. You’re €100 closer to your goal, your total balance stays the same and the transfer doesn’t count as spending.
+> You set aside €100 for a trip. Record a transfer from your current account to your savings account and link it to your travel goal. You’re €100 closer to your goal, your available balance decreases by €100 and the transfer doesn’t count as spending.
 
 ### Privacy
 
 FinPilot stores your data locally in your browser. It doesn’t automatically sync your data across devices.
 
-**Export a backup** before clearing your browser data or switching phones. The JSON file contains your financial information in plain text. Keep it private and never upload it to GitHub.
+**Export a backup** before clearing your browser data or switching phones. Plain JSON and CSV exports are unencrypted. You can also encrypt your local space and backups in Settings. Keep it private and never upload it to GitHub.
+
+### First visit
+
+The first visit opens the demo. Choose **Passer à mon budget** to set up your account right away. The home screen shows your available balance, excluding reserves and accounts linked to savings goals. You can plan now, defer setup or revisit the demo. Choose **Essayer le tutoriel** to practise without changing your data. Follow the arrows to plan a month and track payments. In your own space, open **Budget → Initialiser mon budget** to add income sources and expenses one at a time. Choose **Autre** for a custom name or category. The tutorial lets you try up to two fictional accounts. After the first day of the month, plan the next full month and enter only the amounts still due this month. Use **Guide → Mode d’emploi** to search the help topics. Enter an optional display name when creating your first account. You can edit it in **Paramètres → Préférences**. Set up each account with a name, dated opening balance and a choice of whether to include that balance in your monthly budget. Use the pencil in Comptes to edit it later.
+
+### Getting started
+
+Use Node 22.12 or later. Run `npm install`, then `npm run dev` and open the /budget_manager/ path shown by Vite. The interface is in French. Choose Mode démo → Passer à mon budget to start your own local space. Set the tracking date before recording historical activity.
+
+Run `npm test` for unit tests, `npm run build` to generate dist and `npm run preview` to serve the production build. With Edge installed, `npm run smoke` checks the compiled app. Publish only dist under /budget_manager/. This app has no server-side recovery. Keep an encrypted backup and its password separately.
