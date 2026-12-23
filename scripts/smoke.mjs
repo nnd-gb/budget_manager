@@ -44,9 +44,19 @@ try {
       "analyses",
       "couple",
       "parametres",
+      "guide",
+      "initialisation",
     ]) {
       await page.goto(base + "#/" + path);
-      await page.waitForSelector(path === "epargne" ? ".voyage" : path ? ".pagehead" : ".amount");
+      await page.waitForSelector(
+        ["guide", "initialisation"].includes(path)
+          ? ".planner"
+          : path === "epargne"
+            ? ".voyage"
+            : path
+              ? ".pagehead"
+              : ".amount",
+      );
       await page.waitForTimeout(45);
       const extra = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
       if (extra > 0)
@@ -61,14 +71,14 @@ try {
               .slice(0, 6),
           ),
         ]);
-      if ([390, 1440].includes(width) && ["", "epargne", "budget"].includes(path)) {
+      if ([390, 1440].includes(width) && ["", "epargne", "budget", "guide"].includes(path)) {
         await sharp(await page.screenshot())
           .resize(Math.min(width, 800))
           .png()
           .toFile("node_modules/" + width + path + ".png");
       }
     }
-    console.log("10 routes", width);
+    console.log("12 routes", width);
   }
   await page.goto(base + "#/parametres");
   await page.locator(".tags button").filter({ hasText: "Imprévus" }).click();
@@ -120,13 +130,163 @@ try {
   await click("dialog .danger");
   await page.locator("dialog").waitFor({ state: "hidden" });
   assert.equal(await page.getByText("Transfert test").count(), 0);
-  await click("footer button");
+  const demoAmount = await page.locator(".hero .amount").innerText();
+  await click(".welcome .learn");
+  const forward = () => click(".planner .primary");
+  const addDemoAccount = async () => {
+    await click(".add-account button");
+    await forward();
+  };
+  await addDemoAccount();
+  await addDemoAccount();
+  assert.equal(await page.locator(".planner .account").count(), 2);
+  assert.equal(await page.locator(".add-account").count(), 0);
+  await click(".account .modify");
+  await page.locator(".sample-account input").first().fill("Courant fictif");
+  await forward();
+  await page.waitForSelector("text=Courant fictif");
+  page.once("dialog", (dialog) => dialog.accept());
+  await page.locator(".account .remove").last().click();
+  assert.equal(await page.locator(".planner .account").count(), 1);
+  await addDemoAccount();
+  await forward();
+  for (const title of [
+    "revenus fixes",
+    "revenus variables",
+    "dépenses fixes",
+    "dépenses variables",
+    "épargne",
+  ]) {
+    assert.ok((await page.locator(".planner h2").innerText()).includes(title));
+    await forward();
+  }
+  if (await page.locator(".bridge").count()) await forward();
+  await forward();
+  await page.waitForSelector(".practice");
+  const advance = () => click(".practice form .primary");
+  await advance();
+  await advance();
+  await advance();
+  assert.match(await page.locator(".bank-total").innerText(), /500/);
+  await click(".practice input[type=checkbox]");
+  assert.match(await page.locator(".bank-total").innerText(), /480/);
+  await advance();
+  assert.match(await page.locator(".bank-total").innerText(), /480/);
+  assert.match(await page.locator(".sample").innerText(), /380/);
+  await click(".tabs button:last-child");
+  await page.getByRole("searchbox").fill("salaire");
+  await page.getByText("Mon salaire arrive le 28.", { exact: false }).first().click();
+  await page.getByRole("searchbox").fill("epargne");
+  assert.ok((await page.locator(".answers details").count()) > 0);
+  await click(".tabs button:nth-child(2)");
+  await page.waitForSelector("text=Fais le point sur ton mois");
+  await click(".brand");
+  assert.equal(await page.locator(".hero .amount").innerText(), demoAmount);
+  await click(".welcome .links button:last-child");
+  await click("dialog .setup .primary");
+  assert.equal(await page.locator("dialog .setup input:invalid").count(), 2);
+
+  await field("Nom").fill("Essai annulé");
+  await field("Solde initial").fill("-50");
+  await click("dialog .setup .primary");
+  await page.getByRole("button", { name: "Retour", exact: true }).click();
+  assert.equal(await field("Solde initial").inputValue(), "-50");
+  await page.getByRole("button", { name: "Annuler", exact: true }).click();
+  await page.reload();
+  await page.waitForSelector(".welcome");
+  assert.equal(await page.getByText("Essai annulé").count(), 0);
+  await click(".welcome .links button:last-child");
   await field("Nom").fill("Courant test");
   await field("Solde initial").fill("420");
+  await click("dialog .setup .primary");
+  await click("dialog .setup .primary");
+  await page.locator("dialog input[type=radio]").first().check();
   await save();
+  await page.waitForSelector(".init .planner");
+  await page.setViewportSize({ width: 375, height: 720 });
+  await click(".planner .add-account button");
+  await field("Nom").fill("Provisoire");
+  await field("Solde initial").fill("0");
+  await click("dialog .setup .primary");
+  await page.locator("dialog input[type=radio]").last().check();
+  await save();
+  await page.locator(".account").filter({ hasText: "Provisoire" }).locator(".modify").click();
+  await field("Nom").fill("À retirer");
+  await save();
+  page.once("dialog", (dialog) => dialog.accept());
+  await page.locator(".account").filter({ hasText: "À retirer" }).locator(".remove").click();
+  await page.waitForFunction(() => document.querySelectorAll(".planner .account").length === 1);
+  await page.goto(base + "#/comptes");
+  await click(".pagehead .primary");
+  await field("Nom").fill("Réserve");
+  await field("Solde initial").fill("0");
+  await click("dialog .setup .primary");
+  await page.locator("dialog input[type=radio]").last().check();
+  await save();
+  await page.waitForSelector("text=Hors report");
+  await page.locator("article").filter({ hasText: "Réserve" }).getByLabel("Modifier le compte").click();
+  await field("Solde initial").fill("80");
+  await save();
+  await page.goto(base + "#/");
+  await page.waitForSelector(".amount");
+  assert.match(await page.locator(".hero .amount").innerText(), /500/);
+  await click(".welcome .links button:last-child");
+  await forward();
+  const line = async (name, value, custom = false) => {
+    await click(".add-line");
+    const row = page.locator(".planner fieldset").last();
+    await row.locator(".choice").selectOption({ label: custom ? "Autre" : name });
+    if (custom) await row.locator(".custom-name").fill(name);
+    await row.locator(".line-amount").fill(value);
+    return row;
+  };
+  await line("Salaire principal", "1900", true);
+  await line("Pension", "250");
+  await click(".add-line");
+  assert.equal(await page.locator(".summary-row").count(), 2);
+  await page.locator(".remove-line").last().click();
+  await forward();
+  await forward();
+  await line("Netflix", "15");
+  await forward();
+  await line("Amazon", "12");
+  const other = await line("Concerts", "50", true);
+  await other.locator(".category").selectOption({ label: "Autre · Créer une catégorie" });
+  await other.locator(".custom-category").fill("Culture locale");
+  await line("Courses", "350");
+  await forward();
+  await forward();
+  const midMonth = (await page.locator(".bridge").count()) > 0;
+  if (midMonth) {
+    await page.locator(".bridge input").last().fill("60");
+    assert.match(await page.locator(".planner .tip b").innerText(), /360/);
+    await forward();
+  }
+  assert.equal(await page.locator(".planner .review").count(), 6);
+  await forward();
+  await page.waitForURL("**/#/budget");
+  if (midMonth) {
+    await page.waitForSelector("text=Courses");
+    assert.equal(await page.getByText("Salaire principal", { exact: true }).count(), 0);
+    await click(".next-month");
+  }
+  await page.waitForSelector("text=Salaire principal");
+  await page.waitForSelector("text=Culture locale");
+  await page.waitForSelector("text=Amazon");
+  await page.locator(".line").filter({ hasText: "Netflix" }).getByText("Enregistrer le solde").click();
+  assert.equal(await field("Libellé").inputValue(), "Netflix");
+  assert.equal(await field("Dépense prévue").inputValue(), "Netflix");
+  await click('dialog [aria-label="Fermer"]');
+
+  if (midMonth) await page.getByText("Revenir au mois en cours").click();
+  await page.goto(base + "#/");
+  await page.waitForSelector(".amount");
+  assert.match(await page.locator(".hero .amount").innerText(), /500/);
+  console.log("Tutoriel, recherche, initialisation obligatoire et modification vérifiés");
   await page.reload();
   await page.waitForSelector("text=Courant test");
   assert.equal(await page.getByText("Test musique").count(), 0);
+  await page.setViewportSize({ width: 1440, height: 860 });
   await page.goto(base + "#/parametres");
   const download = page.waitForEvent("download");
   await page.getByText("Exporter JSON", { exact: true }).click();
@@ -152,6 +312,10 @@ try {
   await click(".unlock .primary");
   await page.waitForSelector(".voyage img");
   await page.waitForFunction(() => document.querySelector(".voyage img")?.naturalWidth > 0);
+  await page.goto(base + "#/guide");
+  await page.waitForSelector(".planner");
+  await click(".tabs button:last-child");
+  await page.waitForSelector(".answers details");
   console.log("Persistance, séparation, verrouillage et mode hors connexion vérifiés");
   await page.context().setOffline(false);
   const fresh = await browser.newPage();

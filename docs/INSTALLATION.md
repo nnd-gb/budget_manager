@@ -4,8 +4,10 @@ Depuis la racine du dépôt budget_manager, utiliser Node 22.12 ou plus récent 
 
 1. Lancer `npm install` ou `npm ci` pour respecter exactement package-lock.json.
 2. Exécuter `npm run dev`. Visiter l'adresse affichée avec le suffixe /budget_manager/. Dans Codespaces ouvrir le port transféré par HTTPS, en conservant ce suffixe.
-3. Vérifier la démo, puis ouvrir Mode démo → Passer à mon budget. Pour commencer aujourd'hui, saisir le solde de chaque compte et uniquement les nouvelles opérations. Pour reprendre l'historique, fermer le formulaire et choisir le début du suivi dans Paramètres avant d'ouvrir les comptes à leur date de référence.
-4. Si nécessaire, activer le couple et attribuer les titulaires dans Comptes. Créer un livret, l'exclure du report si son solde est réservé, puis créer l'objectif lié. L'action Transfert peut alimenter l'objectif en une saisie.
-5. Pour installer la version compilée, ouvrir le site en HTTPS, attendre le premier chargement, puis utiliser le menu d'installation du navigateur ou le partage vers l'écran d'accueil sur iOS. Tester une réouverture hors ligne.
+3. Choisir **Essayer le tutoriel** dans la démo ou **Guide** dans la navigation. Suivre les flèches dans **Préparer** et **Suivre** avec les données fictives. Le mode d’emploi est accessible dans le même onglet et fonctionne hors ligne.
+4. Choisir **Passer à mon budget**. Indiquer un nom, la date et le solde du relevé. Sur un budget vierge, choisir la devise. Pour reprendre des opérations anciennes, utiliser une date et un solde antérieurs aux opérations à relever. Confirmer si le montant est disponible pour les dépenses. Répéter pour chaque compte. Pour une correction, utiliser le crayon dans Comptes.
+5. Suivre [l’assistant de préparation](INITIALISATION.md) après le premier compte ou depuis **Budget → Initialiser mon budget**. Vérifier les comptes. Ajouter les sources de revenus et les dépenses une par une, puis les objectifs. Passer les étapes vides. Dès le 2, préparer le mois suivant et indiquer les montants restant à couvrir pour la fin du mois actuel.
+6. Si nécessaire, activer le couple et attribuer les titulaires dans Comptes. Créer un livret, l'exclure du report si son solde est réservé, puis créer l'objectif lié. L'action Transfert peut alimenter l'objectif en une saisie.
+7. Pour installer la version compilée, ouvrir le site en HTTPS, attendre le premier chargement, puis utiliser le menu d'installation du navigateur ou le partage vers l'écran d'accueil sur iOS. Tester une réouverture hors ligne.
 
 Le développement et la prévisualisation ont généralement des ports différents. Ils ne partagent pas les données. Ne pas ouvrir index.html par double-clic.

@@ -1,3 +1,4 @@
+import { initializeAccount, canInitializeBook } from "../services/setup";
 import { computed, ref, nextTick } from "vue";
 import { storeToRefs } from "pinia";
 import { router } from "../router";
@@ -109,7 +110,14 @@ export function useUI() {
       ...override,
     };
     const f = form.value;
-    if (k === "accounts" && !s.db.accounts.length) f.begin = s.db.start;
+    if (k === "accounts" && !row) {
+      f.start = "";
+      f.currency = s.db.currency;
+      f.couple = s.db.couple;
+      f.profile = s.db.profile;
+      f.partner = s.db.partner;
+      f.begin = canInitializeBook(s.db) && s.db.start <= today ? s.db.start : today;
+    }
     if (k === "goals" || k === "debts") f.begin = row?.begin || s.db.start;
     if (k === "plans") f.goal = f.goal || "";
     if (!row && k === "tx") {
@@ -134,6 +142,8 @@ export function useUI() {
       value: p.remaining ?? p.value,
       kind: p.kind,
       cat: p.cat,
+      sub: p.sub || "",
+      name: p.sub || p.name || "",
       date: dt,
       wait: dt > today,
       fixed: !!p.fixed,
@@ -183,6 +193,15 @@ export function useUI() {
           ],
         });
       } else {
+        if (k === "accounts" && !f.id) {
+          if (canInitializeBook(d)) {
+            d.couple = f.couple;
+            d.profile = f.profile.trim() || "Moi";
+            d.partner = f.partner.trim() || "Partenaire";
+            if (!f.couple) f.owner = 0;
+          }
+          initializeAccount(d, f);
+        }
         if (k === "accounts")
           Object.assign(x, {
             bank: f.bank || "",
@@ -217,6 +236,7 @@ export function useUI() {
           });
         if (k === "plans")
           Object.assign(x, {
+            ...(f.kind === 0 && f.sub?.trim() ? { sub: f.sub.trim() } : {}),
             rec: !!f.rec,
             day: +f.day || 0,
             until: f.rec ? f.until || "" : "",
@@ -259,7 +279,20 @@ export function useUI() {
       }
       await s.commit(d);
       if (k === "tx" || k === "plans") s.month = f.m;
+      if (k === "accounts" && !f.id) {
+        s.month = now;
+        s.notify("Compte créé. Modifiable dans Comptes avec le crayon.");
+      }
       close();
+      if (
+        k === "accounts" &&
+        !f.id &&
+        d.accounts.length === 1 &&
+        !d.plans.length &&
+        s.mode === "own" &&
+        page.value !== 11
+      )
+        go(11);
     } catch (e) {
       error.value = e instanceof Error ? e.message : String(e);
     }

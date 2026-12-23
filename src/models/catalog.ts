@@ -20,6 +20,7 @@ export const pages = [
     "ChartNoAxesCombined",
     "Settings",
     "Users",
+    "BookOpen",
   ],
   types = [
     "Dépense",
@@ -91,6 +92,7 @@ export const labels = [
   "Analyses",
   "Paramètres",
   "Couple",
+  "Guide",
 ];
 export const currencies = ["EUR", "USD", "CAD", "GBP", "CHF", "XAF", "XOF", "MAD"];
 export const unit = (currency: string) => (["XAF", "XOF"].includes(currency) ? 1 : 100);

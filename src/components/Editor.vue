@@ -1,4 +1,7 @@
 <script setup lang="ts">
+import { computed } from "vue";
+import { plansFor } from "../services/finance";
+import AccountSetup from "./AccountSetup.vue";
 import { useUI } from "../composables/ui";
 const {
   modal,
@@ -19,10 +22,20 @@ const {
   switchMode,
   mode,
   busy,
-  accounts,
   allCats,
   db,
 } = useUI();
+const expenses = computed(() =>
+  kind.value === "tx"
+    ? plansFor(db.value, form.value.m).filter((p) => p.kind === 0 && p.cat === form.value.cat && p.sub)
+    : [],
+);
+function chooseExpense(event: Event) {
+  const f = form.value;
+  const selected = (event.target as HTMLSelectElement).value;
+  if (!f.name || f.name === f.sub) f.name = selected;
+  f.sub = selected;
+}
 const capture = (node: unknown) => {
   modal.value = node as HTMLDialogElement | undefined;
 };
@@ -42,9 +55,11 @@ const choices = [
       <div class="head">
         <h2>
           {{
-            ["space", "month", "category"].includes(kind)
-              ? titles[kind]
-              : (form.id ? "Modifier" : "Ajouter") + " · " + titles[kind]
+            kind === "accounts" && !form.id
+              ? "Initialiser un compte"
+              : ["space", "month", "category"].includes(kind)
+                ? titles[kind]
+                : (form.id ? "Modifier" : "Ajouter") + " · " + titles[kind]
           }}
         </h2>
         <button aria-label="Fermer" @click="close"><Icon name="X"></Icon></button>
@@ -63,10 +78,11 @@ const choices = [
           </button>
         </div>
       </template>
+      <AccountSetup v-else-if="kind === 'accounts' && !form.id" />
       <form v-else @submit.prevent="save">
-        <p v-if="kind === 'accounts' && !accounts.length">
-          Commence avec le solde du jour. Pour reprendre des opérations plus anciennes, modifie le début du
-          suivi dans les paramètres.
+        <p v-if="kind === 'accounts'">
+          Le solde initial est celui de ta date de départ. Le modifier recalcule tout l’historique de ce
+          compte.
         </p>
         <template v-if="['accounts', 'debts', 'goals', 'category', 'reminders'].includes(kind)">
           <label>
@@ -95,7 +111,12 @@ const choices = [
             ><label>Montant facultatif<input inputmode="decimal" v-model="form.value" /></label
           ></template>
           <label v-if="['accounts', 'debts', 'goals'].includes(kind)"
-            >Date de départ<input type="date" required v-model="form.begin" :min="db.start"
+            >Date de départ<input
+              type="date"
+              required
+              v-model="form.begin"
+              :max="kind === 'accounts' ? today : undefined"
+              :min="db.start"
           /></label>
           <template v-if="kind === 'accounts'">
             <label v-if="db.couple"
@@ -104,7 +125,8 @@ const choices = [
               </select></label
             >
             <label class="check"
-              ><input type="checkbox" v-model="form.exclude" />Exclure du report budgétaire</label
+              ><input type="checkbox" v-model="form.exclude" />Garder le solde de côté (hors report
+              budgétaire)</label
             >
             <label v-if="form.id" class="check"
               ><input type="checkbox" v-model="form.archived" />Archiver ce compte</label
@@ -167,24 +189,62 @@ const choices = [
           </label>
           <label v-if="[0, 1, 5].includes(form.kind)">
             Catégorie
-            <select required v-model="form.cat" @change="form.sub = ''">
+            <select
+              required
+              v-model="form.cat"
+              @change="
+                if (kind === 'tx') {
+                  if (form.name === form.sub) form.name = '';
+                  form.sub = '';
+                }
+              "
+            >
               <option
                 v-for="s of form.kind === 1
-                  ? ['Salaire', 'Aides', 'Freelance', 'Autres', ...db.custom]
+                  ? [
+                      ...new Set([
+                        'Salaire',
+                        'Aides',
+                        'Freelance',
+                        'Autres',
+                        ...db.tx.filter((t) => t.kind === 1).map((t) => t.cat),
+                        ...db.plans.filter((p) => p.kind === 1).map((p) => p.cat),
+                        form.cat,
+                      ]),
+                    ]
                   : allCats"
               >
                 {{ s }}
               </option>
             </select>
           </label>
+          <label v-if="form.kind === 1 && kind === 'plans'" class="check"
+            ><input type="checkbox" v-model="form.fixed" />Revenu fixe</label
+          >
           <template v-if="form.kind === 0"
             ><label class="check"><input type="checkbox" v-model="form.fixed" />Dépense fixe</label
             ><label v-if="kind === 'tx'" class="check"
               ><input type="checkbox" v-model="form.pleasure" />Plaisir (sinon obligatoire)</label
             ></template
           >
+          <label v-if="kind === 'plans' && form.kind === 0"
+            >Nom de la dépense (facultatif)<input
+              maxlength="60"
+              v-model="form.sub"
+              placeholder="Ex. Netflix"
+          /></label>
           <template v-if="kind === 'tx'">
-            <label v-if="[0, 1, 5].includes(form.kind)"
+            <label v-if="[0, 5].includes(form.kind) && expenses.length"
+              >Dépense prévue
+              <select :value="form.sub || ''" @change="chooseExpense">
+                <option value="">Autre dépense</option>
+                <option v-for="p in expenses" :value="p.sub">{{ p.sub }}</option>
+                <option v-if="form.sub && !expenses.some((p) => p.sub === form.sub)" :value="form.sub">
+                  {{ form.sub }}
+                </option>
+              </select>
+            </label>
+            <label v-else-if="[0, 1, 5].includes(form.kind)"
               >Sous-catégorie<input list="subs" v-model="form.sub" /><datalist id="subs">
                 <option
                   v-for="sub of db.tags.find((c) => c.name === form.cat)?.subs"
@@ -301,6 +361,15 @@ const choices = [
             placeholder="AAAA-MM"
           />
         </label>
+        <small v-if="kind === 'plans'"
+          >Une prévision ne change pas ton solde. Enregistre le paiement une seule fois lorsqu’il a
+          lieu.</small
+        >
+        <small v-if="kind === 'tx'">{{
+          isTransfer
+            ? "Un seul enregistrement met à jour les deux comptes et l’éventuel objectif."
+            : "La date réelle suit ton relevé. Pour un salaire reçu en fin de mois, tu peux choisir le mois suivant pour le budget."
+        }}</small>
         <p v-if="error" role="alert">{{ error }}</p>
         <div class="actions">
           <button type="button" class="danger" v-if="form.id" @click="remove">Supprimer</button>

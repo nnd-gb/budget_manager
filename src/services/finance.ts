@@ -35,12 +35,23 @@ export function stats(rows: Entry[]) {
     s = sum(rows, saved);
   return { i, e, s, living: i - e, left: i - e - s };
 }
+export const expenseName = (s?: string) => (s || "").trim().toLowerCase();
+export function planKey(p: Plan) {
+  return JSON.stringify([p.kind, p.cat, p.goal || "", expenseName(p.sub)]);
+}
+// Une dépense nommée est prioritaire sur la ligne générique de sa catégorie.
+export function matchesExpense(p: Plan, t: Entry, plans: Plan[]) {
+  if (p.cat !== t.cat) return false;
+  const name = expenseName(t.sub || t.name);
+  if (p.sub) return expenseName(p.sub) === name;
+  return !name || !plans.some((q) => q.kind === 0 && q.cat === p.cat && expenseName(q.sub) === name);
+}
 export function plansFor(d: Book, m: string) {
   const active = new Map<string, Plan>();
   for (const p of d.plans
     .filter((p) => p.m === m || (p.rec && p.m < m && (!p.until || p.until >= m)))
     .sort((a, b) => a.m.localeCompare(b.m)))
-    active.set(JSON.stringify([p.kind, p.cat, p.goal || ""]), p);
+    active.set(planKey(p), p);
   const all = [...active.values()];
   // Une cible globale couvre le solde des objectifs sans compter deux fois une enveloppe.
   const targeted = all.filter((p) => p.kind === 3 && p.goal);
@@ -54,7 +65,9 @@ export function plansFor(d: Book, m: string) {
           ? p.goal
             ? p.goal === t.goal
             : !targeted.some((q) => q.goal === t.goal)
-          : p.cat === t.cat),
+          : p.kind === 0
+            ? matchesExpense(p, t, all)
+            : p.cat === t.cat),
     );
     const amount = p.kind === 1 ? inc : p.kind === 3 ? saved : out;
     const used = sum(

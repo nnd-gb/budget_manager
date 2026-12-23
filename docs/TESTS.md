@@ -6,12 +6,22 @@ Lancer `npm ci`, `npm test`, `npm run build` puis `npm run smoke`. Le dernier sc
 
 ## Résultats de cette livraison
 
-- 33 tests Vitest réussis dans tests/budget.test.ts. Les cas couvrent comptes, soldes, dépenses, revenus, transferts, épargne, dettes, intérêts, attentes, corrections, suppression, report, année, mois court, récurrences, enveloppes, migration, import, CSV, arrondis, intégrité, déchiffrement et concurrence. Dexie est exercé avec fake-indexeddb puis dans un navigateur réel.
+- 47 tests Vitest réussis dans tests/budget.test.ts, tests/onboarding.test.ts et tests/monthSetup.test.ts. Les cas couvrent comptes, soldes, dépenses, revenus, transferts, épargne, dettes, intérêts, attentes, corrections, suppression, report, année, mois court, récurrences, enveloppes, migration, import, CSV, arrondis, intégrité, déchiffrement et concurrence. Dexie est exercé avec fake-indexeddb puis dans un navigateur réel.
 - TypeScript strict et compilation Vite réussis. L'accueil a aussi été ouvert via le serveur de développement Vite.
-- scripts/smoke.mjs a parcouru les dix routes à 320, 375, 390, 430, 768, 1024, 1440 et 1920 pixels dans Edge sans débordement horizontal de la page. Les tableaux défilent localement. Pas d'erreur JavaScript observée dans le parcours principal.
+- scripts/smoke.mjs a parcouru les douze routes à 320, 375, 390, 430, 768, 1024, 1440 et 1920 pixels dans Edge sans débordement horizontal de la page. Les tableaux défilent localement. Pas d'erreur JavaScript observée dans le parcours principal.
 - Création d'une sous-catégorie avec icône, d'un rappel, d'une prévision, d'un investissement, d'une dette et d'une dépense. Ajout, modification et suppression d'un transfert affecté. Vérification du rechargement et passage à l'espace personnel.
 - Création de compte personnel, téléchargement JSON, restauration avec confirmation, protection par mot de passe, rechargement, déverrouillage hors ligne et chargement de la photo d'épargne depuis le cache. Migration d'une fixture v1 dans un autre profil puis rechargement, contrôle de l'absence de doublon et préservation de l'ancienne clé.
 - Les essais initiaux ont mis en évidence une date de démo trop longue pour un mois, une transition de largeur à 320 px et un fragment de route dans la clé du cache. Corrections intégrées avant la dernière exécution.
+
+Le parcours Edge vérifie aussi le tutoriel interactif et le solde de la démo avant et après exercice, la recherche sans accent, la lecture hors ligne, l’annulation après retour, les champs obligatoires, un second compte à zéro hors report et sa modification.
+
+## Initialisation du mois
+
+Les dix tests de monthSetup couvrent le 1er et le 2, le 29 février, décembre vers janvier, les cinq groupes, deux salaires distincts, un objectif existant, la récurrence, les dates passées, les montants invalides, les doublons, les opérations en attente et l’absence de mouvement bancaire. Ils vérifient aussi la répartition des paiements, remboursements et attentes entre dépenses d’une même catégorie, le calcul du complément sur une ligne générique et la création d’une catégorie personnalisée.
+
+Dans Edge, le scénario crée deux comptes fictifs, vérifie la limite, en modifie un, en supprime un, enchaîne les deux exercices puis initialise un budget personnel à 375 px. Il modifie et retire un compte provisoire, saisit deux revenus fixes, Netflix et Amazon dans Abonnements, Concerts dans une catégorie créée à la volée et Courses dans Alimentation. Il contrôle le préremplissage d’un paiement Netflix. En cours de mois, il vérifie que 420 € disponibles et 80 € hors report donnent une estimation de 360 € après 60 € de courses prévues, avec un total bancaire inchangé de 500 €. Il ouvre le mois préparé puis revient au mois courant.
+
+Un essai Edge complémentaire à 375 px avec la date locale simulée du 1er janvier 2027 vérifie le profil en couple, la conservation du titulaire dans l’éditeur, la création d’un seul revenu variable en janvier et l’absence d’étape de transition.
 
 ## Comparaisons avec les règles du classeur
 

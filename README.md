@@ -32,6 +32,12 @@ FinPilot conserve vos données dans le navigateur de votre appareil. Elles ne so
 
 ---
 
+### Première visite
+
+Dans la démo, choisissez **Essayer le tutoriel**. Suivez les flèches dans **Préparer** puis **Suivre**. Les deux exercices sont fictifs. Dans votre espace, **Budget → Initialiser mon budget** vous accompagne page par page. Ajoutez vos sources de revenus et vos dépenses une à une. Choisissez **Autre** pour les nommer librement ou pour créer une catégorie. Dans le tutoriel, vous pouvez créer et modifier jusqu’à deux comptes fictifs. Le 1er, préparez le mois en cours. À partir du 2, préparez le mois suivant et indiquez seulement ce qu’il reste à recevoir ou à payer ce mois-ci. Retrouvez les explications dans **Guide → Mode d’emploi**. Chaque nouveau compte demande son nom, son solde daté et le choix d’inclure ce solde dans le budget. Le crayon dans Comptes permet de corriger les informations.
+
+[Guide d’initialisation et exemple chiffré](docs/INITIALISATION.md) · [Aperçu du tutoriel](docs/tutoriel.png) · [Initialisation sur mobile](docs/initialisation.png)
+
 ### Démarrer
 
 Avec Node 22.12 ou ultérieur, lancez `npm install` puis `npm run dev` dans le dossier du dépôt. Ouvrez le chemin /budget_manager/ indiqué par Vite. Le premier lancement utilise la démo si aucun ancien espace personnel n’est sélectionné. Choisissez Mode démo → Passer à mon budget.
@@ -66,6 +72,10 @@ FinPilot is a personal budgeting web app built with **Vue.js**. See all your acc
 FinPilot stores your data locally in your browser. It doesn’t automatically sync your data across devices.
 
 **Export a backup** before clearing your browser data or switching phones. Plain JSON and CSV exports are unencrypted. You can also encrypt your local space and backups in Settings. Keep it private and never upload it to GitHub.
+
+### First visit
+
+Choose **Essayer le tutoriel** to practise without changing your data. Follow the arrows to plan a month and track payments. In your own space, open **Budget → Initialiser mon budget** to add income sources and expenses one at a time. Choose **Autre** for a custom name or category. The tutorial lets you try up to two fictional accounts. After the first day of the month, plan the next full month and enter only the amounts still due this month. Use **Guide → Mode d’emploi** to search the help topics. Set up each account with a name, dated opening balance and a choice of whether to include that balance in your monthly budget. Use the pencil in Comptes to edit it later.
 
 ### Getting started
 

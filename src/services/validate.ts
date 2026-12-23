@@ -1,6 +1,6 @@
 import type { Book } from "../models/book";
 import { currencies } from "../models/catalog";
-import { saved, capital, sum } from "./finance";
+import { planKey, saved, capital, sum } from "./finance";
 import { today } from "../utils/date";
 export function check(ok: unknown, msg = "Données invalides ou incomplètes.") {
   if (!ok) throw Error(msg);
@@ -97,6 +97,7 @@ export function validate(d: Book) {
         p.value > 0 &&
         [0, 1, 3].includes(p.kind) &&
         text(p.cat) &&
+        (p.sub === undefined || (p.kind === 0 && text(p.sub))) &&
         typeof p.rec === "boolean" &&
         Number.isInteger(p.day) &&
         p.day >= 0 &&
@@ -106,7 +107,7 @@ export function validate(d: Book) {
       (!p.account || account(p.account)) && (!p.goal || (p.kind === 3 && goal(p.goal))),
       "Prévision liée à cet élément.",
     );
-    const key = JSON.stringify([p.m, p.kind, p.cat, p.goal || ""]);
+    const key = p.m + planKey(p);
     check(!keys.has(key), "Prévision déjà présente pour ce mois.");
     keys.add(key);
   }

@@ -32,6 +32,7 @@ const remind = computed(
   () =>
     mode.value === "own" &&
     page.value !== 8 &&
+    page.value < 10 &&
     db.value.tx.length > 0 &&
     Date.now() - Number(localStorage.getItem("fpBackup") || 0) > 30 * 86400000,
 );
@@ -114,7 +115,7 @@ onMounted(() => {
         FinPilot
       </button>
       <nav :class="{ open: mobile }">
-        <button v-for="i in [0, 1, 3, 7]" :class="{ active: page === i }" @click="go(i)">
+        <button v-for="i in [0, 1, 3, 7, 10]" :class="{ active: page === i }" @click="go(i)">
           {{ labels[i] }}
         </button>
         <div class="more">
@@ -147,7 +148,7 @@ onMounted(() => {
       </div>
     </header>
     <main>
-      <div class="pagehead" v-if="page && page !== 5">
+      <div class="pagehead" v-if="page && page !== 5 && page < 10">
         <h1>{{ labels[page] }}</h1>
         <div class="actions">
           <div class="picker" v-if="page !== 8">
@@ -169,7 +170,7 @@ onMounted(() => {
         <button class="text" @click="go(8)">Pense à sauvegarder ton budget sur cet appareil →</button>
       </aside>
       <RouterView />
-      <footer>
+      <footer v-if="page < 10">
         <span>{{
           mode === "demo" ? "Données de démonstration" : "Budget personnel · Stockage local"
         }}</span>

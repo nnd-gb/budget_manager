@@ -13,6 +13,7 @@ export interface Account extends Entity {
   archived?: boolean;
 }
 export interface Plan {
+  sub?: string;
   id: string;
   m: string;
   kind: number;

@@ -22,7 +22,7 @@ Le solde est nul avant l'ouverture puis vaut ouverture + mouvements validés jus
 
 ## Plan, calendrier et synthèse
 
-- Une prévision est identifiée par type, catégorie et éventuel objectif. Pour le mois demandé, retenir le début le plus récent parmi les plans applicables (fin incluse). Une exception ponctuelle expire dès le mois suivant. Une prévision globale d'épargne est réduite du montant des prévisions ciblées, avec un minimum de zéro. Les versements ciblés sont exclus du réalisé global résiduel.
+- Une prévision est identifiée par type, catégorie, nom de dépense éventuel et objectif éventuel. Pour le mois demandé, retenir le début le plus récent parmi les plans applicables (fin incluse). Une exception ponctuelle expire dès le mois suivant. Une prévision globale d'épargne est réduite du montant des prévisions ciblées, avec un minimum de zéro. Les versements ciblés sont exclus du réalisé global résiduel.
 - Reste à enregistrer par ligne = max(0, prévu − réalisé − attentes). Les échéances au jour 31 sont ramenées au dernier jour valide. Un remboursement déjà saisi dans le mois masque le rappel de la dette. Un rappel manuel reste informatif.
 - Dépenses à venir = somme des max(0, prévu − réalisé) des dépenses. Les attentes déjà prévues ne sont pas déduites une seconde fois. Une attente hors plan est visible dans les comptes. Projection de fin de mois = reste à dépenser − dépenses à venir. Cette projection reste budgétaire et ignore revenus et épargne à venir.
 - Reste sur revenus = revenus − dépenses nettes − épargne nette. Écart = réel − prévu. Taux d'épargne = épargne nette / revenus. Les moyennes annuelles divisent les flux par douze, y compris les mois sans activité. Les stocks de dette et de solde ne sont pas additionnés.
@@ -35,3 +35,19 @@ Le cumul d'objectif vaut initial + versements − retraits à date réelle. Prog
 Le capital remboursé vaut capital déjà payé + somme des paiements hors intérêts. Le capital restant est le capital initial diminué du capital remboursé. L'estimation simple des intérêts vaut capital restant × taux annuel en pourcentage × mois entiers restants / 1 200, arrondie à l'unité minimale. Aucun tableau d'amortissement contractuel n'est déduit.
 
 Un changement de devise de même précision conserve les chiffres après confirmation. Les changements entre francs entiers et devises en centimes sont bloqués en présence de montants.
+
+## Premier mois et transition
+
+Le [parcours de préparation](INITIALISATION.md) utilise le jour local au démarrage de l’application. Le 1er, le budget complet commence immédiatement. Du 2 au dernier jour, il commence le 1er du mois suivant. La date du relevé initial reste indépendante. Un jour de paiement déjà passé est retiré de la ligne temporaire et conservé pour le mois complet.
+
+Les revenus fixes, les charges fixes, les enveloppes variables et les versements d’épargne se répètent par défaut. Les revenus variables sont ponctuels par défaut. La répétition se règle ligne par ligne. Deux salaires exigent deux noms distincts, même sur deux comptes différents. Les prévisions actives existantes sont protégées.
+
+Pour le mois entamé, un champ vide ou nul ne crée rien. Un complément positif crée une prévision ponctuelle. Sa cible additionne les opérations nettes validées, celles en attente et le complément de cette ligne ou de cet objectif. Avec 10 € payés, 10 € en attente et 60 € supplémentaires, la cible est de 80 € et le reste est de 60 €. Un remboursement net qui rendrait la cible nulle ou négative demande une vérification.
+
+Au premier démarrage sans journal ni prévisions, l’estimation de fin de mois part des soldes inclus, ajoute les revenus encore attendus et soustrait dépenses et épargne restantes. Elle est masquée en présence de comptes archivés ou de lignes de transition utilisant un compte hors report. Les prévisions ne modifient jamais le relevé. Le report réel utilise les mouvements validés.
+
+## Plusieurs dépenses dans une catégorie
+
+Deux lignes distinctes comme Netflix et Amazon peuvent partager la catégorie Abonnements. Chacune a son montant, sa récurrence, son compte et sa progression. Les analyses par catégorie les regroupent. Les paiements, remboursements et opérations en attente sont rapprochés par catégorie et nom de dépense, sans distinction de casse pour le nom. Le libellé exact de la transaction sert de solution de repli quand la sous-catégorie est vide.
+
+Une ligne générique sans nom distinct reçoit les opérations restantes de la catégorie. Son montant s’ajoute à celui des lignes nommées. Pour prévoir 30 € au total dont Netflix à 12 €, prévoir 18 € pour les autres abonnements. Si un nom de dépense est identique à sa catégorie, l’assistant conserve une ligne générique. Une prévision nommée déjà active ne peut pas être écrasée depuis l’assistant.

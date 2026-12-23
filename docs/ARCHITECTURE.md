@@ -6,8 +6,20 @@ Les modèles et calculs purs sont indépendants du navigateur. Les services de c
 
 ## Parcours du code
 
-- main.ts monte App.vue et inscrit le worker en production. router/index.ts relie dix routes à neuf vues, dont Projects partagée.
+- main.ts monte App.vue et inscrit le worker en production. router/index.ts relie douze routes à onze vues, dont Projects partagée.
 - composables/ui.ts prépare la saisie et la navigation. components/Editor.vue contient les champs du dialogue. DataTools.vue gère la restauration et le verrouillage. Overview, BalanceChart, ProjectDetail, Breakdown et YearTable sont des présentations réutilisables.
 - stores/budget.ts pilote la session, les filtres et les projections. models/book.ts décrit les contrats. catalog.ts porte les libellés, demo.ts les exemples fictifs.
 - services/finance.ts calcule les chiffres. validate.ts contrôle l'agrégat avant toute écriture. database/repository.ts applique la transaction, services/crypto.ts les opérations Web Crypto et services/backup.ts la compatibilité des sauvegardes.
 - assets/style.css conserve la base graphique. extra.css ajoute les vues complémentaires. Les SVG d'Icon.vue proviennent d'un dictionnaire statique local.
+
+## Accompagnement
+
+Welcome.vue affiche la première action utile sur l’accueil. Les clés locales fpWelcome-demo et fpWelcome-own ne conservent que le choix de masquer le conseil. Guide.vue propose la simulation MonthWizard.vue, l’exercice Practice.vue et les fiches recherchables de models/guide.ts. L’exercice emploie models/exercise.ts, sans aucune écriture dans le dépôt. Le changement d’écran réinitialise l’exercice.
+
+Editor.vue utilise AccountSetup.vue lors de toute création interactive. services/setup.ts valide le choix du report et réserve la configuration de la devise et du début du suivi aux budgets vierges. La seconde étape valide le brouillon dans la transaction Dexie habituelle. Le crayon conserve l’éditeur complet. Les imports et comptes existants ne sont pas réinitialisés.
+
+## Préparer puis suivre
+
+La route `#/initialisation` monte Initialization.vue et MonthWizard.vue. Le Guide utilise le même composant en mode fictif avec un budget isolé. SetupAccounts.vue gère les comptes fictifs en mémoire et utilise l’éditeur existant pour les comptes personnels. SetupLine.vue adapte les menus au groupe et distingue le nom de la dépense de sa catégorie. GuideArrow.vue fournit le repère visuel.
+
+Le service monthSetup.ts choisit les périodes, contrôle les noms et construit une copie du budget. Le récapitulatif utilise summary sur cette copie. En mode personnel, seule la confirmation appelle commit pour enregistrer le lot validé. Le calendrier revient au mois courant. Le premier compte personnel ouvre automatiquement cette route si aucune prévision n’existe. Les comptes supplémentaires créés dans l’assistant conservent leur propre validation.

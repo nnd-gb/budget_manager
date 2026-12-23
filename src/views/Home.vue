@@ -2,12 +2,14 @@
 import { useUI } from "../composables/ui";
 const { page, metrics, edit, go, monthText, money, line, month, masked, splitBalance, summaryNow } =
   useUI();
+import Welcome from "../components/Welcome.vue";
 import Ledger from "./Ledger.vue";
 import Overview from "../components/Overview.vue";
 import BalanceChart from "../components/BalanceChart.vue";
 const portrait = import.meta.env.BASE_URL + "portrait.webp";
 </script>
 <template>
+  <Welcome />
   <section v-if="!page" class="hero">
     <img class="portrait" :src="portrait" alt="" fetchpriority="high" />
     <div class="intro">

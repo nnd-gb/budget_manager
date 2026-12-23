@@ -9,3 +9,9 @@ SavingsHero.vue reprend la composition de l'accueil. Le bocal et Paris se fonden
 Icon.vue utilise une collection locale de tracés SVG. Les nouveaux motifs Melody (deux notes), Storm (nuage avec éclair), Online (fenêtre avec renouvellement), Power, Phone, Sport et Users sont dessinés sur une grille 24 × 24. Les réglages permettent de modifier l'association à une catégorie, y compris les catégories personnelles. Seules les clés du catalogue sélectionnent un dessin.
 
 La grille s'empile sur mobile. Les tableaux annuels défilent dans leur propre conteneur. Les champs ont des libellés, les boutons graphiques un intitulé accessible et les formulaires s'ouvrent dans un dialogue natif.
+
+## Flèches du parcours guidé
+
+GuideArrow utilise un tracé SVG doré qui pointe vers une action, un champ ou une consigne. Il reste décoratif pour les lecteurs d’écran. Le mouvement est limité et désactivé si la personne préfère réduire les animations. La flèche accompagne l’ajout de la première ligne, puis la suite du parcours. Les listes natives et les boutons restent accessibles au clavier.
+
+La préparation associe la progression et les champs à gauche, le mois et les totaux à droite. Sur un écran étroit, le résumé suit les champs. Chaque page vide peut être passée. Les lignes complètes se replient à l’ajout suivant et restent modifiables. Voir [le tutoriel](tutoriel.png) et [le formulaire mobile](initialisation.png).

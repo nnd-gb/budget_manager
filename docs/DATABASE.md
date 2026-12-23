@@ -8,7 +8,7 @@ Dexie ouvre FinPilotDB, schéma 1, table spaces indexée par id (demo ou own). C
 | accounts | id, name, bank, color, start, begin, owner, exclude, archived | Titulaire 0, 1 ou 2 pour le commun |
 | tx | id, kind, value, date, m, cat, sub, wait, interest, created, updated | account obligatoire, to pour les mouvements internes, goal et debt selon le type |
 | custom et tags | Noms, icon, subs | Nom immuable utilisé par le journal v1. Les sous-catégories restent libres |
-| plans | m, rec, until, day, value, kind, cat | Compte proposé et objectif facultatifs |
+| plans | m, rec, until, day, value, kind, cat, sub | Compte proposé et objectif facultatifs |
 | goals | start, target, begin, date, investment | Compte lié facultatif. Les investissements sont des objectifs identifiés par un indicateur |
 | debts | start, target, rate, monthly, day, date | Historique lié par tx.debt |
 | reminders | name, date, value | Aucun effet bancaire |
@@ -18,3 +18,9 @@ Les identifiants sont uniques à travers les collections métier d'un espace. Un
 Les lectures se font en mémoire par espace. Le dépôt vérifie la révision sous transaction Dexie avant remplacement. En cas de conflit, recharger avant de ressaisir. Pour les gros historiques, mesurer le coût de la sérialisation complète avant d'introduire une partition par exercice. Une évolution structurelle passera par une nouvelle version Dexie et une migration du format dans unpack après déverrouillage.
 
 localStorage conserve fpMode, fpBackup et fpTimeout. Les anciennes clés sont lues au premier accès seulement. Les détails de reprise figurent dans BACKUP_RESTORE.md.
+
+## Initialisation mensuelle
+
+Le schéma Dexie reste inchangé. Le champ facultatif `plans[].sub` précise le nom de la dépense dans la catégorie `cat`. Les anciennes lignes restent lisibles. Les brouillons restent en mémoire et disparaissent à la sortie du parcours. Les lignes confirmées utilisent `plans` avec `kind` (1 revenu, 0 dépense, 3 épargne), `fixed`, `rec`, `m`, `day`, `account` et, pour l’épargne, `goal`. Les anciens revenus sans indicateur fixe restent libellés « Revenu ». Les compléments du mois courant sont des lignes ordinaires avec `rec: false`.
+
+Les noms personnalisés de sources de revenus restent dans les prévisions et le journal. Les catégories de dépenses supplémentaires rejoignent `custom` et les projets créés rejoignent `goals` dans le même enregistrement que les prévisions. Aucun mouvement n’est ajouté à `tx`. Le profil et les comptes sont enregistrés séparément lors de leur confirmation.
