@@ -6,7 +6,7 @@ Lancer `npm ci`, `npm test`, `npm run build` puis `npm run smoke`. Le dernier sc
 
 ## Résultats de cette livraison
 
-- 55 tests Vitest réussis dans tests/budget.test.ts, tests/onboarding.test.ts, tests/monthSetup.test.ts et tests/profile.test.ts. Les cas couvrent comptes, soldes, dépenses, revenus, transferts, épargne, dettes, intérêts, attentes, corrections, suppression, report, année, mois court, récurrences, enveloppes, migration, import, CSV, arrondis, intégrité, déchiffrement et concurrence. Dexie est exercé avec fake-indexeddb puis dans un navigateur réel.
+- 62 tests Vitest réussis dans tests/planning.test.ts, tests/budget.test.ts, tests/onboarding.test.ts, tests/monthSetup.test.ts et tests/profile.test.ts. Les cas couvrent comptes, soldes, dépenses, revenus, transferts, épargne, dettes, intérêts, attentes, corrections, suppression, report, année, mois court, récurrences, enveloppes, migration, import, CSV, arrondis, intégrité, déchiffrement et concurrence. Dexie est exercé avec fake-indexeddb puis dans un navigateur réel.
 - TypeScript strict et compilation Vite réussis. L'accueil a aussi été ouvert via le serveur de développement Vite.
 - scripts/smoke.mjs a parcouru les douze routes à 320, 375, 390, 430, 768, 1024, 1440 et 1920 pixels dans Edge sans débordement horizontal de la page. Les tableaux défilent localement. Pas d'erreur JavaScript observée dans le parcours principal.
 - Création d'une sous-catégorie avec icône, d'un rappel, d'une prévision, d'un investissement, d'une dette et d'une dépense. Ajout, modification et suppression d'un transfert affecté. Vérification du rechargement et passage à l'espace personnel.
@@ -46,3 +46,8 @@ Avec 1 000 € et 200 €, un transfert de 100 € donne 900 € et 300 €. La 
 ## Vérifications complémentaires
 
 Sur un téléphone réel, valider l'installation, la reprise après éviction du cache, le clavier décimal et les zones sûres. Vérifier la navigation au lecteur d'écran, la mise à jour entre deux versions publiées et le retour depuis un fichier chiffré sur un autre appareil. Les tests automatiques ne couvrent pas toutes les combinaisons de formulaires ni tous les navigateurs.
+
+## Transactions, révisions et graphiques
+
+- Les tests de calcul couvrent le salaire et le loyer décalés, l’exception mensuelle, les bornes de série, les conflits, la réinitialisation, les remboursements, les attentes et le calendrier de février à 29 jours.
+- Dans un profil Edge isolé, le parcours vérifie un achat de 50 €, un dépassement, l’attente du mois suivant et sa modification sans double déduction. Il contrôle le graphique, le curseur par jour, le changement de salaire dans trois mois et les deux réponses à la confirmation de réinitialisation.

@@ -34,3 +34,9 @@
 - Saisie progressive sur cinq pages, choix « Autre » pour les noms et catégories, suivi distinct de plusieurs dépenses dans une même catégorie.
 - Budget complet au premier jour du mois, transition ponctuelle en cas d’arrivée plus tard, estimation initiale et raccourci vers le mois préparé.
 - [Mode d’emploi illustré](INITIALISATION.md), tests des calculs et parcours Edge sur douze routes.
+
+## Transactions et analyses
+
+- Saisie guidée par les prévisions du mois avec calcul immédiat du reste. Raccourcis de dépenses et options secondaires repliées.
+- Changement daté de montant mensuel et réinitialisation des prévisions à partir du mois choisi.
+- Comparaison par catégorie et suivi quotidien des dépenses dans Analyses. [Mode d’emploi illustré](INITIALISATION.md#enregistrer-un-achat).

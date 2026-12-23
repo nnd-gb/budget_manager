@@ -128,7 +128,7 @@ export function example(): Book {
   }
   d.plans.forEach((p) => {
     p.m = d.start.slice(0, 7);
-    p.fixed = p.cat === "Logement";
+    p.fixed = p.cat === "Logement" || p.cat === "Salaire";
   });
   return d;
 }

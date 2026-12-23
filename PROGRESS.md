@@ -14,7 +14,7 @@
 - Douze routes Vue, guide interactif, initialisation obligatoire à chaque création, journal, comptes, budget et bilan annuel, calendrier, épargne, investissements, dettes, analyses, couple facultatif et paramètres.
 - Deux espaces locaux Dexie, contrôle des relations et des révisions, reprise v1, sauvegardes JSON, export CSV et chiffrement optionnel.
 - PWA, cache versionné, dist compilé et workflow Pages prêt. Sources de référence et classeur inchangés.
-- TypeScript strict, 55 tests unitaires, parcours Edge sur huit largeurs et essai hors connexion réussis. Voir [les résultats](docs/TESTS.md).
+- TypeScript strict, 62 tests unitaires, parcours Edge sur huit largeurs et essai hors connexion réussis. Voir [les résultats](docs/TESTS.md).
 
 ## Décisions et limites
 
@@ -27,3 +27,7 @@ L'accès aux dossiers parents était restreint pour esbuild. Le chargeur runner 
 ## Suite
 
 Aucune tâche locale de compilation en cours. Les contrôles sur téléphone physique, une revue d'accessibilité assistée et un essai d'actualisation sur une véritable installation restent à faire. Les extraits du MP4 utilisés pour le tutoriel sont documentés dans docs/EXCEL_MAPPING.md. Le recalcul dans Sheets reste à vérifier. Aucune publication GitHub effectuée. Suivre [le guide de déploiement](docs/DEPLOYMENT.md) uniquement après autorisation.
+
+## Suivi mensuel
+
+La saisie tient compte de la prévision choisie, des opérations en attente et des corrections. Les révisions datées et la réinitialisation préservent les mois antérieurs. Les deux graphiques comparent la répartition et le rythme des dépenses. Voir le [parcours illustré](docs/INITIALISATION.md#enregistrer-un-achat).

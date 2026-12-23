@@ -112,7 +112,11 @@ try {
   await page.waitForSelector("text=Prêt test");
   await page.goto(base + "#/");
   await click(".hero .primary");
+  await field("Dépense ou catégorie").selectOption(
+    await page.locator("dialog option").filter({ hasText: "Musique —" }).first().getAttribute("value"),
+  );
   await field("Montant").fill("13,57");
+  await click("dialog details summary");
   await field("Libellé").fill("Test musique");
   await save();
   await page.reload();
@@ -121,6 +125,7 @@ try {
   assert.equal(await page.getByText("Livret A", { exact: false }).count(), 0);
   await click(".hero .outline");
   await field("Montant").fill("23,95");
+  await click("dialog details summary");
   await field("Libellé").fill("Transfert test");
   await field("Affecter aussi").selectOption({ index: 1 });
   await save();
@@ -387,7 +392,7 @@ try {
   await page.waitForSelector("text=Amazon");
   await page.locator(".line").filter({ hasText: "Netflix" }).getByText("Enregistrer le solde").click();
   assert.equal(await field("Libellé").inputValue(), "Netflix");
-  assert.equal(await field("Dépense prévue").inputValue(), "Netflix");
+  assert.match(await field("Dépense ou catégorie").locator("option:checked").innerText(), /Netflix/);
   await click('dialog [aria-label="Fermer"]');
 
   if (midMonth) await page.getByText("Revenir au mois en cours").click();
@@ -467,6 +472,65 @@ try {
   assert.equal(await skip.locator(".setup-now,dialog[open]").count(), 0);
   await skip.close();
   console.log("Sortie du guide, choix du premier budget et retour de la démo vérifiés");
+  const planPage = await browser.newPage({ viewport: { width: 375, height: 790 } });
+  planPage.setDefaultTimeout(5000);
+  planPage.on("pageerror", (e) => errors.push(e.message));
+  await planPage.goto(base + "#/transactions");
+  const food = planPage.locator(".quick button").filter({ hasText: "Alimentation" });
+  await food.click();
+  const dialog = planPage.locator("dialog");
+  const confirmPlan = async () => {
+    await dialog.locator(".primary").click();
+    await dialog.waitFor({ state: "hidden" });
+  };
+  const dateField = dialog.locator("input[type=month]");
+  const current = await dateField.inputValue();
+  const offset = (n) => {
+    const [y, m] = current.split("-").map(Number);
+    return new Date(Date.UTC(y, m - 1 + n, 1)).toISOString().slice(0, 7);
+  };
+  await dialog.getByLabel("Montant").fill("50");
+  assert.match(await dialog.locator(".preview").innerText(), /58,45/);
+  await dialog.getByLabel("Montant").fill("120");
+  assert.match(await dialog.locator(".preview").innerText(), /Dépassement.*11,55/);
+  await dateField.fill(offset(1));
+  assert.match(await dialog.locator(".preview").innerText(), /240,00/);
+  assert.equal(await dialog.getByLabel("En attente").isChecked(), true);
+  await confirmPlan();
+  await planPage.locator(".ledger .item").first().click();
+  assert.match(await dialog.locator(".preview").innerText(), /240,00/);
+  await dialog.getByLabel("Montant").fill("50");
+  await confirmPlan();
+  assert.match(await food.innerText(), /310,00/);
+  await planPage.goto(base + "#/analyses");
+  await planPage.waitForSelector(".spending");
+  assert.match(await planPage.locator(".distribution").last().innerText(), /0,00/);
+  await planPage.getByLabel("Jour du mois").fill("5");
+  assert.match(await planPage.locator(".reading").innerText(), /5 /);
+  await planPage.goto(base + "#/budget");
+  const salaryRow = planPage.locator(".line").filter({ hasText: "Salaire" });
+  await salaryRow.getByText("Changer le montant").click();
+  await dialog.getByLabel("Nouveau montant").fill("3200");
+  await dateField.fill(offset(3));
+  await confirmPlan();
+  assert.match(await salaryRow.innerText(), /3\s?200/);
+  await planPage.getByLabel("Mois précédent").click();
+  assert.match(await salaryRow.innerText(), /2\s?850/);
+  assert.match(await salaryRow.locator(".scheduled-change").innerText(), /3\s?200/);
+  await planPage.getByText("Réinitialiser le budget", { exact: true }).click();
+  planPage.once("dialog", (d) => d.dismiss());
+  await dialog.locator(".primary").click();
+  assert.equal(await dialog.isVisible(), true);
+  planPage.once("dialog", (d) => d.accept());
+  await confirmPlan();
+  assert.equal(await salaryRow.count(), 0);
+  await planPage.getByLabel("Mois suivant").click();
+  assert.equal(await salaryRow.count(), 0);
+  await planPage.reload();
+  await salaryRow.waitFor();
+  assert.match(await salaryRow.innerText(), /2\s?850/);
+  await planPage.close();
+  console.log("Prévisions, saisie, graphiques et réinitialisation datée vérifiés");
   const fresh = await browser.newPage();
   const v1 = {
     accounts: [{ id: "one", name: "Ancien solde", bank: "", start: 123456, color: 0 }],

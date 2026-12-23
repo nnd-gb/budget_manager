@@ -15,10 +15,10 @@ FinPilot est une application web de gestion de budget personnel développée ave
 | | Ce que vous pouvez faire |
 | --- | --- |
 | **Comptes et transferts** | Consultez le solde de chaque compte et enregistrez les transferts entre vos comptes. |
-| **Revenus et dépenses** | Classez vos opérations par catégorie et retrouvez-les par compte ou par mois. |
-| **Budget** | Prévoyez vos revenus et vos dépenses, puis comparez vos prévisions aux montants réels. |
+| **Revenus et dépenses** | Choisissez une prévision et consultez le reste avant de valider un achat. |
+| **Budget** | Programmez un nouveau salaire ou loyer et réinitialisez les prévisions à partir du mois choisi. |
 | **Épargne et dettes** | Fixez un objectif d’épargne et suivez vos versements et vos remboursements. |
-| **Analyses** | Visualisez l’évolution de votre solde et la répartition de vos dépenses. |
+| **Analyses** | Comparez les dépenses au budget par catégorie et suivez leur évolution jour par jour. |
 | **Sauvegardes** | Exportez vos données dans un fichier JSON et restaurez-les sur un autre appareil. |
 
 > **Exemple**  
@@ -60,10 +60,10 @@ FinPilot is a personal budgeting web app built with **Vue.js**. See all your acc
 | | What you can do |
 | --- | --- |
 | **Accounts and transfers** | Check individual balances and record transfers between your accounts. |
-| **Income and expenses** | Categorize transactions and filter them by account or month. |
-| **Budgeting** | Plan your income and spending, then compare your budget with actual amounts. |
+| **Income and expenses** | Select a planned item and see what will be left before saving a purchase. |
+| **Budgeting** | Schedule a salary or rent change, or reset plans from a chosen month. |
 | **Savings and debt** | Set savings goals and track your contributions and debt repayments. |
-| **Insights** | See how your balance changes over time and where your money goes. |
+| **Insights** | Compare planned and actual spending by category and track daily progress. |
 | **Backups** | Export your data to a JSON file and restore it on another device. |
 
 > **Example**  

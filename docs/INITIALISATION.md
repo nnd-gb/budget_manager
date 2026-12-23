@@ -97,7 +97,7 @@ Pour ajouter une source plus tard, ouvrir **Budget**, choisir le mois et cliquer
 
 ![Netflix et Amazon, deux lignes distinctes dans Abonnements](tutoriel.png)
 
-Avec 15 € pour Netflix et 12 € pour Amazon, les prévisions totalisent 27 €. Pour saisir un prélèvement Netflix, utiliser **Enregistrer le solde** sur sa ligne, ou sélectionner **Abonnements** puis **Netflix** dans **Dépense prévue** dans le journal. Le montant encore prévu pour Amazon reste de 12 €.
+Avec 15 € pour Netflix et 12 € pour Amazon, les prévisions totalisent 27 €. Pour saisir un prélèvement Netflix, utiliser **Enregistrer le solde** sur sa ligne, ou sélectionner **Netflix · Abonnements** dans **Dépense ou catégorie** dans le journal. Le montant encore prévu pour Amazon reste de 12 €.
 
 Pour l’épargne, choisir un objectif existant ou saisir la cible totale et le versement prévu. On peut aussi préciser une échéance, associer un livret différent du compte débité et signaler un investissement. La prévision ne déclenche aucun virement.
 
@@ -125,6 +125,28 @@ L’estimation de fin décembre est de 440 € si seuls ces 60 € restent à pa
 
 Relire le récapitulatif. **Modifier mes choix** ramène aux sources de revenus pour parcourir les lignes à nouveau. **Enregistrer le budget** ajoute les prévisions ensemble et ouvre **Budget** sur le mois en cours. Le raccourci **Voir le budget de…** ouvre le mois préparé. **Revenir au mois en cours** permet de reprendre le suivi.
 
-Dans **Transactions**, reprendre les mêmes catégories pour rapprocher les mouvements réels des prévisions. Dans **Budget**, utiliser **Modifier** pour corriger une ligne existante. Pour une récurrence héritée d’un mois précédent, **Ce mois seul** permet une exception. Au changement de mois, ne pas recréer les comptes ou saisir le solde une seconde fois.
+Dans **Transactions**, reprendre les mêmes catégories pour rapprocher les mouvements réels des prévisions. Dans **Budget**, utiliser **Modifier** pour une ligne ponctuelle ou **Modifier la série** pour corriger une série depuis son origine. Pour une récurrence héritée d’un mois précédent, **Ce mois seul** permet une exception. Au changement de mois, ne pas recréer les comptes ou saisir le solde une seconde fois.
 
 Les [règles de calcul](BUSINESS_RULES.md), les [repères de la vidéo](EXCEL_MAPPING.md) et les [contrôles](TESTS.md) détaillent le fonctionnement.
+
+## Enregistrer un achat
+
+Dans **Transactions**, choisis une des dépenses proposées ou clique sur **Ajouter**. Vérifie le mois budgétaire. La liste présente d’abord les prévisions de ce mois, puis les autres catégories. Les filtres du journal sont accessibles par **Rechercher et filtrer**.
+
+Par exemple, la démo prévoit 360 € pour Alimentation. Après 251,55 € d’achats, il reste 108,45 €. Saisis 50 € et vérifie que le reste passe à 58,45 € avant d’enregistrer. Si tu vas dépasser le montant prévu, la différence apparaît en orange. Le libellé et les notes sont facultatifs.
+
+Pour préparer une dépense du mois suivant, choisis ce mois dans le formulaire et vérifie la date réelle. Une date future place l’opération en attente. Quand elle apparaît sur ton relevé, ouvre la même opération et valide-la. Pour un salaire déjà reçu destiné au mois suivant, précise la date réelle du versement.
+
+[Voir la saisie sur mobile](transaction-mobile.png)
+
+## Adapter son budget
+
+- **Changement durable**. Dans **Budget**, sur le salaire ou le loyer mensuel, clique sur **Changer le montant**. Indique le nouveau montant et le premier mois concerné. Pour une promotion effective dans trois mois, un salaire de 2 850 € reste prévu jusqu’au mois précédent. Dès le mois choisi, le nouveau salaire de 3 200 € prend le relais. Une indication sur la ligne permet de retrouver le changement programmé.
+- **Exception**. Sur une prévision héritée, utilise **Ce mois seul**. La série reprend ensuite.
+- **Nouveau départ**. Choisis **Réinitialiser le budget** et le premier mois à reprendre. Vérifie la période avant de confirmer la suppression définitive des prévisions à partir de ce mois, y compris les changements programmés. Les anciennes prévisions, les comptes, les objectifs et toutes les transactions, même en attente, restent disponibles. Utilise **Ajouter** dans le mois choisi pour recréer tes prévisions.
+
+## Lire les graphiques
+
+Dans **Analyses**, compare la répartition prévue et réelle par catégorie. Clique sur une catégorie pour ouvrir les opérations associées. Déplace ensuite le curseur du suivi pour comparer les dépenses cumulées et le montant prévu à une date donnée. Le paiement anticipé d’une facture peut créer un écart temporaire.
+
+[Voir les deux graphiques](analyses-budget.png)
