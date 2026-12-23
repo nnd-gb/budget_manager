@@ -7,6 +7,21 @@
 - Reconstruction du cache à partir du contenu réel de dist. Suppression de la référence à la texture manquante.
 - Tests Vitest et parcours navigateur isolés avec Edge.
 
+## Passage à l’espace personnel
+
+- Le tutoriel peut être passé à tout moment, y compris entre la préparation et le suivi. L’écran final propose de commencer son budget.
+- Le premier compte ouvre l’accueil personnel avec le solde actualisé. La préparation du budget peut être différée. Le lien de retour à la démo reste disponible en bas de l’accueil.
+
+## Revenus variables facultatifs
+
+- L’option **Aucune pour le moment** permet de continuer sans renseigner de revenu variable. Le choix reste réversible dans le récapitulatif.
+- Le bouton **Ajouter un revenu variable** dans Budget permet de créer une prévision ponctuelle pour le mois sélectionné, avec un nom existant ou personnalisé.
+
+## Nom d’utilisateur
+
+- Le premier compte propose un champ visible pour un prénom ou un pseudo. Les préférences permettent de le modifier.
+- L’accueil, le choix du titulaire et les suggestions de salaire reprennent les noms du profil. Le tutoriel garde un nom fictif indépendant.
+
 ## Préparation du premier mois
 
 - Deux exercices fléchés dans le guide et fiches sur le démarrage en cours de mois et les revenus multiples.

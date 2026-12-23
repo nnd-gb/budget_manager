@@ -1,13 +1,18 @@
 <script setup lang="ts">
 import { computed, ref } from "vue";
 import { useUI } from "../composables/ui";
-const { db, mode, go, switchMode, edit } = useUI();
-const hidden = ref(localStorage.getItem("fpWelcome-" + mode.value) === "hidden");
+const { db, mode, go, switchMode, startPersonal, edit } = useUI();
+const preferenceKey = "fpWelcome-" + mode.value;
+const preference = ref(db.value.accounts.length ? localStorage.getItem(preferenceKey) : null);
+const hidden = computed(
+  () => preference.value === "hidden" || (preference.value === "later" && offerSetup.value),
+);
 function hide() {
-  hidden.value = true;
-  localStorage.setItem("fpWelcome-" + mode.value, "hidden");
+  preference.value = offerSetup.value ? "later" : "hidden";
+  localStorage.setItem(preferenceKey, preference.value);
 }
 const hasAccount = computed(() => db.value.accounts.some((a) => !a.archived));
+const offerSetup = computed(() => mode.value === "own" && hasAccount.value && !db.value.plans.length);
 const next = computed(() => {
   if (!hasAccount.value)
     return {
@@ -16,13 +21,7 @@ const next = computed(() => {
       action: "Créer un compte",
       run: () => edit("accounts"),
     };
-  if (!db.value.plans.length)
-    return {
-      title: "Prépare ton mois",
-      hint: "Choisis tes sources de revenus, tes dépenses et tes objectifs pour le prochain mois complet.",
-      action: "Initialiser mon budget",
-      run: () => go(11),
-    };
+
   if (!db.value.tx.length)
     return {
       title: "Enregistre ta première opération",
@@ -35,20 +34,27 @@ const next = computed(() => {
 </script>
 <template>
   <aside
-    v-if="(!hidden || !hasAccount) && (mode === 'demo' || next)"
+    v-if="(!hidden || !hasAccount) && (mode === 'demo' || offerSetup || next)"
     class="welcome"
     aria-label="Premiers pas"
   >
     <span class="badge"><Icon name="BookOpen" /></span>
     <div v-if="mode === 'demo'" class="copy">
       <b>Première visite ?</b>
-      <small>Prépare un mois et suis tes dépenses avec des montants fictifs.</small>
+      <small>Essaie avec des données fictives ou crée directement ton compte personnel.</small>
+    </div>
+    <div v-else-if="offerSetup" class="copy">
+      <b>Veux-tu initialiser ton budget maintenant ?</b>
+      <small
+        >Ton compte est prêt. Tu peux prévoir tes revenus et dépenses maintenant ou plus tard dans
+        Budget.</small
+      >
     </div>
     <div v-else-if="next" class="copy">
       <b>{{ next.title }}</b><small>{{ next.hint }}</small>
     </div>
     <button
-      v-if="hasAccount"
+      v-if="hasAccount && !offerSetup"
       class="dismiss"
       aria-label="Masquer les conseils d’accueil"
       title="Retrouve le tutoriel dans Guide"
@@ -57,11 +63,20 @@ const next = computed(() => {
       <Icon name="X" />
     </button>
     <div class="links">
-      <button class="learn" @click="go(10)">
-        {{ mode === "demo" ? "Essayer le tutoriel" : "Voir le guide" }}<Icon name="ChevronRight" />
-      </button>
-      <button v-if="mode === 'demo'" @click="switchMode">Mon budget</button>
-      <button v-else-if="next" class="text" @click="next.run">{{ next.action }}</button>
+      <template v-if="offerSetup">
+        <button class="learn setup-now" @click="go(11)">
+          Initialiser mon budget <Icon name="ChevronRight" />
+        </button>
+        <button class="later" @click="hide">Plus tard</button>
+        <button class="text revisit" @click="switchMode">Revoir la démo</button>
+      </template>
+      <template v-else>
+        <button class="learn" @click="go(10)">
+          {{ mode === "demo" ? "Essayer le tutoriel" : "Voir le guide" }}<Icon name="ChevronRight" />
+        </button>
+        <button v-if="mode === 'demo'" class="personal" @click="startPersonal">Passer à mon budget</button>
+        <button v-else-if="next" class="text" @click="next.run">{{ next.action }}</button>
+      </template>
     </div>
   </aside>
 </template>
@@ -116,7 +131,14 @@ const next = computed(() => {
 .dismiss svg {
   width: 17px;
 }
-@media (max-width: 850px) {
+.later {
+  font-weight: 500;
+}
+.personal,
+.revisit {
+  color: var(--lime);
+}
+@media (max-width: 980px) {
   .welcome {
     flex-wrap: wrap;
     gap: 10px;

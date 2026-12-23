@@ -39,6 +39,13 @@ import YearTable from "../components/YearTable.vue";
         <button class="text" @click="go(4)">Calendrier</button>
       </div>
       <p>Revenus moins dépenses et épargne nette, hors soldes de départ.</p>
+      <button
+        type="button"
+        class="text add-variable"
+        @click="edit('plans', null, { kind: 1, cat: 'Prime', fixed: false, rec: false })"
+      >
+        <Icon name="Plus" />Ajouter un revenu variable
+      </button>
       <div v-for="p of plans" class="line">
         <div class="row">
           <div>

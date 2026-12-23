@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import { ref, computed } from "vue";
 import { groups, type DraftLine } from "../services/monthSetup";
-import { cats } from "../models/catalog";
+import { holder, salaryOptions } from "../models/profile";
+import { cats, variableSources } from "../models/catalog";
 import type { Book } from "../models/book";
 const props = defineProps<{
   line: DraftLine;
@@ -15,8 +16,17 @@ const group = groups[line.group];
 const active = computed(() => props.book.accounts.filter((a) => !a.archived));
 const emit = defineEmits<{ remove: [] }>();
 const suggestions = [
-  ["Salaire", "Pension", "Retraite", "Aides", "Allocation", "Loyer perçu", "Bourse"],
-  ["Freelance", "Prime", "Commission", "Heures supplémentaires", "Ventes", "Pourboires", "Dividendes"],
+  [
+    "Salaire",
+    ...salaryOptions(props.book),
+    "Pension",
+    "Retraite",
+    "Aides",
+    "Allocation",
+    "Loyer perçu",
+    "Bourse",
+  ],
+  variableSources,
   [
     "Loyer",
     "Crédit immobilier",
@@ -123,7 +133,7 @@ function selectName() {
           required
           maxlength="60"
           v-model="line.name"
-          :placeholder="group.kind === 1 ? 'Ex. Salaire de Camille' : 'Ex. Abonnement cinéma'"
+          :placeholder="group.kind === 1 ? 'Ex. Mission de traduction' : 'Ex. Abonnement cinéma'"
       /></label>
       <template v-if="group.kind === 0">
         <label
@@ -172,7 +182,9 @@ function selectName() {
       <label
         >Compte d’épargne<select v-model="line.destination">
           <option value="">À lier plus tard</option>
-          <option v-for="a of active" :value="a.id" :disabled="a.id === line.account">{{ a.name }}</option>
+          <option v-for="a of active" :value="a.id" :disabled="a.id === line.account">
+            {{ a.name }}{{ book.couple ? " · " + holder(book, a.owner) : "" }}
+          </option>
         </select></label
       >
       <label class="check"><input type="checkbox" v-model="line.investment" />Investissement</label>
@@ -181,7 +193,9 @@ function selectName() {
       <label
         >{{ group.kind === 1 ? "Compte crédité" : "Compte débité"
         }}<select required v-model="line.account">
-          <option v-for="a in active" :value="a.id">{{ a.name }}</option>
+          <option v-for="a in active" :value="a.id">
+            {{ a.name }}{{ book.couple ? " · " + holder(book, a.owner) : "" }}
+          </option>
         </select></label
       >
       <label
@@ -217,6 +231,9 @@ fieldset {
 }
 fieldset {
   margin-top: 24px;
+}
+label {
+  min-width: 0;
 }
 select {
   max-width: 100%;

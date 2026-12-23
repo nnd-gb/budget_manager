@@ -5,8 +5,15 @@ import MonthWizard from "../components/MonthWizard.vue";
 import Practice from "../components/Practice.vue";
 import { topics } from "../models/guide";
 import { useUI } from "../composables/ui";
-const { mode, go, labels, switchMode } = useUI();
+const { mode, go, labels, startPersonal, accounts } = useUI();
 const query = ref("");
+const exitLabel = computed(() =>
+  mode.value === "demo"
+    ? "Passer le tutoriel"
+    : accounts.value.some((a) => !a.archived)
+      ? "Retour à mon accueil"
+      : "Créer mon compte",
+);
 function follow() {
   tab.value = 1;
   window.scrollTo(0, 0);
@@ -35,13 +42,18 @@ const results = computed(() => {
 <template>
   <div class="guide">
     <div class="top">
-      <div>
+      <div class="guide-heading">
         <h1>Guide FinPilot</h1>
+        <button v-if="tab !== 1 || !complete" type="button" class="text skip-guide" @click="startPersonal">
+          {{ exitLabel }}<Icon name="ChevronRight" />
+        </button>
+      </div>
+      <div class="guide-description">
         <p>
           {{
             help
               ? "Trouve une réponse et ouvre la bonne rubrique."
-              : "Essaie les deux parcours avec des données fictives. Tes comptes restent inchangés."
+              : "Les deux exercices sont facultatifs. Les données fictives restent dans le tutoriel."
           }}
         </p>
       </div>
@@ -97,7 +109,7 @@ const results = computed(() => {
         {{ help ? "Revoir le tutoriel" : "Toutes les questions du mode d’emploi"
         }}<Icon name="ChevronRight" />
       </button>
-      <button v-if="mode === 'demo' && (tab !== 1 || !complete)" class="outline" @click="switchMode">
+      <button v-if="mode === 'demo' && (tab !== 1 || !complete)" class="outline" @click="startPersonal">
         Passer à mon budget
       </button>
       <button v-else-if="mode !== 'demo'" class="outline" @click="go(0)">Retour à l’accueil</button>
@@ -117,6 +129,21 @@ const results = computed(() => {
   flex-wrap: wrap;
   gap: 14px;
   margin: 26px 0;
+}
+.guide-heading {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.skip-guide {
+  min-height: 40px;
+  font-size: 15px;
+}
+.guide-description {
+  flex: 1 1 310px;
 }
 .top h1 {
   font-size: clamp(28px, 4vw, 48px);

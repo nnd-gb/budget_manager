@@ -96,3 +96,13 @@ export const labels = [
 ];
 export const currencies = ["EUR", "USD", "CAD", "GBP", "CHF", "XAF", "XOF", "MAD"];
 export const unit = (currency: string) => (["XAF", "XOF"].includes(currency) ? 1 : 100);
+
+export const variableSources = [
+  "Freelance",
+  "Prime",
+  "Commission",
+  "Heures supplémentaires",
+  "Ventes",
+  "Pourboires",
+  "Dividendes",
+];

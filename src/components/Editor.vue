@@ -39,7 +39,7 @@ function chooseExpense(event: Event) {
 const capture = (node: unknown) => {
   modal.value = node as HTMLDialogElement | undefined;
 };
-import { catIcons, cats } from "../models/catalog";
+import { catIcons, cats, variableSources } from "../models/catalog";
 const choices = [
   ...new Map(catIcons.map((icon, i) => [icon, cats[i]])),
   ["Banknote", "Revenus"],
@@ -188,9 +188,9 @@ const choices = [
             <input required v-model="form.value" inputmode="decimal" placeholder="0,00" />
           </label>
           <label v-if="[0, 1, 5].includes(form.kind)">
-            Catégorie
+            {{ form.kind === 1 ? "Source de revenus" : "Catégorie" }}
             <select
-              required
+              :required="form.cat !== null"
               v-model="form.cat"
               @change="
                 if (kind === 'tx') {
@@ -205,19 +205,27 @@ const choices = [
                       ...new Set([
                         'Salaire',
                         'Aides',
-                        'Freelance',
+                        ...variableSources,
                         'Autres',
                         ...db.tx.filter((t) => t.kind === 1).map((t) => t.cat),
                         ...db.plans.filter((p) => p.kind === 1).map((p) => p.cat),
-                        form.cat,
+                        ...(form.cat ? [form.cat] : []),
                       ]),
                     ]
                   : allCats"
               >
                 {{ s }}
               </option>
+              <option v-if="form.kind === 1" :value="null">Autre · Nom personnalisé</option>
             </select>
           </label>
+          <label v-if="form.kind === 1 && form.cat === null"
+            >Nom de la source<input
+              required
+              maxlength="60"
+              v-model.trim="form.sourceName"
+              placeholder="Ex. Missions photo"
+          /></label>
           <label v-if="form.kind === 1 && kind === 'plans'" class="check"
             ><input type="checkbox" v-model="form.fixed" />Revenu fixe</label
           >

@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, ref } from "vue";
 import type { Account, Book } from "../models/book";
+import { holder } from "../models/profile";
 import { useUI } from "../composables/ui";
 import { today, uid } from "../utils/date";
 import { cents } from "../services/finance";
@@ -94,7 +95,10 @@ defineExpose({ confirmDemo });
   <div v-for="a in accounts" :key="a.id" class="account">
     <div class="summary">
       <Icon name="Wallet" /><span
-        >{{ a.name }}<small>{{ a.exclude ? "Hors report" : "Inclus dans le budget" }}</small></span
+        >{{ a.name
+        }}<small v-if="holder(book, a.owner)" class="holder"
+          >Titulaire · <bdi>{{ holder(book, a.owner) }}</bdi></small
+        ><small>{{ a.exclude ? "Hors report" : "Inclus dans le budget" }}</small></span
       ><b>{{ money(a.start) }}<small>Solde initial</small></b>
     </div>
     <div v-if="!current" class="actions">
@@ -117,9 +121,11 @@ defineExpose({ confirmDemo });
     <button type="button" class="outline" :disabled="busy" @click="start()">
       <Icon name="Plus" />{{
         !accounts.length
-          ? "Créer mon premier compte"
+          ? practice
+            ? "Créer un compte fictif"
+            : "Créer mon premier compte"
           : practice
-            ? "Créer un deuxième compte"
+            ? "Ajouter un compte fictif"
             : "Ajouter un compte"
       }}
     </button>

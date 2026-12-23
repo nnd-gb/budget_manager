@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { holder } from "../models/profile";
 import { periods } from "../services/monthSetup";
 import { monthText } from "../utils/date";
 import GuideArrow from "./GuideArrow.vue";
@@ -10,6 +11,16 @@ import { canInitializeBook } from "../services/setup";
 
 const { form, db, today, save, error, busy, close, modal, mode } = useUI();
 const review = ref(false);
+const accountHolder = computed(() =>
+  holder(
+    {
+      profile: form.value.profile || "Moi",
+      partner: form.value.partner || "Partenaire",
+      couple: form.value.couple,
+    },
+    form.value.owner,
+  ),
+);
 const fresh = computed(() => canInitializeBook(db.value));
 const displayBalance = computed(() => {
   const currency = form.value.currency;
@@ -58,9 +69,19 @@ function submit() {
         Recopie le solde du jour, hors paiements en attente. Le budget complet commence le 1er
         {{ monthText(periods(today).full).toLowerCase() }}.
       </p>
+      <label v-if="fresh"
+        >Nom d’utilisateur
+        <input
+          v-model.trim="form.profile"
+          autocomplete="nickname"
+          maxlength="60"
+          placeholder="Ton prénom ou ton pseudo (facultatif)"
+          autofocus
+        />
+      </label>
       <label
         >Nom du compte<input
-          autofocus
+          :autofocus="!fresh"
           required
           v-model.trim="form.name"
           maxlength="60"
@@ -97,11 +118,13 @@ function submit() {
         ancienne dans Paramètres.</small
       >
       <details v-if="fresh" class="personal">
-        <summary>Mon profil et le couple (facultatif)</summary>
-        <label>Mon prénom<input v-model="form.profile" maxlength="60" /></label>
+        <summary>Budget en couple (facultatif)</summary>
         <label class="check"><input type="checkbox" v-model="form.couple" />Gérer à deux</label>
         <label v-if="form.couple"
-          >Prénom du partenaire<input v-model="form.partner" maxlength="60"
+          >Nom du partenaire<input
+            v-model.trim="form.partner"
+            maxlength="60"
+            placeholder="Prénom ou pseudo"
         /></label>
       </details>
       <label v-if="form.couple"
@@ -119,7 +142,10 @@ function submit() {
       <h3 tabindex="-1">À quoi sert ce compte ?</h3>
       <div class="recap">
         <span
-          >{{ form.name }}<small>Au {{ form.begin.split("-").reverse().join("/") }}</small></span
+          >{{ form.name
+          }}<small v-if="accountHolder" class="holder"
+            >Titulaire · <bdi>{{ accountHolder }}</bdi></small
+          ><small>Au {{ form.begin.split("-").reverse().join("/") }}</small></span
         ><strong>{{ displayBalance }}</strong>
       </div>
       <fieldset>
@@ -139,7 +165,11 @@ function submit() {
           >
         </label>
       </fieldset>
-      <p>Tu pourras tout modifier dans <b>Comptes</b> avec le crayon.</p>
+      <p v-if="fresh && mode === 'own'">
+        Ton solde apparaîtra sur l’accueil. Tu pourras ensuite choisir de préparer ton budget maintenant ou
+        plus tard.
+      </p>
+      <p v-else>Tu peux modifier le compte dans <b>Comptes</b> et ton nom dans <b>Paramètres</b>.</p>
     </template>
     <p v-if="error" role="alert">{{ error }}</p>
     <div class="actions">

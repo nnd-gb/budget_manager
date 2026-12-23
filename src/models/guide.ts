@@ -4,12 +4,31 @@ export const topics = [
     icon: "Wallet",
     articles: [
       {
+        q: "Puis-je passer le tutoriel et préparer mon budget plus tard ?",
+        page: 0,
+        steps: [
+          "Depuis la démo, choisis « Passer à mon budget » sur l’accueil ou « Passer le tutoriel » dans le guide. À la fin de la préparation fictive, tu peux aussi passer directement à ton budget sans faire l’exercice de suivi.",
+          "Crée ton premier compte. L’accueil affiche ton solde dès la validation. Choisis « Initialiser mon budget » ou « Plus tard » pour commencer à enregistrer tes opérations.",
+          "Pour reprendre, ouvre Budget → Initialiser mon budget. Pour revoir les exemples, choisis « Revoir la démo » en bas de l’accueil. « Passer à mon budget » te ramène à tes données personnelles.",
+        ],
+      },
+      {
         q: "Je commence en cours de mois. Que dois-je saisir ?",
         page: 2,
         steps: [
           "Choisis « Passer à mon budget » depuis la démo. Si tu as déjà quitté le formulaire, ouvre Comptes → Ajouter depuis le menu Plus ou le menu mobile.",
           "Donne un nom au compte puis recopie le solde de ton relevé et sa date. Pour le premier compte, vérifie aussi la devise. Évite de saisir ton numéro de compte.",
           "Indique si ce solde peut servir aux dépenses. Ajoute tes autres comptes de la même façon. Si le loyer est déjà débité, ne le ressaisis pas. Prévois seulement les paiements qui restent.",
+        ],
+      },
+      {
+        q: "Où changer mon nom d’utilisateur ?",
+        page: 8,
+        steps: [
+          "Au premier compte, tu peux choisir un prénom ou un pseudo. Le nom du compte est séparé, par exemple Compte courant.",
+          "Dans Paramètres → Préférences, modifie le nom d’utilisateur, puis enregistre. Tu peux aussi activer Gérer à deux et renseigner le nom du partenaire.",
+          "Changer de nom actualise l’accueil et les titulaires. Les noms de tes sources de revenus déjà enregistrées restent inchangés.",
+          "Le nom fictif du tutoriel reste dans l’exercice.",
         ],
       },
       {
@@ -41,7 +60,7 @@ export const topics = [
         q: "Comment gérer un budget en couple ?",
         page: 8,
         steps: [
-          "Dans Paramètres, active « Gérer à deux ». Indique les deux prénoms et ta part du commun, puis enregistre.",
+          "Dans Paramètres, active « Gérer à deux ». Indique les deux noms et ta part du commun, puis enregistre.",
           "Crée les comptes individuels et le compte commun. Pour les comptes existants, utilise le crayon et choisis le titulaire. Après chaque salaire, note un transfert de chaque compte personnel vers le commun.",
           "Dans Plus → Couple, le commun apparaît une seule fois. La part de chacun est détaillée. Vous utilisez le même espace sur cet appareil, sans synchronisation.",
         ],
@@ -56,10 +75,19 @@ export const topics = [
         q: "Comment initialiser mon budget si le mois a déjà commencé ?",
         page: 3,
         steps: [
-          "Après ton premier compte, l’assistant prépare le premier mois complet. Retrouve-le dans Budget → Initialiser mon budget. Le 1er, tu prépares le mois en cours. Les autres jours, tu prépares le mois suivant.",
+          "Après ton premier compte, choisis « Initialiser mon budget » sur l’accueil si tu souhaites préparer le mois. Retrouve-le dans Budget → Initialiser mon budget. Le 1er, tu prépares le mois en cours. Les autres jours, tu prépares le mois suivant.",
           "Ajoute tes sources de revenus fixes, puis variables, une à une. Fais de même pour tes dépenses fixes, tes dépenses variables et tes objectifs. Tu peux passer une étape vide.",
           "À l’étape de transition, indique seulement ce qui reste à recevoir, payer ou épargner en plus des opérations déjà notées. Laisse vide ce qui est déjà réglé.",
           "Vérifie le récapitulatif. Après validation, tu restes sur le mois en cours pour noter les mouvements réels. Le bouton « Voir le budget de… » ouvre le mois suivant. Ne recrée pas tes soldes le 1er.",
+        ],
+      },
+      {
+        q: "Et si je n’ai aucune source de revenus variables ?",
+        page: 3,
+        steps: [
+          "Coche « Aucune pour le moment » dans les revenus variables. Tu peux décocher la case avant de terminer pour reprendre les lignes saisies.",
+          "Si tu prévois ensuite une prime ou une mission, ouvre Budget, choisis le mois puis « Ajouter un revenu variable ». Indique la source et le montant. Tu peux corriger la ligne avec Modifier.",
+          "Le jour du versement, enregistre le revenu réel une seule fois depuis la prévision ou dans Transactions.",
         ],
       },
       {

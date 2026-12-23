@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { holder } from "../models/profile";
 import { useUI } from "../composables/ui";
 const { page, edit, listFor, short, money, dateLimit, accounts, total, db } = useUI();
 </script>
@@ -22,7 +23,10 @@ const { page, edit, listFor, short, money, dateLimit, accounts, total, db } = us
             <Icon name="Pencil"></Icon>
           </button>
         </div>
-        <p>{{ a.bank }}</p>
+        <p v-if="holder(db, a.owner)" class="holder">
+          Titulaire · <bdi>{{ holder(db, a.owner) }}</bdi>
+        </p>
+        <p v-if="a.bank">{{ a.bank }}</p>
         <strong>{{ money(a.balance) }}</strong>
         <p>
           Solde initial au {{ a.begin || db.start }} · {{ money(a.start) }}
@@ -40,3 +44,9 @@ const { page, edit, listFor, short, money, dateLimit, accounts, total, db } = us
     <p v-if="!accounts.length">Ajoute un premier compte pour enregistrer tes opérations.</p>
   </section>
 </template>
+
+<style scoped>
+.holder {
+  overflow-wrap: anywhere;
+}
+</style>

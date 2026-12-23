@@ -5,8 +5,9 @@ import { exercise } from "../models/exercise";
 import { balance, cents, summary, plansFor, progress } from "../services/finance";
 import { useUI } from "../composables/ui";
 import { today, now } from "../utils/date";
-const { mode, switchMode, edit, accounts, go } = useUI();
+const { mode, startPersonal, accounts, go, db } = useUI();
 
+const hasAccount = computed(() => accounts.value.some((a) => !a.archived));
 const step = ref(0);
 const emit = defineEmits<{ complete: [value: boolean] }>();
 const initial = ref("500"),
@@ -110,12 +111,25 @@ function back(n: number) {
           <button v-if="step" class="text" type="button" @click="back(step - 1)">Retour</button>
         </div>
       </form>
-      <div class="buttons" v-else>
-        <button class="primary" v-if="mode === 'demo'" @click="switchMode">Passer à mon budget</button>
-        <button class="primary" v-else @click="accounts.length ? go(3) : edit('accounts')">
-          {{ accounts.length ? "Ouvrir mon budget" : "Créer mon compte" }}
-        </button>
-        <button class="text" @click="back(0)">Recommencer</button>
+      <div class="finish" v-else>
+        <h3>Tutoriel terminé</h3>
+        <p v-if="mode === 'demo'">
+          Crée ton premier compte ou retrouve ton espace personnel. Tu pourras choisir quand initialiser ton
+          budget et revenir à la démo.
+        </p>
+        <div class="buttons">
+          <button
+            v-if="mode === 'demo' || !hasAccount"
+            class="primary start-personal"
+            @click="startPersonal"
+          >
+            {{ mode === "demo" ? "Commencer mon budget" : "Créer mon compte" }}
+          </button>
+          <button v-else class="primary" @click="go(db.plans.length ? 3 : 11)">
+            {{ db.plans.length ? "Ouvrir mon budget" : "Initialiser mon budget" }}
+          </button>
+          <button class="text" @click="back(0)">Recommencer</button>
+        </div>
       </div>
     </div>
     <aside class="sample" aria-live="polite">
@@ -159,6 +173,23 @@ function back(n: number) {
   </section>
 </template>
 <style scoped>
+.finish {
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+.finish h3 {
+  margin: 0 0 12px;
+  color: var(--lime);
+  font: 500 19px var(--display);
+}
+.finish .primary {
+  max-width: 100%;
+  white-space: normal;
+  min-height: 46px;
+  height: auto;
+  padding: 10px 16px;
+}
+
 .practice {
   display: grid;
   grid-template-columns: 1.2fr 1fr;

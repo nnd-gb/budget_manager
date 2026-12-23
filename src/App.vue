@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { userName } from "./models/profile";
 import { useUI } from "./composables/ui";
 const {
   s,
@@ -134,7 +135,9 @@ onMounted(() => {
       <div class="actions">
         <button class="space" @click="edit('space')">
           <span class="indicator"></span>
-          {{ mode === "demo" ? "Mode démo" : "Mon espace" }}
+          <span class="space-name" :title="mode === 'own' ? userName(db.profile) : undefined">{{
+            mode === "demo" ? "Mode démo" : userName(db.profile) || "Mon espace"
+          }}</span>
           <Icon name="ChevronDown"></Icon>
         </button>
         <button v-if="protectedSpace" aria-label="Verrouiller" @click="s.lock()">
@@ -174,6 +177,7 @@ onMounted(() => {
         <span>{{
           mode === "demo" ? "Données de démonstration" : "Budget personnel · Stockage local"
         }}</span>
+        <button class="text" v-if="mode === 'own'" @click="switchMode">Revoir la démo</button>
         <button class="text" @click="mode === 'demo' ? switchMode() : go(8)">
           {{ mode === "demo" ? "Passer à mon budget" : "Sauvegarder mes données" }}
         </button>
@@ -183,3 +187,13 @@ onMounted(() => {
   /></template>
   <div v-if="message" class="toast" role="status">{{ message }}</div>
 </template>
+
+<style scoped>
+.space-name {
+  max-width: clamp(72px, 10vw, 138px);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  display: block;
+}
+</style>

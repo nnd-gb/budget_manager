@@ -133,6 +133,7 @@ try {
   const demoAmount = await page.locator(".hero .amount").innerText();
   await click(".welcome .learn");
   const forward = () => click(".planner .primary");
+  await page.locator(".practice-name input").fill("Test fictif");
   const addDemoAccount = async () => {
     await click(".add-account button");
     await forward();
@@ -150,6 +151,9 @@ try {
   assert.equal(await page.locator(".planner .account").count(), 1);
   await addDemoAccount();
   await forward();
+  assert.ok(
+    (await page.locator(".planner .choice option").allTextContents()).includes("Salaire · Test fictif"),
+  );
   for (const title of [
     "revenus fixes",
     "revenus variables",
@@ -158,9 +162,29 @@ try {
     "épargne",
   ]) {
     assert.ok((await page.locator(".planner h2").innerText()).includes(title));
+    if (title === "revenus variables") {
+      const none = page.getByLabel("Aucune pour le moment");
+      await none.check();
+      assert.equal(await page.locator(".planner fieldset").count(), 0);
+      assert.match(await page.locator(".planner .net").innerText(), /700/);
+      await none.uncheck();
+      assert.equal(await page.locator(".line-amount").inputValue(), "150");
+      await none.check();
+    }
     await forward();
   }
+  if (await page.locator(".bridge").count()) {
+    assert.equal(await page.locator(".bridge").count(), 4);
+    await forward();
+  }
+  assert.equal(await page.locator(".review").count(), 4);
+  await click(".no-income-review");
+  assert.equal(await page.locator(".planner .no-income input").isChecked(), true);
+  await page.locator(".planner .no-income input").uncheck();
+  for (let n = 0; n < 4; n++) await forward();
   if (await page.locator(".bridge").count()) await forward();
+  assert.equal(await page.locator(".review").count(), 5);
+  assert.ok(await page.locator(".finish-preparation .start-personal").isVisible());
   await forward();
   await page.waitForSelector(".practice");
   const advance = () => click(".practice form .primary");
@@ -180,13 +204,15 @@ try {
   assert.ok((await page.locator(".answers details").count()) > 0);
   await click(".tabs button:nth-child(2)");
   await page.waitForSelector("text=Fais le point sur ton mois");
-  await click(".brand");
-  assert.equal(await page.locator(".hero .amount").innerText(), demoAmount);
-  await click(".welcome .links button:last-child");
+  await click(".practice .start-personal");
+  await page.waitForSelector("dialog .setup");
+  assert.equal(new URL(page.url()).hash, "#/");
+  assert.equal(await page.locator(".guide").count(), 0);
   await click("dialog .setup .primary");
   assert.equal(await page.locator("dialog .setup input:invalid").count(), 2);
 
-  await field("Nom").fill("Essai annulé");
+  await field("Nom d’utilisateur").fill("Annulé");
+  await field("Nom du compte").fill("Essai annulé");
   await field("Solde initial").fill("-50");
   await click("dialog .setup .primary");
   await page.getByRole("button", { name: "Retour", exact: true }).click();
@@ -195,16 +221,40 @@ try {
   await page.reload();
   await page.waitForSelector(".welcome");
   assert.equal(await page.getByText("Essai annulé").count(), 0);
-  await click(".welcome .links button:last-child");
-  await field("Nom").fill("Courant test");
+  await click("footer button:first-of-type");
+  await page.waitForSelector(".welcome .personal");
+  assert.equal(await page.locator(".hero .amount").innerText(), demoAmount);
+  await click(".welcome .learn");
+  await click(".tabs button:last-child");
+  await click(".guide .foot .outline");
+  assert.equal(await field("Nom d’utilisateur").inputValue(), "");
+  await field("Nom d’utilisateur").fill("  Anaïs  ");
+  await field("Nom du compte").fill("Courant test");
   await field("Solde initial").fill("420");
   await click("dialog .setup .primary");
   await click("dialog .setup .primary");
   await page.locator("dialog input[type=radio]").first().check();
   await save();
+  await page.waitForSelector(".welcome .setup-now");
+  assert.equal(new URL(page.url()).hash, "#/");
+  assert.equal(await page.locator(".manual,.planner").count(), 0);
+  assert.equal(await page.locator(".greeting").innerText(), "Bonjour Anaïs !");
+  assert.match(await page.locator(".hero .amount").innerText(), /420/);
+  await click(".welcome .revisit");
+  await page.waitForSelector(".welcome .personal");
+  assert.equal(await page.locator(".hero .amount").innerText(), demoAmount);
+  await click(".welcome .learn");
+  await click(".skip-guide");
+  await page.waitForSelector(".welcome .setup-now");
+  assert.match(await page.locator(".hero .amount").innerText(), /420/);
+  assert.equal(await page.locator("dialog[open]").count(), 0);
+  await click(".welcome .setup-now");
   await page.waitForSelector(".init .planner");
+  assert.match(await page.locator(".planner .holder").innerText(), /Anaïs/);
+  assert.equal(await page.locator(".space-name").innerText(), "Anaïs");
   await page.setViewportSize({ width: 375, height: 720 });
   await click(".planner .add-account button");
+  assert.equal(await page.locator("dialog").getByLabel("Nom d’utilisateur").count(), 0);
   await field("Nom").fill("Provisoire");
   await field("Solde initial").fill("0");
   await click("dialog .setup .primary");
@@ -230,7 +280,11 @@ try {
   await page.goto(base + "#/");
   await page.waitForSelector(".amount");
   assert.match(await page.locator(".hero .amount").innerText(), /500/);
-  await click(".welcome .links button:last-child");
+  await click(".welcome .later");
+  assert.equal(await page.locator(".welcome").count(), 0);
+  assert.match(await page.locator(".hero .amount").innerText(), /500/);
+  await page.goto(base + "#/budget");
+  await page.getByText("Initialiser mon budget", { exact: true }).click();
   await forward();
   const line = async (name, value, custom = false) => {
     await click(".add-line");
@@ -246,6 +300,8 @@ try {
   assert.equal(await page.locator(".summary-row").count(), 2);
   await page.locator(".remove-line").last().click();
   await forward();
+  await click(".add-line");
+  await page.locator(".planner .no-income input").check();
   await forward();
   await line("Netflix", "15");
   await forward();
@@ -272,6 +328,23 @@ try {
   }
   await page.waitForSelector("text=Salaire principal");
   await page.waitForSelector("text=Culture locale");
+  assert.equal(await page.locator(".line").filter({ hasText: "Revenu variable" }).count(), 0);
+  await click(".add-variable");
+  assert.equal(await field("Revenu fixe").isChecked(), false);
+  assert.equal(await field("Répéter tous les mois").isChecked(), false);
+  await field("Source de revenus").selectOption({ label: "Autre · Nom personnalisé" });
+  await field("Nom de la source").fill("Missions photo");
+  await field("Montant").fill("125");
+  await save();
+  await page.reload();
+  if (midMonth) await click(".next-month");
+  const income = page.locator(".line").filter({ hasText: "Missions photo" });
+  await income.waitFor();
+  assert.match(await income.innerText(), /Revenu variable/);
+  await income.getByText("Modifier").click();
+  await field("Montant").fill("145");
+  await save();
+  assert.match(await income.innerText(), /145/);
   await page.waitForSelector("text=Amazon");
   await page.locator(".line").filter({ hasText: "Netflix" }).getByText("Enregistrer le solde").click();
   assert.equal(await field("Libellé").inputValue(), "Netflix");
@@ -285,6 +358,18 @@ try {
   console.log("Tutoriel, recherche, initialisation obligatoire et modification vérifiés");
   await page.reload();
   await page.waitForSelector("text=Courant test");
+  assert.equal(await page.locator(".greeting").innerText(), "Bonjour Anaïs !");
+  await page.goto(base + "#/parametres");
+  const username = page.getByLabel("Nom d’utilisateur");
+  await username.fill("Nora");
+  await page.getByText("Enregistrer les préférences").click();
+  await page.waitForFunction(() => document.querySelector(".space-name")?.textContent === "Nora");
+  await page.goto(base + "#/");
+  await page.reload();
+  await page.waitForSelector("text=Bonjour Nora");
+  await page.goto(base + "#/comptes");
+  await page.waitForSelector("text=Titulaire · Nora");
+  await page.goto(base + "#/");
   assert.equal(await page.getByText("Test musique").count(), 0);
   await page.setViewportSize({ width: 1440, height: 860 });
   await page.goto(base + "#/parametres");
@@ -318,6 +403,31 @@ try {
   await page.waitForSelector(".answers details");
   console.log("Persistance, séparation, verrouillage et mode hors connexion vérifiés");
   await page.context().setOffline(false);
+  const skip = await browser.newPage({ viewport: { width: 320, height: 740 } });
+  skip.setDefaultTimeout(5000);
+  await skip.goto(base);
+  await skip.locator(".welcome .personal").click();
+  await skip.getByLabel("Nom du compte").fill("Compte rapide");
+  await skip.getByLabel("Solde initial").fill("725");
+  await skip.locator("dialog .primary").click();
+  await skip.locator("dialog input[type=radio]").first().check();
+  await skip.locator("dialog .primary").click();
+  await skip.waitForSelector(".setup-now");
+  assert.equal(await skip.evaluate(() => document.documentElement.scrollWidth - innerWidth), 0);
+  assert.match(await skip.locator(".hero .amount").innerText(), /725/);
+  await skip.locator(".later").click();
+  await skip.locator("footer button:first-of-type").click();
+  await skip.locator(".welcome .learn").click();
+  await skip.locator(".add-account button").click();
+  for (let i = 0; i < 9 && !(await skip.locator(".finish-preparation").count()); i++)
+    await skip.locator(".planner .primary").click();
+  await skip.locator(".finish-preparation .start-personal").click();
+  await skip.waitForSelector("text=Compte rapide");
+  assert.equal(await skip.locator(".practice").count(), 0);
+  assert.match(await skip.locator(".hero .amount").innerText(), /725/);
+  assert.equal(await skip.locator(".setup-now,dialog[open]").count(), 0);
+  await skip.close();
+  console.log("Sortie du guide, choix du premier budget et retour de la démo vérifiés");
   const fresh = await browser.newPage();
   const v1 = {
     accounts: [{ id: "one", name: "Ancien solde", bank: "", start: 123456, color: 0 }],

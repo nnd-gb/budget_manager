@@ -1,10 +1,21 @@
 # Bien démarrer dans FinPilot
 
+## Choisir son parcours
+
+La première visite s’ouvre sur la démo. Les visites suivantes retrouvent le dernier espace utilisé sur cet appareil.
+
+- Pour commencer directement, choisir **Passer à mon budget** sur l’accueil de la démo.
+- Dans le guide, **Passer le tutoriel** ouvre l’espace personnel à tout moment. Depuis le mode d’emploi, **Passer à mon budget** est aussi disponible en bas de page.
+- Après **Préparer**, choisir **Passer à mon budget** pour sauter l’exercice de suivi, ou **Suivre les opérations** pour continuer.
+- Après **Suivre**, utiliser **Commencer mon budget**. Si un compte personnel existe déjà, on retrouve son accueil. Sinon, le formulaire du premier compte s’ouvre.
+
+![Fin du tutoriel et accès au budget personnel](fin-tutoriel.png)
+
 ## Essayer avant de saisir ses comptes
 
 Depuis la démo, choisir **Essayer le tutoriel** ou ouvrir **Guide**. Les flèches dorées indiquent où intervenir. Les deux exercices utilisent des données fictives indépendantes. Ils ne modifient aucun espace.
 
-1. **Préparer** commence par la création d’un compte fictif. On peut en créer un deuxième, par exemple un livret. Les lignes proposées ensuite servent d’exemples modifiables. Dans l’exemple, les revenus de 1 900 € et 150 € couvrent 750 € de logement, 350 € de courses et 100 € d’épargne. Il reste 850 € sur les revenus, avant le report.
+1. **Préparer** commence par un nom d’utilisateur fictif modifiable et la création d’un compte. Ce nom reste dans l’exercice. On peut en créer un deuxième, par exemple un livret. Les lignes proposées ensuite servent d’exemples modifiables. Dans l’exemple, les revenus de 1 900 € et 150 € couvrent 750 € de logement, 350 € de courses et 100 € d’épargne. Il reste 850 € sur les revenus, avant le report.
 2. **Suivre** montre comment partir d’un solde, créer une prévision, saisir un achat en attente, le valider puis lire le bilan. L’exercice repart de 500 € pour illustrer l’effet d’un paiement de 20 €.
 3. **Mode d’emploi** propose des réponses recherchables et des liens vers les écrans de l’application. Essayer « salaire », « couple » ou « épargne ».
 
@@ -12,13 +23,31 @@ Depuis la démo, choisir **Essayer le tutoriel** ou ouvrir **Guide**. Les flèch
 
 ## Créer le budget personnel
 
-Choisir **Passer à mon budget**. Chaque nouveau compte demande un nom, une date, un solde explicite, même nul ou négatif, puis le choix d’inclure le compte dans le report. Prendre le solde comptabilisé par la banque, hors opérations en attente. Sur un espace vierge, vérifier la devise et, au besoin, ouvrir **Mon profil et le couple** pour indiquer les prénoms et le titulaire.
+Choisir **Passer à mon budget**. Chaque nouveau compte demande un nom, une date, un solde explicite, même nul ou négatif, puis le choix d’inclure le compte dans le report. Prendre le solde comptabilisé par la banque, hors opérations en attente. Sur un espace vierge, vérifier la devise et, au besoin, ouvrir **Budget en couple** pour indiquer le nom du partenaire et choisir le titulaire.
+
+### Personnaliser son espace
+
+Le champ **Nom d’utilisateur** accepte un prénom ou un pseudo facultatif. Par exemple, choisir « Alex » comme nom d’utilisateur et « Compte courant » comme nom du compte bancaire. Le nom est enregistré à la confirmation du premier compte personnel. On peut le modifier ou l’effacer dans **Paramètres → Préférences**.
+
+L’accueil, le sélecteur d’espace personnel et les titulaires reprennent le nom enregistré. Avec « Gérer à deux », l’accueil peut saluer les deux personnes. Le menu des revenus fixes propose alors « Salaire · Alex » et « Salaire · Camille ». Vérifier le compte crédité avant de continuer. Chaque ligne déjà enregistrée conserve son nom même si le profil change. Un nom d’utilisateur ne crée pas de connexion en ligne.
 
 Pour un livret réservé à un projet, choisir **Non, je le garde de côté**. Le livret figure dans le total bancaire et reste hors du montant disponible pour les dépenses. Le crayon dans **Comptes** permet de corriger les choix.
 
 ![Création d’un compte sur mobile](initialisation.png)
 
-Après le premier compte, l’assistant de préparation s’ouvre. Il est aussi accessible depuis **Budget → Initialiser mon budget**. Ajouter les autres comptes avant de répartir les prévisions. Chaque compte confirmé est conservé séparément. Quitter l’assistant efface les prévisions non confirmées.
+### Après la création du premier compte
+
+Dès la confirmation du premier compte, l’accueil personnel affiche le nom et le solde sans rechargement. Les données fictives restent séparées.
+
+| Choix | Résultat |
+| --- | --- |
+| **Initialiser mon budget** | Ouvrir la préparation du mois. Ajouter les autres comptes avant de répartir les prévisions. |
+| **Plus tard** | Rester sur l’accueil et commencer à enregistrer les mouvements. Retrouver l’assistant dans **Budget → Initialiser mon budget**. |
+| **Revoir la démo** | Retrouver les exemples fictifs, puis revenir avec **Passer à mon budget**. Le compte personnel reste enregistré. |
+
+![Choix proposé sur l’accueil après la création du compte](accueil-premier-compte.png)
+
+Le lien **Revoir la démo** reste en bas de l’accueil personnel. Le sélecteur d’espace en haut de page permet aussi de changer d’espace. Chaque compte confirmé est conservé séparément. Quitter l’assistant efface les prévisions non confirmées.
 
 Sur la page **Tes comptes**, choisir **Modifier** ou **Supprimer**. La suppression demande une confirmation. Si le compte est déjà lié à des opérations, des prévisions, une dette ou un projet, conserver son historique en l’archivant depuis **Comptes**. Si un compte utilisé par une ligne en préparation disparaît, choisir un autre compte pour cette ligne. La limite de deux comptes concerne uniquement l’exercice fictif.
 
@@ -38,9 +67,17 @@ Chaque groupe a sa page. Cliquer sur **Ajouter** pour ouvrir une ligne. Ajouter 
 
 Pour chaque ligne, indiquer un montant positif et un compte. Le jour est facultatif. Modifier **Répéter tous les mois** selon le besoin. Un plafond pour les courses peut se répéter même si chaque achat varie. Une prime incertaine peut être ajoutée plus tard.
 
+### Aucune source de revenus variables pour le moment
+
+Dans **Tes sources de revenus variables**, cocher **Aucune pour le moment**, puis continuer. Aucun montant ni compte supplémentaire n’est demandé. Les éventuelles lignes de cette étape sont écartées du total et de la fin de mois. Avant la confirmation, on peut revenir depuis le récapitulatif et décocher la case pour les retrouver. Les prévisions déjà enregistrées restent inchangées.
+
+![Choix sans revenu variable dans le tutoriel](revenus-variables.png)
+
+Pour ajouter une source plus tard, ouvrir **Budget**, choisir le mois et cliquer sur **Ajouter un revenu variable**. Choisir la source ou **Autre · Nom personnalisé**, puis saisir le montant. La prévision est ponctuelle par défaut. Utiliser **Modifier** sur la ligne pour la corriger. Le jour du versement, enregistrer le mouvement réel une seule fois.
+
 ### Personnaliser les noms et créer une catégorie
 
-1. Pour distinguer deux salaires, ajouter une première source de revenus fixes. Choisir **Autre** dans le menu et écrire « Salaire de Camille ». Recommencer pour « Salaire d’Alex ».
+1. Pour distinguer deux salaires, sélectionner les suggestions personnalisées ou choisir **Autre** et saisir les noms de son choix.
 2. Pour une dépense, choisir son nom dans la liste ou sélectionner **Autre** et saisir le titre souhaité. Le menu **Catégorie** propose un classement modifiable.
 3. Par exemple, associer Netflix à **Abonnements**, puis ajouter Amazon dans la même catégorie. Pour la musique, choisir **Loisirs** ou **Abonnements** selon le suivi souhaité.
 4. Si la catégorie manque, choisir **Autre · Créer une catégorie** dans le second menu et saisir par exemple « Culture numérique ». On peut la réutiliser dès la ligne suivante. Elle rejoint les catégories personnelles à la confirmation du budget.

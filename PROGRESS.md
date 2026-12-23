@@ -2,13 +2,17 @@
 
 ## Terminé
 
+- Tutoriel facultatif. En fin de démo, accès explicite au budget personnel. Après création du premier compte, affichage immédiat de l’accueil et choix entre initialiser le budget, le faire plus tard et revoir la démo.
+
+- Nom d’utilisateur facultatif au premier compte, modifiable dans les préférences. Accueil personnalisé, titulaires et suggestions de salaires en solo ou en couple. Le tutoriel utilise un nom fictif indépendant.
+
 - [Initialisation guidée](docs/INITIALISATION.md) avec flèches, saisie progressive sur cinq pages distinctes, récapitulatif, budget du premier mois complet et prévisions ponctuelles pour finir le mois en cours. Les comptes restent modifiables indépendamment.
 
 - Audit et reproduction du visuel initial. Ajout du bandeau de voyage et des pictogrammes personnalisables.
 - Douze routes Vue, guide interactif, initialisation obligatoire à chaque création, journal, comptes, budget et bilan annuel, calendrier, épargne, investissements, dettes, analyses, couple facultatif et paramètres.
 - Deux espaces locaux Dexie, contrôle des relations et des révisions, reprise v1, sauvegardes JSON, export CSV et chiffrement optionnel.
 - PWA, cache versionné, dist compilé et workflow Pages prêt. Sources de référence et classeur inchangés.
-- TypeScript strict, 47 tests unitaires, parcours Edge sur huit largeurs et essai hors connexion réussis. Voir [les résultats](docs/TESTS.md).
+- TypeScript strict, 50 tests unitaires, parcours Edge sur huit largeurs et essai hors connexion réussis. Voir [les résultats](docs/TESTS.md).
 
 ## Décisions et limites
 

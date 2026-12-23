@@ -3,13 +3,16 @@ import { useRouter } from "vue-router";
 const router = useRouter();
 import { useUI } from "../composables/ui";
 import MonthWizard from "../components/MonthWizard.vue";
-const { go, mode } = useUI();
+const { go, mode, startPersonal } = useUI();
 </script>
 <template>
   <section class="init">
     <header class="init-head">
       <h1>Préparer mon budget</h1>
-      <button class="text" @click="go(0)">Plus tard</button>
+      <button v-if="mode === 'demo'" class="text skip-guide" @click="startPersonal">
+        Passer à mon budget
+      </button>
+      <button v-else class="text" @click="go(0)">Plus tard</button>
     </header>
     <p>
       <template v-if="mode === 'demo'"

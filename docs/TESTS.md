@@ -6,7 +6,7 @@ Lancer `npm ci`, `npm test`, `npm run build` puis `npm run smoke`. Le dernier sc
 
 ## Résultats de cette livraison
 
-- 47 tests Vitest réussis dans tests/budget.test.ts, tests/onboarding.test.ts et tests/monthSetup.test.ts. Les cas couvrent comptes, soldes, dépenses, revenus, transferts, épargne, dettes, intérêts, attentes, corrections, suppression, report, année, mois court, récurrences, enveloppes, migration, import, CSV, arrondis, intégrité, déchiffrement et concurrence. Dexie est exercé avec fake-indexeddb puis dans un navigateur réel.
+- 50 tests Vitest réussis dans tests/budget.test.ts, tests/onboarding.test.ts, tests/monthSetup.test.ts et tests/profile.test.ts. Les cas couvrent comptes, soldes, dépenses, revenus, transferts, épargne, dettes, intérêts, attentes, corrections, suppression, report, année, mois court, récurrences, enveloppes, migration, import, CSV, arrondis, intégrité, déchiffrement et concurrence. Dexie est exercé avec fake-indexeddb puis dans un navigateur réel.
 - TypeScript strict et compilation Vite réussis. L'accueil a aussi été ouvert via le serveur de développement Vite.
 - scripts/smoke.mjs a parcouru les douze routes à 320, 375, 390, 430, 768, 1024, 1440 et 1920 pixels dans Edge sans débordement horizontal de la page. Les tableaux défilent localement. Pas d'erreur JavaScript observée dans le parcours principal.
 - Création d'une sous-catégorie avec icône, d'un rappel, d'une prévision, d'un investissement, d'une dette et d'une dépense. Ajout, modification et suppression d'un transfert affecté. Vérification du rechargement et passage à l'espace personnel.
@@ -14,6 +14,18 @@ Lancer `npm ci`, `npm test`, `npm run build` puis `npm run smoke`. Le dernier sc
 - Les essais initiaux ont mis en évidence une date de démo trop longue pour un mois, une transition de largeur à 320 px et un fragment de route dans la clé du cache. Corrections intégrées avant la dernière exécution.
 
 Le parcours Edge vérifie aussi le tutoriel interactif et le solde de la démo avant et après exercice, la recherche sans accent, la lecture hors ligne, l’annulation après retour, les champs obligatoires, un second compte à zéro hors report et sa modification.
+
+## Accès à l’espace personnel
+
+Le scénario Edge vérifie la sortie du tutoriel complet, l’ouverture du premier compte depuis le mode d’emploi, le solde de 420 € et le nom affichés dès la confirmation sans rechargement. Il retourne dans la démo, vérifie son solde d’origine, passe le guide puis ouvre la préparation personnelle. Un profil neuf à 320 px crée directement un compte de 725 €, diffère la préparation, revient dans la démo et quitte le premier exercice sans suivre le second. Le solde personnel est conservé.
+
+## Nom d’utilisateur
+
+Vérification des profils vierges, des pseudos et des titulaires en mode couple. Le parcours Edge contrôle l’indépendance du nom fictif, l’annulation du premier compte, le nom affiché après enregistrement et sa modification depuis les préférences après rechargement. Un essai complémentaire à 320 px avec deux noms de 60 caractères vérifie les largeurs de l’accueil, des comptes, du budget à deux, de l’initialisation et des paramètres.
+
+## Revenus variables facultatifs
+
+Dans le tutoriel, le parcours Edge coche **Aucune pour le moment**, vérifie le nouveau total et l’absence de la ligne dans le récapitulatif, puis restaure le brouillon. Dans le budget personnel, il ignore une ligne incomplète, vérifie qu’aucun revenu variable n’a été créé, puis ajoute un revenu ponctuel nommé « Missions photo ». Après rechargement, il revient sur le mois préparé et modifie son montant de 125 € à 145 €.
 
 ## Initialisation du mois
 

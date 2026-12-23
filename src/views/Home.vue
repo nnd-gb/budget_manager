@@ -1,11 +1,14 @@
 <script setup lang="ts">
+import { displayNames } from "../models/profile";
+import { computed } from "vue";
 import { useUI } from "../composables/ui";
-const { page, metrics, edit, go, monthText, money, line, month, masked, splitBalance, summaryNow } =
+const { db, page, metrics, edit, go, monthText, money, line, month, masked, splitBalance, summaryNow } =
   useUI();
 import Welcome from "../components/Welcome.vue";
 import Ledger from "./Ledger.vue";
 import Overview from "../components/Overview.vue";
 import BalanceChart from "../components/BalanceChart.vue";
+const names = computed(() => displayNames(db.value).join(" et "));
 const portrait = import.meta.env.BASE_URL + "portrait.webp";
 </script>
 <template>
@@ -13,6 +16,9 @@ const portrait = import.meta.env.BASE_URL + "portrait.webp";
   <section v-if="!page" class="hero">
     <img class="portrait" :src="portrait" alt="" fetchpriority="high" />
     <div class="intro">
+      <p class="greeting" v-if="names" :title="names">
+        Bonjour <bdi>{{ names }}</bdi> !
+      </p>
       <button class="period" @click="edit('month')">
         <Icon name="CalendarDays"></Icon>
         {{ monthText(month) }}
@@ -73,3 +79,22 @@ const portrait = import.meta.env.BASE_URL + "portrait.webp";
   </section>
   <Overview /><Ledger /><BalanceChart />
 </template>
+
+<style scoped>
+.greeting {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  text-shadow: 0 1px 5px #000;
+  color: var(--lime);
+  font: 500 clamp(17px, 2vw, 24px) var(--display);
+  line-height: 1.25;
+  margin: 0 0 12px;
+  max-width: min(26ch, 100%);
+  overflow-wrap: anywhere;
+}
+.intro {
+  min-width: 0;
+}
+</style>

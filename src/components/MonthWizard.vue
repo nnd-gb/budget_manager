@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, nextTick, ref, shallowRef, watch } from "vue";
+import { displayNames } from "../models/profile";
 import { useUI } from "../composables/ui";
 import {
   buildMonth,
@@ -20,9 +21,13 @@ import SetupLine from "./SetupLine.vue";
 
 const props = defineProps<{ practice?: boolean }>();
 const emit = defineEmits<{ follow: [] }>();
-const { s, mode, db, go, month, busy, masked } = useUI();
+const { s, mode, db, go, month, busy, masked, startPersonal, accounts } = useUI();
 const fictive = shallowRef({ ...simulation(), accounts: [] as typeof db.value.accounts });
-const book = computed(() => (props.practice ? fictive.value : db.value));
+const practiceName = ref("Camille");
+const book = computed(() =>
+  props.practice ? { ...fictive.value, profile: practiceName.value.trim() || "Moi" } : db.value,
+);
+const names = computed(() => displayNames(book.value).join(" et "));
 const editing = ref(false);
 const accountStep = ref<InstanceType<typeof SetupAccounts>>();
 function demoAccounts(accounts: typeof db.value.accounts) {
@@ -33,7 +38,12 @@ const fullLabel = monthText(full);
 const currentLabel = monthText(current);
 const active = computed(() => book.value.accounts.filter((a) => !a.archived));
 const drafts = ref<DraftLine[][]>(groups.map(() => []));
-const lines = computed(() => drafts.value.flat());
+const noVariableIncome = ref(false);
+// Conserver les lignes saisies pour permettre de revenir sur le choix avant confirmation.
+const includedDrafts = computed(() =>
+  drafts.value.map((rows, index) => (index === 1 && noVariableIncome.value ? [] : rows)),
+);
+const lines = computed(() => includedDrafts.value.flat());
 const titles = [
   "Tes comptes",
   "Tes sources de revenus fixes",
@@ -61,7 +71,7 @@ const hints = [
 ];
 let seeded = false;
 watch(active, (accounts) => {
-  for (const l of lines.value) {
+  for (const l of drafts.value.flat()) {
     if (!accounts.some((a) => a.id === l.account)) l.account = "";
     if (!accounts.some((a) => a.id === l.destination)) l.destination = "";
   }
@@ -72,6 +82,10 @@ const step = ref(0),
 const position = computed(() => flow.indexOf(step.value));
 const fields = computed(() => drafts.value[step.value - 1] || []);
 const lineSection = computed(() => step.value >= 1 && step.value <= 5);
+const skippingVariableIncome = computed(() => step.value === 2 && noVariableIncome.value);
+const emptyStep = computed(
+  () => lineSection.value && !fields.value.length && !skippingVariableIncome.value,
+);
 const folded = ref(new Set<string>());
 async function addLine() {
   error.value = "";
@@ -152,7 +166,7 @@ async function advance() {
       drafts.value = groups.map((_, i) => [newLine(i, book.value, true)]);
       seeded = true;
     }
-    if (lineSection.value) checkLines(book.value, drafts.value.slice(0, step.value).flat());
+    if (lineSection.value) checkLines(book.value, includedDrafts.value.slice(0, step.value).flat());
     if (step.value === 5 && !lines.value.length)
       throw Error("Ajoute au moins une source de revenus, une dépense ou un objectif avant de terminer.");
     if (step.value === 7) {
@@ -192,6 +206,15 @@ async function advance() {
       </div>
       <h2 ref="heading" tabindex="-1">{{ titles[step] }}</h2>
       <template v-if="step === 0">
+        <label class="practice-name" v-if="practice && !editing"
+          >Nom d’utilisateur fictif
+          <input
+            v-model.trim="practiceName"
+            maxlength="60"
+            autocomplete="off"
+            placeholder="Prénom ou pseudo"
+          />
+        </label>
         <SetupAccounts
           ref="accountStep"
           :book="book"
@@ -226,39 +249,58 @@ async function advance() {
       </template>
       <template v-else-if="lineSection">
         <p>{{ hints[step - 1] }}</p>
-        <p v-if="step <= 4" class="tip">
-          {{
-            step <= 2
-              ? "Choisis « Autre » pour nommer ta source de revenus comme tu veux."
-              : "Choisis « Autre » pour donner le nom de ton choix à la dépense. Tu peux aussi créer une catégorie en bas de la liste."
-          }}
-        </p>
-        <template v-for="(line, index) in fields" :key="line.id">
-          <button
-            class="summary-row"
-            type="button"
-            v-if="folded.has(line.id)"
-            @click="folded.delete(line.id)"
+        <label v-if="step === 2" class="check no-income" :class="{ selected: noVariableIncome }">
+          <input type="checkbox" v-model="noVariableIncome" @change="error = ''" />
+          <span
+            >Aucune pour le moment
+            <small
+              >Tu pourras ajouter une source plus tard dans Budget → Ajouter un revenu variable.</small
+            ></span
           >
-            <span
-              >{{ lineName(book, line)
-              }}<small>{{ line.category || groups[line.group].title }}</small></span
-            ><b>{{ money(numeric(line.amount)) }}</b
-            ><span class="text">Modifier</span>
+        </label>
+        <template v-if="!skippingVariableIncome">
+          <p v-if="step <= 4" class="tip">
+            {{
+              step <= 2
+                ? "Choisis « Autre » pour nommer ta source de revenus comme tu veux."
+                : "Choisis « Autre » pour donner le nom de ton choix à la dépense. Tu peux aussi créer une catégorie en bas de la liste."
+            }}
+          </p>
+          <template v-for="(line, index) in fields" :key="line.id">
+            <button
+              class="summary-row"
+              type="button"
+              v-if="folded.has(line.id)"
+              @click="folded.delete(line.id)"
+            >
+              <span
+                >{{ lineName(book, line)
+                }}<small>{{ line.category || groups[line.group].title }}</small></span
+              ><b>{{ money(numeric(line.amount)) }}</b
+              ><span class="text">Modifier</span>
+            </button>
+            <SetupLine
+              v-else
+              :line="line"
+              :book="book"
+              :full="full"
+              :index="index"
+              :categories="
+                lines.filter((l) => l !== line && l.category.trim()).map((l) => l.category.trim())
+              "
+              @remove="removeLine(index)"
+          /></template>
+          <button type="button" class="add-line" @click="addLine">
+            <GuideArrow v-if="!fields.length" /><Icon v-else name="Plus" />{{ actions[step - 1] }}
           </button>
-          <SetupLine
-            v-else
-            :line="line"
-            :book="book"
-            :full="full"
-            :index="index"
-            :categories="lines.filter((l) => l !== line && l.category.trim()).map((l) => l.category.trim())"
-            @remove="removeLine(index)"
-        /></template>
-        <button type="button" class="add-line" @click="addLine">
-          <GuideArrow v-if="!fields.length" /><Icon v-else name="Plus" />{{ actions[step - 1] }}
-        </button>
-        <small v-if="!fields.length">Rien à ajouter ici ? Tu peux passer cette étape.</small>
+          <small v-if="!fields.length && step !== 2"
+            >Rien à ajouter ici ? Tu peux passer cette étape.</small
+          >
+        </template>
+        <p v-else-if="fields.length" class="tip">
+          Les lignes de cette étape sont écartées du calcul. Décoche la case pour les retrouver avant de
+          terminer.
+        </p>
       </template>
       <template v-else-if="step === 6">
         <p>
@@ -296,13 +338,16 @@ async function advance() {
       </template>
       <template v-else>
         <p v-if="practice">
-          Vérifie le résultat, puis découvre comment enregistrer les mouvements réels dans un exercice
-          séparé.
+          Tu as terminé la préparation fictive. Tu peux passer directement à ton compte ou essayer le suivi
+          des opérations.
         </p>
         <p v-else>
           Vérifie les montants avant de les ajouter. Tu pourras les modifier dans Budget. Aucune opération
           bancaire ne sera créée.
         </p>
+        <button type="button" class="text no-income-review" v-if="noVariableIncome" @click="jump(2)">
+          Sources de revenus variables · Aucune pour le moment <Icon name="Pencil" />
+        </button>
         <div class="review" v-for="line in lines">
           <span
             >{{ lineName(book, line)
@@ -322,15 +367,28 @@ async function advance() {
         <small>Inclut les prévisions existantes, hors report.</small>
         <button type="button" class="text add" @click="jump(1)">Modifier mes choix</button>
       </template>
+      <div v-if="step === 7 && practice" class="finish-preparation">
+        <button type="button" class="outline start-personal" @click="startPersonal">
+          {{
+            mode === "demo"
+              ? "Passer à mon budget"
+              : accounts.some((a) => !a.archived)
+                ? "Retour à mon accueil"
+                : "Créer mon compte"
+          }}
+          <Icon name="ChevronRight" />
+        </button>
+        <small>Le suivi guidé est facultatif. Aucun montant fictif ne sera copié.</small>
+      </div>
       <p role="alert" v-if="error">{{ error }}</p>
       <div class="controls" v-if="!editing && active.length">
         <button type="button" v-if="step" class="text" @click="jump(flow[position - 1])">
           <Icon name="ChevronLeft" />Retour
         </button>
         <span class="forward"
-          ><GuideArrow v-if="!lineSection || fields.length" /><button
+          ><GuideArrow v-if="!emptyStep" /><button
             class="primary"
-            :class="{ skip: lineSection && !fields.length }"
+            :class="{ skip: emptyStep }"
             :disabled="busy || !active.length"
           >
             {{
@@ -340,7 +398,7 @@ async function advance() {
                   : "Enregistrer le budget"
                 : step === 0
                   ? "Mes sources de revenus"
-                  : lineSection && !fields.length
+                  : emptyStep
                     ? "Passer cette étape"
                     : "Continuer"
             }}
@@ -353,6 +411,9 @@ async function advance() {
         ><Icon name="CalendarDays" /> Dès le 1er {{ fullLabel.toLowerCase() }}</small
       >
       <h3>{{ step ? "Mes prévisions" : "Mon mois type" }}</h3>
+      <p class="budget-owner" v-if="names">
+        <Icon name="Users" /><bdi>{{ names }}</bdi>
+      </p>
       <p v-if="!step">
         Ajoute chaque source de revenus et chaque dépense au fil de tes idées. Tu peux revenir en arrière à
         tout moment.
@@ -381,6 +442,71 @@ async function advance() {
   </form>
 </template>
 <style scoped>
+.finish-preparation {
+  padding: 16px 0;
+  border-block: 1px solid var(--line);
+}
+.finish-preparation button {
+  margin-bottom: 8px;
+  white-space: normal;
+  min-height: 44px;
+  height: auto;
+  max-width: 100%;
+  padding: 10px 16px;
+  color: var(--lime);
+}
+
+.no-income {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  cursor: pointer;
+  margin: 16px 0;
+}
+.no-income input {
+  flex-shrink: 0;
+  margin-top: 3px;
+  accent-color: var(--lime);
+}
+.no-income.selected {
+  border-color: var(--lime);
+  background: #b9ed910b;
+}
+.no-income small {
+  display: block;
+  margin-top: 4px;
+}
+.no-income-review {
+  white-space: normal;
+  text-align: left;
+  margin-bottom: 12px;
+  gap: 8px;
+}
+.no-income-review svg {
+  flex-shrink: 0;
+  width: 16px;
+}
+
+.budget-owner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--lime);
+}
+.budget-owner svg {
+  flex-shrink: 0;
+  width: 18px;
+}
+.budget-owner bdi {
+  min-width: 0;
+}
+.practice-name {
+  margin: 16px 0;
+}
+
 .planner {
   display: grid;
   grid-template-columns: 1.55fr 1fr;

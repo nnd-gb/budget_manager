@@ -1,3 +1,4 @@
+import { userName, partnerName } from "../models/profile";
 import { initializeAccount, canInitializeBook } from "../services/setup";
 import { computed, ref, nextTick } from "vue";
 import { storeToRefs } from "pinia";
@@ -38,12 +39,12 @@ export function useUI() {
     error.value = "";
     form.value = {};
   }
-  function go(i: number) {
+  function go(i: number, replace = false) {
     menu.value = mobile.value = false;
     close();
     s.day = 0;
     s.filter = { q: "", cat: "", account: "", type: "", sort: "recent", all: false, year: "" };
-    router.push({ name: String(i) });
+    return router.push({ name: String(i), replace });
   }
   function listFor(v: Partial<typeof s.filter>) {
     go(1);
@@ -114,8 +115,8 @@ export function useUI() {
       f.start = "";
       f.currency = s.db.currency;
       f.couple = s.db.couple;
-      f.profile = s.db.profile;
-      f.partner = s.db.partner;
+      f.profile = userName(s.db.profile);
+      f.partner = partnerName(s.db.partner);
       f.begin = canInitializeBook(s.db) && s.db.start <= today ? s.db.start : today;
     }
     if (k === "goals" || k === "debts") f.begin = row?.begin || s.db.start;
@@ -152,15 +153,25 @@ export function useUI() {
       ...(p.debt ? { debt: p.debt } : {}),
     });
   }
-  async function switchMode() {
-    const id = s.mode === "demo" ? "own" : "demo";
-    go(0);
+  async function openSpace(id: "own" | "demo") {
+    if (s.busy) return;
     try {
-      await s.load(id);
-      if (!s.locked && !s.accounts.length) edit("accounts");
+      // Quitter le guide avant de monter le formulaire dans l’espace choisi.
+      await go(0, true);
+      if (s.mode !== id) await s.load(id);
+      await nextTick();
+      window.scrollTo(0, 0);
+      if (id === "own" && s.mode === "own" && !s.locked && !s.accounts.some((a) => !a.archived))
+        edit("accounts");
     } catch (e) {
       s.notify(String(e));
     }
+  }
+  function switchMode() {
+    return openSpace(s.mode === "demo" ? "own" : "demo");
+  }
+  function startPersonal() {
+    return openSpace("own");
   }
   async function save() {
     try {
@@ -225,10 +236,12 @@ export function useUI() {
             monthly: amount(f.monthly || 0, false),
             day: +f.day || 1,
           });
+        if (["plans", "tx"].includes(k) && f.kind === 1 && f.cat === null && !f.sourceName?.trim())
+          throw Error("Indique le nom de la source de revenus.");
         if (["plans", "tx"].includes(k))
           Object.assign(x, {
             kind: f.kind,
-            cat: f.cat,
+            cat: f.cat ?? f.sourceName.trim(),
             m: f.m,
             value: amount(f.value),
             fixed: !!f.fixed,
@@ -279,20 +292,16 @@ export function useUI() {
       }
       await s.commit(d);
       if (k === "tx" || k === "plans") s.month = f.m;
-      if (k === "accounts" && !f.id) {
-        s.month = now;
+      const accountCreated = k === "accounts" && !f.id;
+      if (accountCreated) s.month = now;
+      close();
+      if (accountCreated && d.accounts.length === 1 && s.mode === "own" && page.value !== 11) {
+        localStorage.removeItem("fpWelcome-own");
+        s.message = "";
+        await go(0, true);
+      } else if (accountCreated) {
         s.notify("Compte créé. Modifiable dans Comptes avec le crayon.");
       }
-      close();
-      if (
-        k === "accounts" &&
-        !f.id &&
-        d.accounts.length === 1 &&
-        !d.plans.length &&
-        s.mode === "own" &&
-        page.value !== 11
-      )
-        go(11);
     } catch (e) {
       error.value = e instanceof Error ? e.message : String(e);
     }
@@ -340,6 +349,7 @@ export function useUI() {
     listFor,
     move,
     switchMode,
+    startPersonal,
     monthText,
     shift,
     short,
