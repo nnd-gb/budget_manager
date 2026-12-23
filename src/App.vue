@@ -147,7 +147,7 @@ onMounted(() => {
       </div>
     </header>
     <main>
-      <div class="pagehead" v-if="page">
+      <div class="pagehead" v-if="page && page !== 5">
         <h1>{{ labels[page] }}</h1>
         <div class="actions">
           <div class="picker" v-if="page !== 8">

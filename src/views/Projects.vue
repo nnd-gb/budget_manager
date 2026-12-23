@@ -1,18 +1,12 @@
 <script setup lang="ts">
 import { useUI } from "../composables/ui";
-const { page, edit, sum, percent, money, aname, progress, db } = useUI();
+const { page, edit, percent, money, aname, progress, db } = useUI();
 import ProjectDetail from "../components/ProjectDetail.vue";
-const image = import.meta.env.BASE_URL + "voyage.webp";
+import SavingsHero from "../components/SavingsHero.vue";
 </script>
 <template>
   <section v-if="page === 5 || page === 6" class="stack">
-    <div class="voyage" v-if="page === 5">
-      <img :src="image" alt="Bocal d’épargne et guide de voyage devant Paris" loading="lazy" />
-      <div>
-        <small>Épargne et investissements</small><strong>{{ money(sum(db.goals, progress)) }}</strong
-        ><span>sur {{ money(sum(db.goals, (g) => g.target)) }}</span>
-      </div>
-    </div>
+    <SavingsHero v-if="page === 5" />
     <div class="panel" v-for="g in page === 5 ? db.goals : db.debts">
       <div class="head">
         <h2>

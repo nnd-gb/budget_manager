@@ -46,7 +46,7 @@ try {
       "parametres",
     ]) {
       await page.goto(base + "#/" + path);
-      await page.waitForSelector(path ? ".pagehead" : ".amount");
+      await page.waitForSelector(path === "epargne" ? ".voyage" : path ? ".pagehead" : ".amount");
       await page.waitForTimeout(45);
       const extra = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
       if (extra > 0)
@@ -88,7 +88,7 @@ try {
   await save();
   await page.waitForSelector("text=Musique");
   await page.goto(base + "#/epargne");
-  await click(".pagehead .primary");
+  await click(".voyage .primary");
   await field("Nom").fill("Placement test");
   await field("Investissement").check();
   await field("Objectif (").fill("2000");

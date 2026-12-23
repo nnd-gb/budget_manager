@@ -27,32 +27,6 @@ body {
 .warn {
   color: #ffbd81;
 }
-.voyage {
-  isolation: isolate;
-  position: relative;
-  display: grid;
-  align-content: center;
-  gap: 14px;
-  min-height: clamp(280px, 31vw, 440px);
-  padding: 5%;
-  border-radius: 24px;
-  overflow: hidden;
-  background: linear-gradient(100deg, #262018, #171613);
-}
-.voyage img {
-  z-index: -1;
-  position: absolute;
-  right: 0;
-  height: 100%;
-  width: 65%;
-  object-fit: cover;
-  object-position: center 55%;
-  mask-image: linear-gradient(90deg, transparent, #000 22%);
-}
-.voyage strong {
-  font: 500 clamp(26px, 4vw, 55px) var(--display);
-  display: block;
-}
 .tags,
 .tools,
 .icons {
@@ -150,16 +124,6 @@ svg {
   vertical-align: middle;
 }
 @media (max-width: 760px) {
-  .voyage {
-    align-content: end;
-    min-height: 340px;
-    padding: 20px;
-  }
-  .voyage img {
-    width: 100%;
-    object-position: 55% center;
-    mask-image: linear-gradient(#000 42%, transparent 90%);
-  }
   .overview {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -214,15 +178,6 @@ svg {
   }
 }
 
-.voyage small {
-  color: #fff;
-  text-shadow: 0 1px 5px #000;
-}
-@media (max-width: 760px) {
-  .voyage img {
-    mask-image: linear-gradient(#000 38%, #0007 65%, transparent 93%);
-  }
-}
 .table {
   max-width: 100%;
   overflow: auto;

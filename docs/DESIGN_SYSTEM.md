@@ -2,7 +2,9 @@
 
 Le portrait et les courbes proviennent de la référence. Poppins 400, 500 et 600 habille les titres et les chiffres. Roboto variable sert à la saisie et au texte. Les WOFF2 et leurs licences sont dans public/vendor. La licence Lucide est dans public/icons-license.txt.
 
-Le fond #161615 accueille les textes #F7F6F1 et #B4B5AD. Le dégradé #FFCE62, #F0DF76 et #A7E695 marque l'action principale. Revenus #B9ED91, dépenses #FFBD81 et épargne #81D5C9 sont également accompagnés de libellés. La photographie de voyage garde ses proportions avec object-fit et un masque orienté vers le bas sur mobile.
+Le fond #161615 accueille les textes #F7F6F1 et #B4B5AD. Le dégradé #FFCE62, #F0DF76 et #A7E695 marque l'action principale. Revenus #B9ED91, dépenses #FFBD81 et épargne #81D5C9 sont également accompagnés de libellés.
+
+SavingsHero.vue reprend la composition de l'accueil. Le bocal et Paris se fondent dans le décor à droite grâce à un masque radial sur [ordinateur](epargne-bureau.png). Sur [mobile](epargne-mobile.png), le cadrage et deux dégradés préservent la lisibilité du montant à gauche.
 
 Icon.vue utilise une collection locale de tracés SVG. Les nouveaux motifs Melody (deux notes), Storm (nuage avec éclair), Online (fenêtre avec renouvellement), Power, Phone, Sport et Users sont dessinés sur une grille 24 × 24. Les réglages permettent de modifier l'association à une catégorie, y compris les catégories personnelles. Seules les clés du catalogue sélectionnent un dessin.
 
