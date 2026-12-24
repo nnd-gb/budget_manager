@@ -1,6 +1,8 @@
 <script setup lang="ts">
+import { useRouter } from "vue-router";
 import { computed, ref } from "vue";
 import { useUI } from "../composables/ui";
+const router = useRouter();
 const { db, mode, go, switchMode, startPersonal, edit } = useUI();
 const preferenceKey = "fpWelcome-" + mode.value;
 const preference = ref(db.value.accounts.length ? localStorage.getItem(preferenceKey) : null);
@@ -74,6 +76,16 @@ const next = computed(() => {
         <button class="learn" @click="go(10)">
           {{ mode === "demo" ? "Essayer le tutoriel" : "Voir le guide" }}<Icon name="ChevronRight" />
         </button>
+        <button
+          v-if="mode === 'demo'"
+          class="videos-link"
+          @click="router.push({ name: '10', query: { video: 'tous' } })"
+        >
+          <svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <circle cx="10" cy="10" r="9" stroke="currentColor" />
+            <path d="M8 6L14 10L8 14Z" fill="currentColor" /></svg
+          >Vidéos
+        </button>
         <button v-if="mode === 'demo'" class="personal" @click="startPersonal">Passer à mon budget</button>
         <button v-else-if="next" class="text" @click="next.run">{{ next.action }}</button>
       </template>
@@ -134,6 +146,10 @@ const next = computed(() => {
 .later {
   font-weight: 500;
 }
+.videos-link svg {
+  width: 17px;
+  height: 17px;
+}
 .personal,
 .revisit {
   color: var(--lime);
@@ -155,6 +171,16 @@ const next = computed(() => {
   }
   .welcome .badge {
     display: none;
+  }
+}
+@media (max-width: 530px) {
+  .links:has(.videos-link) {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 4px 12px;
+  }
+  .links .personal {
+    grid-column: 1/-1;
   }
 }
 @media (max-width: 400px) {

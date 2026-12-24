@@ -1,0 +1,34 @@
+GBudget   /   03   Enregistrer les opérations   ·   01:58,833
+
+03-01  Le salaire reçu    00:00,300 → 00:06,700    Pause 6,100 s
+Le salaire est arrivé ! Dans Budget, choisis « Enregistrer le solde », puis vérifie le montant et la date.
+
+03-02  Le loyer    00:12,800 → 00:18,180    Pause 3,286 s
+Retrouve le loyer dans le calendrier. Après le 3 décembre, confirme-le une seule fois.
+
+03-03  Vers Revolut    00:21,466 → 00:27,446    Pause 4,270 s
+Transfère 250 € vers Revolut. Ton argent reste disponible, ce n’est pas une dépense.
+
+03-04  Vers le livret    00:31,716 → 00:37,766    Pause 5,534 s
+Dans Épargne, ouvre le premier objectif, et vérifie les deux comptes ainsi que les 150 €.
+
+03-05  Vers le PEA    00:43,300 → 00:48,610    Pause 4,106 s
+Verse ensuite 50 € vers le PEA. Tes 200 € d’épargne sont bien là.
+
+03-06  Un ticket de caisse    00:52,716 → 00:57,856    Pause 6,110 s
+50 € de courses avec Revolut ? Il te reste alors 200 € sur ton budget.
+
+03-07  En attente    01:03,966 → 01:09,616    Pause 4,517 s
+Le paiement tarde à apparaître ? Coche « En attente ». Il est réservé, sans changer le solde bancaire.
+
+03-08  Confirmer le débit    01:14,133 → 01:19,603    Pause 4,697 s
+Dès qu’il apparaît, rouvre la même opération, décoche « En attente », et enregistre. Aucun doublon.
+
+03-09  Aide des parents    01:24,300 → 01:30,430    Pause 5,703 s
+Bonne nouvelle, 100 € des parents ! Ajoute un revenu, choisis « Autre », sans répétition.
+
+03-10  Vérifier le journal    01:36,133 → 01:41,403    Pause 4,147 s
+Toutes tes opérations sont dans le journal. Les filtres t’aident à retrouver la ligne à corriger.
+
+03-11  Contrôle des soldes    01:45,550 → 01:51,470    Fin 7,363 s
+Romuald a 550 € disponibles. Son épargne, elle, reste bien au chaud, à part.

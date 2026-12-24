@@ -5,5 +5,10 @@ dist/
 .env*
 FinPilot-*.json
 FinPilot-*.csv
+GBudget-*.csv
+GBudget-*.json
 playwright-report/
 test-results/
+# Auto-hébergement de Fontshare, fichiers obtenus par npm run fonts
+/public/vendor/Satoshi-Variable.woff2
+/public/vendor/ClashDisplay-Variable.woff2

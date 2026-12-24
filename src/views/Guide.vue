@@ -1,8 +1,10 @@
 <script setup lang="ts">
-import { useRoute } from "vue-router";
-import { computed, ref } from "vue";
+import { useRoute, useRouter } from "vue-router";
+import { computed, ref, watch } from "vue";
 import MonthWizard from "../components/MonthWizard.vue";
 import Practice from "../components/Practice.vue";
+import GuideVideos from "../components/GuideVideos.vue";
+import { searchGuide } from "../services/guideSearch";
 import { topics } from "../models/guide";
 import { useUI } from "../composables/ui";
 const { mode, go, labels, startPersonal, accounts } = useUI();
@@ -19,31 +21,41 @@ function follow() {
   window.scrollTo(0, 0);
 }
 const section = ref(0);
-const tab = ref(useRoute().query.suivre === "1" ? 1 : 0),
-  help = computed(() => tab.value === 2),
+const route = useRoute(),
+  router = useRouter();
+const tab = ref(0),
   complete = ref(false);
-const normalize = (s: string) =>
-  s
-    .toLowerCase()
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .trim();
-const results = computed(() => {
-  const words = normalize(query.value).split(/\s+/);
-  return topics.flatMap((group, i) =>
-    !query.value && i !== section.value
-      ? []
-      : group.articles.filter((a) =>
-          words.every((w) => normalize([group.title, a.q, ...a.steps].join(" ")).includes(w)),
-        ),
-  );
-});
+watch(
+  () => route.query.video,
+  (id) => {
+    query.value = "";
+    tab.value = id ? 2 : route.query.suivre === "1" ? 1 : 0;
+  },
+  { immediate: true },
+);
+const searching = computed(() => !!query.value.trim());
+const help = computed(() => tab.value === 3 || searching.value);
+const matches = computed(() => searchGuide(query.value));
+const results = computed(() => (searching.value ? matches.value.answers : topics[section.value].articles));
+function choose(i: number) {
+  query.value = "";
+  tab.value = i;
+  if (i === 2 || route.query.video)
+    router.replace({ name: "10", query: i === 2 ? { video: "tous" } : {} }).then(() => {
+      tab.value = i;
+    });
+}
+function clip(id: string, time: number) {
+  query.value = "";
+  tab.value = 2;
+  router.push({ name: "10", query: { video: id, t: time } });
+}
 </script>
 <template>
   <div class="guide">
     <div class="top">
       <div class="guide-heading">
-        <h1>Guide FinPilot</h1>
+        <h1>Guide GBudget</h1>
         <button v-if="tab !== 1 || !complete" type="button" class="text skip-guide" @click="startPersonal">
           {{ exitLabel }}<Icon name="ChevronRight" />
         </button>
@@ -53,37 +65,47 @@ const results = computed(() => {
           {{
             help
               ? "Trouve une réponse et ouvre la bonne rubrique."
-              : "Les deux exercices sont facultatifs. Les données fictives restent dans le tutoriel."
+              : tab === 2
+                ? "Le budget étudiant de Romuald · 4 vidéos en français · 7 min 14 s"
+                : "Entraîne-toi avec les exercices ou découvre le budget de Romuald en vidéo."
           }}
         </p>
       </div>
       <div class="tabs">
         <button
-          v-for="(label, i) in ['1. Préparer', '2. Suivre', 'Mode d’emploi']"
-          :aria-pressed="tab === i"
-          @click="tab = i"
+          :key="i"
+          v-for="(label, i) in ['1. Préparer', '2. Suivre', 'Vidéos', 'Mode d’emploi']"
+          :aria-pressed="searching ? i === 3 : tab === i"
+          @click="choose(i)"
         >
           {{ label }}
         </button>
       </div>
     </div>
-    <MonthWizard v-show="tab === 0" practice @follow="follow" />
-    <Practice v-show="tab === 1" @complete="complete = $event" />
+    <div class="search">
+      <input
+        type="search"
+        v-model="query"
+        aria-label="Rechercher dans le guide"
+        placeholder="Rechercher une question ou une vidéo…"
+        maxlength="120"
+        @keydown.esc="query = ''"
+      />
+      <button v-if="searching" class="text" @click="query = ''">Effacer</button>
+    </div>
+    <MonthWizard v-show="tab === 0 && !searching" practice @follow="follow" />
+    <Practice v-show="tab === 1 && !searching" @complete="complete = $event" />
+    <GuideVideos v-if="tab === 2 && !searching" />
     <section v-if="help" class="manual">
       <div>
-        <label
-          >Rechercher dans le guide<input
-            type="search"
-            v-model="query"
-            placeholder="Salaire, livret, loyer…"
-        /></label>
         <div class="sections">
           <button
             v-for="(topic, i) of topics"
+            :key="topic.title"
             :aria-pressed="!query && section === i"
             @click="
               section = i;
-              query = '';
+              choose(3);
             "
           >
             <Icon :name="topic.icon" />{{ topic.title }}
@@ -91,21 +113,48 @@ const results = computed(() => {
         </div>
       </div>
       <div class="answers">
-        <h2>{{ query ? "Résultats" : topics[section].title }}</h2>
-        <p v-if="!results.length">Aucun résultat. Essaie un mot plus court ou choisis un thème.</p>
+        <h2 aria-live="polite">
+          {{
+            searching
+              ? results.length
+                ? results.length + (results.length > 1 ? " réponses" : " réponse")
+                : matches.clips.length
+                  ? "Chapitres trouvés"
+                  : "Aucun résultat"
+              : topics[section].title
+          }}
+        </h2>
+        <div v-if="searching && matches.clips.length" class="clips">
+          <b>En vidéo</b>
+          <button
+            v-for="c in matches.clips"
+            :key="c.video + c.time"
+            class="text"
+            @click="clip(c.video, c.time)"
+          >
+            ▶ {{ c.title }} · {{ Math.floor(c.time / 60) }} min
+            {{ String(Math.floor(c.time % 60)).padStart(2, "0") }}
+          </button>
+        </div>
+        <p v-if="!results.length && !matches.clips.length">
+          Essaie un autre terme ou choisis un thème.
+          <button class="text" v-for="term in ['Salaire', 'Épargne', 'Loyer']" @click="query = term">
+            {{ term }}
+          </button>
+        </p>
         <details v-for="(a, i) in results" :key="a.q" :open="i === 0">
           <summary>{{ a.q }}<Icon name="ChevronDown" /></summary>
           <ol>
             <li v-for="line of a.steps">{{ line }}</li>
           </ol>
-          <button class="text" @click="go(a.page)">
-            Ouvrir · {{ labels[a.page] }}<Icon name="ChevronRight" />
+          <button class="text" @click="a.page === 10 ? choose(2) : go(a.page)">
+            Ouvrir · {{ a.page === 10 ? "Vidéos" : labels[a.page] }}<Icon name="ChevronRight" />
           </button>
         </details>
       </div>
     </section>
     <div class="foot">
-      <button class="text" @click="tab = help ? 0 : 2">
+      <button class="text" @click="choose(help ? 0 : 3)">
         {{ help ? "Revoir le tutoriel" : "Toutes les questions du mode d’emploi"
         }}<Icon name="ChevronRight" />
       </button>
@@ -166,6 +215,37 @@ const results = computed(() => {
 .tabs [aria-pressed="true"] {
   color: #161615;
   background: var(--grad);
+}
+.search {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 0 0 24px;
+}
+.search input {
+  min-width: 0;
+  width: 100%;
+  background: #242521;
+  border-radius: 15px;
+  padding-inline: 18px;
+  height: 49px;
+}
+.clips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 18px;
+  margin: 18px 0;
+}
+.answers .clips button,
+.answers p button {
+  margin: 0;
+  padding: 7px 10px;
+  background: #b9ed9110;
+  border-radius: 12px;
+}
+.answers p button {
+  margin: 8px 5px 0;
 }
 .manual {
   display: grid;
@@ -257,8 +337,11 @@ li::marker {
     padding: 10px 14px;
   }
 }
-@media (max-width: 480px) {
+@media (max-width: 520px) {
   .tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-radius: 19px;
     width: 100%;
     justify-content: space-between;
   }

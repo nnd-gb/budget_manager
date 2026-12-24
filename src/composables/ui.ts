@@ -1,3 +1,4 @@
+import { reviseAmount, resetPlans } from "../services/planning";
 import { userName, partnerName } from "../models/profile";
 import { initializeAccount, canInitializeBook } from "../services/setup";
 import { computed, ref, nextTick } from "vue";
@@ -26,6 +27,8 @@ const titles: Record<string, string> = {
   goals: "objectif",
   debts: "dette",
   month: "Choisir la période",
+  revision: "Changer le montant mensuel",
+  resetPlans: "Réinitialiser le budget",
   category: "Catégorie",
   space: "Choisir mon espace",
   reminders: "rappel",
@@ -73,6 +76,10 @@ export function useUI() {
   }
   function changeType() {
     const f = form.value;
+    if (kind.value === "tx") {
+      if (f.name === f.sub) f.name = "";
+      f.fixed = f.pleasure = false;
+    }
     f.sub = "";
     f.interest = "0";
     f.cat = [cats[0], "Salaire", "Transfert", "Épargne", "Crédits", cats[0], "Épargne"][f.kind];
@@ -124,6 +131,7 @@ export function useUI() {
     if (!row && k === "tx") {
       changeType();
       Object.assign(f, override);
+      if ([0, 1, 5].includes(f.kind) && !override.cat) f.cat = "";
       syncGoal();
       if (f.to === f.account) f.to = active.value.find((a) => a.id !== f.account)?.id;
     }
@@ -138,7 +146,11 @@ export function useUI() {
     });
   }
   function settle(p: Record<string, any>) {
-    const dt = p.day ? s.month + "-" + pad(Math.min(p.day, last(s.month))) : s.dateLimit;
+    const dt = p.day
+      ? s.month + "-" + pad(Math.min(p.day, last(s.month)))
+      : s.month > now
+        ? s.month + "-01"
+        : s.dateLimit;
     edit("tx", null, {
       value: p.remaining ?? p.value,
       kind: p.kind,
@@ -183,6 +195,29 @@ export function useUI() {
         s.month = f.m;
         s.day = 0;
         close();
+        return;
+      }
+      if (k === "revision" || k === "resetPlans") {
+        const reset = k === "resetPlans";
+        const updated = reset ? resetPlans(d, f.m) : reviseAmount(d, f.planId, f.m, amount(f.value));
+        if (
+          reset &&
+          !confirm(
+            "Supprimer toutes les prévisions à partir de " +
+              monthText(f.m).toLowerCase() +
+              " inclus ? Cette action est définitive. Les transactions et les comptes sont conservés.",
+          )
+        )
+          return;
+        await s.commit(updated);
+        s.month = f.m;
+        s.day = 0;
+        close();
+        s.notify(
+          reset
+            ? "Budget réinitialisé. Ajoute tes nouvelles prévisions."
+            : "Nouveau montant appliqué à partir de " + monthText(f.m).toLowerCase() + ".",
+        );
         return;
       }
       const x: any = { id: f.id || uid(), name: f.name.trim() };

@@ -34,3 +34,13 @@
 - Saisie progressive sur cinq pages, choix « Autre » pour les noms et catégories, suivi distinct de plusieurs dépenses dans une même catégorie.
 - Budget complet au premier jour du mois, transition ponctuelle en cas d’arrivée plus tard, estimation initiale et raccourci vers le mois préparé.
 - [Mode d’emploi illustré](INITIALISATION.md), tests des calculs et parcours Edge sur douze routes.
+
+## Transactions et analyses
+
+- Saisie guidée par les prévisions du mois avec calcul immédiat du reste. Raccourcis de dépenses et options secondaires repliées.
+- Changement daté de montant mensuel et réinitialisation des prévisions à partir du mois choisi.
+- Comparaison par catégorie et suivi quotidien des dépenses dans Analyses. [Mode d’emploi illustré](INITIALISATION.md#enregistrer-un-achat).
+
+## Guide vidéo et identité GBudget
+
+Nouvel emblème en G, icônes installables et exports GBudget. Le guide relie les questions aux 42 chapitres de Romuald. La recherche comprend les synonymes, les accents et les petites fautes de frappe.

@@ -1,0 +1,18 @@
+/* GBudget · Satoshi par Deni Anggara et Clash Display par Indian Type Foundry. */
+@font-face {
+  font-family: "Satoshi";
+  src: url("./Satoshi-Variable.woff2") format("woff2");
+  font-weight: 300 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Clash Display";
+  src: url("./ClashDisplay-Variable.woff2") format("woff2");
+  font-weight: 200 700;
+  font-display: swap;
+}
+:root {
+  --body: "Satoshi", "Helvetica Neue", system-ui, sans-serif;
+  --display: "Clash Display", var(--body);
+  --brand: "Champ", var(--display);
+}

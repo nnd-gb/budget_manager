@@ -131,7 +131,7 @@ export function download(data: unknown, label: string, isCsv = false) {
       type: isCsv ? "text/csv" : "application/json",
     }),
   );
-  a.download = "FinPilot-" + label + "-" + today + (isCsv ? ".csv" : ".json");
+  a.download = "GBudget-" + label + "-" + today + (isCsv ? ".csv" : ".json");
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 3000);
 }

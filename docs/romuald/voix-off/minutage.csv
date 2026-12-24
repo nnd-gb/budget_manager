@@ -1,0 +1,43 @@
+﻿Fichier;Prise;Écran;Entrée voix;Sortie voix;Durée voix (s);Silence suivant (s);Repère;Texte à lire
+01-comptes.mp4;01-01;Depuis la démo;00:00,300;00:06,350;6,050;4,116;Pause;Voici Romuald. Il est étudiant, et nous allons créer son espace ensemble, depuis la page d’accueil de la démo.
+01-comptes.mp4;01-02;Le profil;00:10,466;00:17,016;6,550;2,034;Pause;Commence par son prénom, puis le nom de son compte courant. Rassure-toi, les quatre soldes sont fictifs.
+01-comptes.mp4;01-03;Point de départ;00:19,050;00:25,340;6,290;3,626;Pause;Ici, nous sommes le 1er décembre, juste avant le salaire. Chez toi, indique simplement ton solde du jour.
+01-comptes.mp4;01-04;Argent disponible;00:28,966;00:34,326;5,360;2,224;Pause;Ce compte sert au loyer et aux achats. Choisis « Oui, je peux le dépenser ».
+01-comptes.mp4;01-05;Créer le budget;00:36,550;00:41,570;5,020;2,980;Pause;Vérifie le prénom sur l’accueil, puis lance l’initialisation pour ajouter les trois autres comptes.
+01-comptes.mp4;01-06;Revolut;00:44,550;00:50,280;5,730;1,603;Pause;Ajoutons Revolut, pour les achats de tous les jours. Son solde compte aussi dans l’argent disponible.
+01-comptes.mp4;01-07;Livret Jeune;00:51,883;00:57,143;5,260;3,823;Pause;Pour le Livret Jeune, choisis « Non, je le garde de côté ». Tu le verras toujours dans Comptes.
+01-comptes.mp4;01-08;Le PEA;01:00,966;01:05,826;4,860;2,057;Pause;Ajoute ensuite le plan d’épargne en actions, et garde lui aussi son solde de côté.
+01-comptes.mp4;01-09;Quatre comptes;01:07,883;01:13,813;5,930;2,187;Fin;Et voilà : deux comptes pour dépenser, deux pour épargner. Une erreur ? Le petit crayon est là.
+02-initialisation.mp4;02-01;Le salaire;00:00,300;00:06,130;5,830;3,420;Pause;Ajoutons maintenant le salaire. Choisis « Autre », pour donner un nom au job étudiant chez McDo.
+02-initialisation.mp4;02-02;Chaque mois;00:09,550;00:14,450;4,900;3,433;Pause;Il arrive sur le compte courant, le 1er du mois. Laisse simplement la répétition activée.
+02-initialisation.mp4;02-03;Aide familiale;00:17,883;00:24,063;6,180;6,570;Pause;Les 100 € des parents ne sont pas réguliers. Choisis « Aucune pour le moment », tu les ajouteras à leur arrivée.
+02-initialisation.mp4;02-04;Le logement;00:30,633;00:35,833;5,200;2,800;Pause;Place le loyer, 400 €, dans Logement. Ici, il est prévu le 3 du mois.
+02-initialisation.mp4;02-05;Le quotidien;00:38,633;00:44,523;5,890;5,943;Pause;Après le loyer et l’épargne, il reste 500 €. Prévoyons 250 € de courses.
+02-initialisation.mp4;02-06;Autres dépenses;00:50,466;00:57,756;7,290;6,960;Pause;Puis 75 € de transports, 100 € de sorties, et 75 € d’imprévus. Tu pourras tout ajuster.
+02-initialisation.mp4;02-07;Épargne de sécurité;01:04,716;01:11,166;6,450;6,050;Pause;Côté épargne, mettons 150 € par mois sur le Livret Jeune, avec un objectif de 1 200 €.
+02-initialisation.mp4;02-08;Investissement;01:17,216;01:23,676;6,460;3,957;Pause;Les 50 € restants vont sur le PEA. Coche « Investissement ». La cible de 600 € est un exemple.
+02-initialisation.mp4;02-09;Vérifier le plan;01:27,633;01:33,983;6,350;6,017;Fin;Tout est équilibré : 900 € de dépenses, 200 € d’épargne. Les comptes, eux, n’ont pas encore bougé.
+03-transactions.mp4;03-01;Le salaire reçu;00:00,300;00:06,700;6,400;6,100;Pause;Le salaire est arrivé ! Dans Budget, choisis « Enregistrer le solde », puis vérifie le montant et la date.
+03-transactions.mp4;03-02;Le loyer;00:12,800;00:18,180;5,380;3,286;Pause;Retrouve le loyer dans le calendrier. Après le 3 décembre, confirme-le une seule fois.
+03-transactions.mp4;03-03;Vers Revolut;00:21,466;00:27,446;5,980;4,270;Pause;Transfère 250 € vers Revolut. Ton argent reste disponible, ce n’est pas une dépense.
+03-transactions.mp4;03-04;Vers le livret;00:31,716;00:37,766;6,050;5,534;Pause;Dans Épargne, ouvre le premier objectif, et vérifie les deux comptes ainsi que les 150 €.
+03-transactions.mp4;03-05;Vers le PEA;00:43,300;00:48,610;5,310;4,106;Pause;Verse ensuite 50 € vers le PEA. Tes 200 € d’épargne sont bien là.
+03-transactions.mp4;03-06;Un ticket de caisse;00:52,716;00:57,856;5,140;6,110;Pause;50 € de courses avec Revolut ? Il te reste alors 200 € sur ton budget.
+03-transactions.mp4;03-07;En attente;01:03,966;01:09,616;5,650;4,517;Pause;Le paiement tarde à apparaître ? Coche « En attente ». Il est réservé, sans changer le solde bancaire.
+03-transactions.mp4;03-08;Confirmer le débit;01:14,133;01:19,603;5,470;4,697;Pause;Dès qu’il apparaît, rouvre la même opération, décoche « En attente », et enregistre. Aucun doublon.
+03-transactions.mp4;03-09;Aide des parents;01:24,300;01:30,430;6,130;5,703;Pause;Bonne nouvelle, 100 € des parents ! Ajoute un revenu, choisis « Autre », sans répétition.
+03-transactions.mp4;03-10;Vérifier le journal;01:36,133;01:41,403;5,270;4,147;Pause;Toutes tes opérations sont dans le journal. Les filtres t’aident à retrouver la ligne à corriger.
+03-transactions.mp4;03-11;Contrôle des soldes;01:45,550;01:51,470;5,920;7,363;Fin;Romuald a 550 € disponibles. Son épargne, elle, reste bien au chaud, à part.
+04-analyses-et-guide.mp4;04-01;Répartition;00:00,300;00:06,060;5,760;6,406;Pause;Regardons où part l’argent. 450 € sont dépensés, sur les 900 € prévus.
+04-analyses-et-guide.mp4;04-02;Le rythme du mois;00:12,466;00:18,066;5,600;4,317;Pause;Déplace doucement le curseur. Chaque dépense prévue apparaît à sa date, ou se répartit sur le mois.
+04-analyses-et-guide.mp4;04-03;Les écarts;00:22,383;00:27,433;5,050;4,450;Pause;Sélectionne « Alimentation » pour retrouver ton ticket. Le bilan annuel est là aussi.
+04-analyses-et-guide.mp4;04-04;Un changement futur;00:31,883;00:37,513;5,630;6,203;Pause;Ton salaire change ? Choisis « Changer le montant ». Ici, on annule, car ce n’était qu’un essai.
+04-analyses-et-guide.mp4;04-05;Repartir de zéro;00:43,716;00:49,806;6,090;4,410;Pause;« Réinitialiser » efface les prévisions à partir du mois choisi. Ici, on referme sans rien supprimer.
+04-analyses-et-guide.mp4;04-06;Sauvegarde;00:54,216;01:00,786;6,570;7,347;Pause;Dans Paramètres, tu peux exporter ton budget. Pour le protéger, choisis l’export chiffré et garde bien ton mot de passe.
+04-analyses-et-guide.mp4;04-07;Personnalisation;01:08,133;01:13,983;5,850;2,400;Pause;Envie de personnaliser ? Chaque catégorie a ses icônes. Ouvre « Musique » pour les découvrir.
+04-analyses-et-guide.mp4;04-08;Revoir la démo;01:16,383;01:21,153;4,770;4,313;Pause;La démo te montre d’autres fonctions. Les opérations de Camille et Alex restent séparées.
+04-analyses-et-guide.mp4;04-09;Dettes et couple;01:25,466;01:30,886;5,420;5,164;Pause;Tu y verras aussi un prêt et des dépenses partagées. Romuald, lui, gère seul son budget.
+04-analyses-et-guide.mp4;04-10;Le guide intégré;01:36,050;01:41,040;4,990;4,926;Pause;Le guide te propose un exercice et une simulation, indépendants des comptes de Romuald.
+04-analyses-et-guide.mp4;04-11;Exercice libre;01:45,966;01:52,516;6,550;5,117;Pause;Pars de 500 €, ajoute 20 € de courses, mets-en 100 de côté : il reste 380 €.
+04-analyses-et-guide.mp4;04-12;Trouver une réponse;01:57,633;02:02,763;5,130;4,287;Pause;Une question ? Cherche « loyer » dans le mode d’emploi, puis suis le bouton sous la réponse.
+04-analyses-et-guide.mp4;04-13;Retour à Romuald;02:07,050;02:12,920;5,870;6,247;Fin;Te revoilà chez toi. Romuald retrouve son solde et ses objectifs. À toi de jouer, à ton rythme !

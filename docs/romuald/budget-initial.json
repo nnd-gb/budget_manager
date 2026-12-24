@@ -1,0 +1,186 @@
+{
+  "version": 2,
+  "db": {
+    "profile": "Romuald",
+    "partner": "Partenaire",
+    "share": 50,
+    "couple": false,
+    "start": "2026-12-01",
+    "currency": "EUR",
+    "custom": [],
+    "tags": [],
+    "accounts": [
+      {
+        "id": "8d0199fa-dcfb-496b-81e0-48e970256c5f",
+        "name": "Caisse d’Épargne",
+        "bank": "",
+        "start": 0,
+        "color": 0,
+        "begin": "2026-12-01",
+        "owner": 0,
+        "exclude": false,
+        "archived": false
+      },
+      {
+        "id": "5168bd16-f355-4719-9d17-a167f4a0ed6f",
+        "name": "Revolut",
+        "bank": "",
+        "start": 0,
+        "color": 1,
+        "begin": "2026-12-01",
+        "owner": 0,
+        "exclude": false,
+        "archived": false
+      },
+      {
+        "id": "4c3a95d2-373d-4613-99a7-e543b7bcd689",
+        "name": "Livret Jeune · CE",
+        "bank": "",
+        "start": 0,
+        "color": 2,
+        "begin": "2026-12-01",
+        "owner": 0,
+        "exclude": true,
+        "archived": false
+      },
+      {
+        "id": "98fc0281-c533-49da-acb6-20e78f4714ae",
+        "name": "PEA · CE",
+        "bank": "",
+        "start": 0,
+        "color": 3,
+        "begin": "2026-12-01",
+        "owner": 0,
+        "exclude": true,
+        "archived": false
+      }
+    ],
+    "tx": [],
+    "goals": [
+      {
+        "id": "d8fef2f2-265b-4c7c-b826-1101b2693e71",
+        "name": "Réserve étudiante",
+        "start": 0,
+        "target": 120000,
+        "date": "",
+        "account": "4c3a95d2-373d-4613-99a7-e543b7bcd689",
+        "investment": false,
+        "begin": "2026-12-01"
+      },
+      {
+        "id": "4d6f5860-6e1d-4763-9b47-8b4b378b4557",
+        "name": "Projet long terme",
+        "start": 0,
+        "target": 60000,
+        "date": "",
+        "account": "98fc0281-c533-49da-acb6-20e78f4714ae",
+        "investment": true,
+        "begin": "2026-12-01"
+      }
+    ],
+    "debts": [],
+    "plans": [
+      {
+        "id": "9a4ddba2-a403-4df9-9142-0876fcee4b83",
+        "kind": 1,
+        "cat": "Salaire McDo",
+        "account": "8d0199fa-dcfb-496b-81e0-48e970256c5f",
+        "goal": "",
+        "m": "2026-12",
+        "day": 1,
+        "value": 110000,
+        "fixed": true,
+        "rec": true
+      },
+      {
+        "id": "ef439d65-0887-4b65-866e-8496005fc774",
+        "kind": 0,
+        "cat": "Logement",
+        "sub": "Loyer",
+        "account": "8d0199fa-dcfb-496b-81e0-48e970256c5f",
+        "goal": "",
+        "m": "2026-12",
+        "day": 3,
+        "value": 40000,
+        "fixed": true,
+        "rec": true
+      },
+      {
+        "id": "4fbdf921-2d19-48db-a4b1-9ef098dbbb02",
+        "kind": 0,
+        "cat": "Alimentation",
+        "sub": "Courses",
+        "account": "5168bd16-f355-4719-9d17-a167f4a0ed6f",
+        "goal": "",
+        "m": "2026-12",
+        "day": 0,
+        "value": 25000,
+        "fixed": false,
+        "rec": true
+      },
+      {
+        "id": "dce45d06-b9e3-4167-a2a2-6164b981a352",
+        "kind": 0,
+        "cat": "Transport",
+        "sub": "Transports",
+        "account": "8d0199fa-dcfb-496b-81e0-48e970256c5f",
+        "goal": "",
+        "m": "2026-12",
+        "day": 0,
+        "value": 7500,
+        "fixed": false,
+        "rec": true
+      },
+      {
+        "id": "c4446777-b877-4ecf-8716-b00ed5ed5b03",
+        "kind": 0,
+        "cat": "Loisirs",
+        "sub": "Sorties",
+        "account": "8d0199fa-dcfb-496b-81e0-48e970256c5f",
+        "goal": "",
+        "m": "2026-12",
+        "day": 0,
+        "value": 10000,
+        "fixed": false,
+        "rec": true
+      },
+      {
+        "id": "6bd446b2-1489-4a6b-80b8-934bb383ac0c",
+        "kind": 0,
+        "cat": "Imprévus",
+        "account": "8d0199fa-dcfb-496b-81e0-48e970256c5f",
+        "goal": "",
+        "m": "2026-12",
+        "day": 0,
+        "value": 7500,
+        "fixed": false,
+        "rec": true
+      },
+      {
+        "id": "191a1d6e-6408-4fa7-bbfb-7cf4810bf1ab",
+        "kind": 3,
+        "cat": "Épargne",
+        "account": "8d0199fa-dcfb-496b-81e0-48e970256c5f",
+        "goal": "d8fef2f2-265b-4c7c-b826-1101b2693e71",
+        "m": "2026-12",
+        "day": 5,
+        "value": 15000,
+        "fixed": false,
+        "rec": true
+      },
+      {
+        "id": "0d869022-682b-43ae-8e47-50dc0d92ada1",
+        "kind": 3,
+        "cat": "Épargne",
+        "account": "8d0199fa-dcfb-496b-81e0-48e970256c5f",
+        "goal": "4d6f5860-6e1d-4763-9b47-8b4b378b4557",
+        "m": "2026-12",
+        "day": 5,
+        "value": 5000,
+        "fixed": false,
+        "rec": true
+      }
+    ],
+    "reminders": []
+  }
+}

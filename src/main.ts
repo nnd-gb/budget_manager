@@ -14,7 +14,7 @@ if (import.meta.env.PROD && "serviceWorker" in navigator) {
         if (
           reg.waiting &&
           navigator.serviceWorker.controller &&
-          confirm("Nouvelle version disponible. Recharger FinPilot ?")
+          confirm("Nouvelle version disponible. Recharger GBudget ?")
         ) {
           navigator.serviceWorker.addEventListener("controllerchange", () => location.reload(), {
             once: true,

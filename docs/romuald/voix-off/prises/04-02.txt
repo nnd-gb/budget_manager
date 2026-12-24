@@ -1,0 +1,1 @@
+Déplace doucement le curseur. Chaque dépense prévue apparaît à sa date, ou se répartit sur le mois.

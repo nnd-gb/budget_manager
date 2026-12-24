@@ -92,7 +92,7 @@ onMounted(() => {
 </script>
 <template>
   <main v-if="locked" class="unlock panel">
-    <h1>FinPilot</h1>
+    <h1>GBudget</h1>
     <p>{{ failure || "Déverrouille ton espace local." }}</p>
     <form @submit.prevent="start(mode)">
       <label
@@ -108,12 +108,8 @@ onMounted(() => {
   <template v-else
     ><header>
       <button class="brand" @click="go(0)">
-        <span class="mark">
-          <i></i>
-          <i></i>
-          <i></i>
-        </span>
-        FinPilot
+        <img class="mark" src="/gbudget.svg" alt="" />
+        GBudget
       </button>
       <nav :class="{ open: mobile }">
         <button v-for="i in [0, 1, 3, 7, 10]" :class="{ active: page === i }" @click="go(i)">

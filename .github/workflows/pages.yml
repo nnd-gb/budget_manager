@@ -1,4 +1,4 @@
-name: FinPilot Pages
+name: GBudget Pages
 on:
   push:
     branches: [main]

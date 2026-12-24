@@ -1,9 +1,12 @@
 {
-  "name": "finpilot",
+  "name": "gbudget",
   "version": "2.0.0",
   "private": true,
   "type": "module",
   "scripts": {
+    "fonts": "node scripts/fonts.mjs",
+    "predev": "npm run fonts",
+    "prebuild": "npm run fonts",
     "dev": "vite --configLoader runner",
     "build": "vue-tsc --noEmit && vite build --configLoader runner && node scripts/cache.mjs",
     "preview": "vite preview --configLoader runner",

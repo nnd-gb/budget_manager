@@ -1,0 +1,1 @@
+Ajoutons maintenant le salaire. Choisis « Autre », pour donner un nom au job étudiant chez McDo.

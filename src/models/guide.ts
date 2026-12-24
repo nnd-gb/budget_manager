@@ -4,6 +4,22 @@ export const topics = [
     icon: "Wallet",
     articles: [
       {
+        q: "Où regarder les vidéos de Romuald ?",
+        page: 10,
+        steps: [
+          "Depuis l’accueil de la démo, choisis Vidéos. Tu peux aussi ouvrir Guide puis Vidéos depuis ton espace.",
+          "Sélectionne un épisode ou cherche un sujet, comme le loyer, pour rejoindre le chapitre correspondant. Les sous-titres français sont disponibles dans le lecteur.",
+        ],
+      },
+      {
+        q: "Comment créer mon premier compte ou ajouter une banque ?",
+        page: 2,
+        steps: [
+          "Depuis la démo, choisis Passer à mon budget. Renseigne ton prénom, le nom du compte, ton solde et sa date.",
+          "Pour un compte supplémentaire, ouvre Comptes puis Ajouter. Indique si son solde est disponible ou gardé de côté.",
+        ],
+      },
+      {
         q: "Puis-je passer le tutoriel et préparer mon budget plus tard ?",
         page: 0,
         steps: [
@@ -45,7 +61,7 @@ export const topics = [
         steps: [
           "Dans les dépenses fixes ou variables, ajoute Netflix puis Amazon sur deux lignes. Associe la catégorie Abonnements aux deux.",
           "Pour personnaliser le nom, choisis Autre. Pour une nouvelle catégorie, choisis Autre dans le second menu et saisis son nom.",
-          "Dans Transactions, choisis la catégorie puis la dépense prévue. Depuis Budget, Enregistrer le solde reprend les deux automatiquement.",
+          "Dans Transactions, sélectionne directement la dépense prévue. Son nom et sa catégorie figurent sur la même ligne. Depuis Budget, Enregistrer le solde reprend les deux automatiquement.",
         ],
       },
       {
@@ -108,11 +124,20 @@ export const topics = [
         ],
       },
       {
+        q: "Comment programmer une promotion, un nouveau loyer ou réinitialiser mon budget ?",
+        page: 3,
+        steps: [
+          "Dans Budget, trouve la prévision mensuelle puis choisis « Changer le montant ». Saisis le nouveau montant et le premier mois concerné. Les mois précédents restent inchangés.",
+          "Pour repartir de zéro, choisis « Réinitialiser le budget ». Vérifie le mois avant de confirmer. Toutes les prévisions à partir de ce mois seront supprimées, y compris les futures modifications.",
+          "Les comptes, les transactions et les objectifs restent en place. Sélectionne « Ajouter » pour créer les nouvelles prévisions.",
+        ],
+      },
+      {
         q: "Comment répéter une prévision et changer un seul mois ?",
         page: 3,
         steps: [
           "Dans Budget → Ajouter, coche « Répéter tous les mois ». Indique le premier mois et, si nécessaire, le dernier.",
-          "Sur un mois ultérieur, clique sur « Ce mois seul » pour une exception. La récurrence reprend ensuite. « Modifier » agit sur la prévision d’origine.",
+          "Sur un mois ultérieur, clique sur « Ce mois seul » pour une exception. La récurrence reprend ensuite. « Modifier la série » agit sur la prévision d’origine.",
         ],
       },
       {
@@ -133,7 +158,8 @@ export const topics = [
         q: "Comment enregistrer un achat ou un remboursement ?",
         page: 1,
         steps: [
-          "Clique sur Ajouter, choisis Dépense et saisis un montant positif. Choisis la catégorie, le compte et la date réelle. Précise si la dépense est fixe ou variable, obligatoire ou plaisir.",
+          "Dans Transactions, touche une dépense prévue ou utilise Ajouter. Vérifie le mois et choisis la dépense dans la liste. Les prévisions passent en premier.",
+          "Si tu as prévu 300 € pour Alimentation et déjà dépensé 80 €, un achat de 50 € laisse 170 €. Vérifie le compte et la date réelle avant de valider. Les autres options se trouvent sous le libellé.",
           "Pour un retour en magasin, choisis « Remboursement reçu » et la catégorie d’origine. La dépense nette diminue.",
           "Utilise la recherche et les filtres pour retrouver une ligne. Ouvre-la pour la corriger ou la supprimer.",
         ],
@@ -150,7 +176,7 @@ export const topics = [
         q: "Quand décocher « En attente » ?",
         page: 1,
         steps: [
-          "Si le paiement n’apparaît pas encore sur ton relevé, coche « En attente ». Il est visible dans Comptes mais reste hors du réel.",
+          "Si le paiement n’apparaît pas encore sur ton relevé, ouvre les autres options et coche « En attente ». Une date future le fait automatiquement. Il est visible dans Comptes mais reste hors du réel.",
           "Dès que le paiement est débité, filtre Transactions sur « En attente ». Ouvre la ligne, vérifie le montant et la date, décoche la case puis enregistre.",
         ],
       },
@@ -182,6 +208,7 @@ export const topics = [
         page: 0,
         steps: [
           "Sur l’accueil, clique sur Transfert. Sélectionne le compte débité puis le compte crédité. Pour un virement interne ordinaire, laisse l’objectif vide.",
+          "Dans la vidéo, Romuald transfère 250 € de son compte courant vers Revolut. Les deux comptes sont disponibles, le total reste donc identique.",
           "Pour épargner, associe l’objectif au même transfert. Avec 100 € vers le livret, le courant baisse de 100 €, le livret et l’objectif gagnent 100 €. Le solde disponible baisse de 100 €, sans créer de dépense.",
           "Pour reprendre de l’épargne, ouvre Épargne → Retirer et saisis un montant positif. Vérifie que le livret est débité et le courant crédité.",
         ],
@@ -217,6 +244,15 @@ export const topics = [
           "Le solde disponible additionne les comptes utilisables à la date réelle, hors réserves et comptes liés aux objectifs d’épargne. Le report reprend les soldes inclus au départ du mois budgétaire.",
           "Le reste à vivre correspond aux revenus moins les dépenses nettes. Le reste à dépenser tient compte du report et des virements vers ou depuis les comptes mis de côté.",
           "La fin de mois estimée retire ensuite les dépenses prévues encore à payer. Vérifie aussi les attentes sans prévision dans Comptes.",
+        ],
+      },
+      {
+        q: "Comment lire les graphiques du budget ?",
+        page: 7,
+        steps: [
+          "Dans Analyses, compare les parts prévues et dépensées par catégorie. Sélectionne une catégorie pour retrouver ses transactions.",
+          "Déplace le curseur du suivi pour comparer le cumul des dépenses au montant prévu à cette date. Une facture compte à son échéance et les dépenses sans date sont réparties sur tous les jours du mois.",
+          "Une avance sur le rythme prévu peut simplement venir d’un achat effectué plus tôt. Vérifie le total du mois avant d’ajuster ton budget.",
         ],
       },
       {

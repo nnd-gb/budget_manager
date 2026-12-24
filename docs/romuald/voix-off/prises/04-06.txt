@@ -1,0 +1,1 @@
+Dans Paramètres, tu peux exporter ton budget. Pour le protéger, choisis l’export chiffré et garde bien ton mot de passe.

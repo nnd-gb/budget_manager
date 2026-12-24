@@ -1,4 +1,5 @@
-const prefix = "finpilot-" + self.registration.scope + "-";
+const prefix = "gbudget-" + self.registration.scope + "-";
+const previous = "finpilot-" + self.registration.scope + "-";
 const key = prefix + version;
 const urls = files.map((f) => new URL(f, self.registration.scope).href);
 self.addEventListener("install", (event) =>
@@ -11,7 +12,7 @@ self.addEventListener("activate", (event) =>
   event.waitUntil(
     (async () => {
       for (const name of await caches.keys())
-        if (name.startsWith(prefix) && name !== key) await caches.delete(name);
+        if ((name.startsWith(prefix) || name.startsWith(previous)) && name !== key) await caches.delete(name);
       await self.clients.claim();
     })(),
   ),

@@ -1,0 +1,40 @@
+GBudget   /   04   Analyser et gérer son budget   ·   02:19,167
+
+04-01  Répartition    00:00,300 → 00:06,060    Pause 6,406 s
+Regardons où part l’argent. 450 € sont dépensés, sur les 900 € prévus.
+
+04-02  Le rythme du mois    00:12,466 → 00:18,066    Pause 4,317 s
+Déplace doucement le curseur. Chaque dépense prévue apparaît à sa date, ou se répartit sur le mois.
+
+04-03  Les écarts    00:22,383 → 00:27,433    Pause 4,450 s
+Sélectionne « Alimentation » pour retrouver ton ticket. Le bilan annuel est là aussi.
+
+04-04  Un changement futur    00:31,883 → 00:37,513    Pause 6,203 s
+Ton salaire change ? Choisis « Changer le montant ». Ici, on annule, car ce n’était qu’un essai.
+
+04-05  Repartir de zéro    00:43,716 → 00:49,806    Pause 4,410 s
+« Réinitialiser » efface les prévisions à partir du mois choisi. Ici, on referme sans rien supprimer.
+
+04-06  Sauvegarde    00:54,216 → 01:00,786    Pause 7,347 s
+Dans Paramètres, tu peux exporter ton budget. Pour le protéger, choisis l’export chiffré et garde bien ton mot de passe.
+
+04-07  Personnalisation    01:08,133 → 01:13,983    Pause 2,400 s
+Envie de personnaliser ? Chaque catégorie a ses icônes. Ouvre « Musique » pour les découvrir.
+
+04-08  Revoir la démo    01:16,383 → 01:21,153    Pause 4,313 s
+La démo te montre d’autres fonctions. Les opérations de Camille et Alex restent séparées.
+
+04-09  Dettes et couple    01:25,466 → 01:30,886    Pause 5,164 s
+Tu y verras aussi un prêt et des dépenses partagées. Romuald, lui, gère seul son budget.
+
+04-10  Le guide intégré    01:36,050 → 01:41,040    Pause 4,926 s
+Le guide te propose un exercice et une simulation, indépendants des comptes de Romuald.
+
+04-11  Exercice libre    01:45,966 → 01:52,516    Pause 5,117 s
+Pars de 500 €, ajoute 20 € de courses, mets-en 100 de côté : il reste 380 €.
+
+04-12  Trouver une réponse    01:57,633 → 02:02,763    Pause 4,287 s
+Une question ? Cherche « loyer » dans le mode d’emploi, puis suis le bouton sous la réponse.
+
+04-13  Retour à Romuald    02:07,050 → 02:12,920    Fin 6,247 s
+Te revoilà chez toi. Romuald retrouve son solde et ses objectifs. À toi de jouer, à ton rythme !

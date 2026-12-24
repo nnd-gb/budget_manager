@@ -1,0 +1,1 @@
+Dès qu’il apparaît, rouvre la même opération, décoche « En attente », et enregistre. Aucun doublon.

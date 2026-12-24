@@ -1,0 +1,35 @@
+1
+00:00:00,300 --> 00:00:06,350
+Voici Romuald. Il est étudiant, et nous allons créer son espace ensemble, depuis la page d’accueil de la démo.
+
+2
+00:00:10,466 --> 00:00:17,016
+Commence par son prénom, puis le nom de son compte courant. Rassure-toi, les quatre soldes sont fictifs.
+
+3
+00:00:19,050 --> 00:00:25,340
+Ici, nous sommes le 1er décembre, juste avant le salaire. Chez toi, indique simplement ton solde du jour.
+
+4
+00:00:28,966 --> 00:00:34,326
+Ce compte sert au loyer et aux achats. Choisis « Oui, je peux le dépenser ».
+
+5
+00:00:36,550 --> 00:00:41,570
+Vérifie le prénom sur l’accueil, puis lance l’initialisation pour ajouter les trois autres comptes.
+
+6
+00:00:44,550 --> 00:00:50,280
+Ajoutons Revolut, pour les achats de tous les jours. Son solde compte aussi dans l’argent disponible.
+
+7
+00:00:51,883 --> 00:00:57,143
+Pour le Livret Jeune, choisis « Non, je le garde de côté ». Tu le verras toujours dans Comptes.
+
+8
+00:01:00,966 --> 00:01:05,826
+Ajoute ensuite le plan d’épargne en actions, et garde lui aussi son solde de côté.
+
+9
+00:01:07,883 --> 00:01:13,813
+Et voilà : deux comptes pour dépenser, deux pour épargner. Une erreur ? Le petit crayon est là.

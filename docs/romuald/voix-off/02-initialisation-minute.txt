@@ -1,0 +1,28 @@
+GBudget   /   02   Préparer le budget mensuel   ·   01:40,000
+
+02-01  Le salaire    00:00,300 → 00:06,130    Pause 3,420 s
+Ajoutons maintenant le salaire. Choisis « Autre », pour donner un nom au job étudiant chez McDo.
+
+02-02  Chaque mois    00:09,550 → 00:14,450    Pause 3,433 s
+Il arrive sur le compte courant, le 1er du mois. Laisse simplement la répétition activée.
+
+02-03  Aide familiale    00:17,883 → 00:24,063    Pause 6,570 s
+Les 100 € des parents ne sont pas réguliers. Choisis « Aucune pour le moment », tu les ajouteras à leur arrivée.
+
+02-04  Le logement    00:30,633 → 00:35,833    Pause 2,800 s
+Place le loyer, 400 €, dans Logement. Ici, il est prévu le 3 du mois.
+
+02-05  Le quotidien    00:38,633 → 00:44,523    Pause 5,943 s
+Après le loyer et l’épargne, il reste 500 €. Prévoyons 250 € de courses.
+
+02-06  Autres dépenses    00:50,466 → 00:57,756    Pause 6,960 s
+Puis 75 € de transports, 100 € de sorties, et 75 € d’imprévus. Tu pourras tout ajuster.
+
+02-07  Épargne de sécurité    01:04,716 → 01:11,166    Pause 6,050 s
+Côté épargne, mettons 150 € par mois sur le Livret Jeune, avec un objectif de 1 200 €.
+
+02-08  Investissement    01:17,216 → 01:23,676    Pause 3,957 s
+Les 50 € restants vont sur le PEA. Coche « Investissement ». La cible de 600 € est un exemple.
+
+02-09  Vérifier le plan    01:27,633 → 01:33,983    Fin 6,017 s
+Tout est équilibré : 900 € de dépenses, 200 € d’épargne. Les comptes, eux, n’ont pas encore bougé.
