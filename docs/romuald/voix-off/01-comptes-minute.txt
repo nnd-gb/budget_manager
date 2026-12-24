@@ -1,0 +1,40 @@
+FINPILOT    /    ROMUALD    /    VIDÉO 01
+Créer le profil et les comptes    •    01:16,000
+
+Commence à 00:00,300. Lis seulement les paragraphes. La pause va jusqu’au départ suivant. « Fin » indique le silence restant.
+
+01-01    Depuis la démo
+00:00,300 → 00:09,293    |    Voix 8,993 s    |    Pause 1,174 s
+Bienvenue dans Fin Pilot. Pour créer le budget de Romuald, étudiant, on part de la démo. Clique sur Passer à mon budget.
+
+01-02    Le profil
+00:10,467 → 00:17,884    |    Voix 7,417 s    |    Pause 1,166 s
+Saisis le prénom Romuald puis le nom de son compte courant à la Caisse d’Épargne. Les soldes de départ sont fictifs.
+
+01-03    Point de départ
+00:19,050 → 00:27,833    |    Voix 8,783 s    |    Pause 1,134 s
+On simule le premier décembre avant le salaire, avec zéro euro sur chaque compte. Chez toi, recopie le solde de ta banque à la date choisie.
+
+01-04    Argent disponible
+00:28,967 → 00:35,383    |    Voix 6,416 s    |    Pause 1,167 s
+Le compte courant sert à payer le loyer et les achats. Choisis « Oui, je peux le dépenser ».
+
+01-05    Créer le budget
+00:36,550 → 00:43,379    |    Voix 6,829 s    |    Pause 1,171 s
+Vérifie le prénom sur l’accueil. Lance ensuite l’initialisation pour ajouter les trois autres comptes.
+
+01-06    Revolut
+00:44,550 → 00:50,768    |    Voix 6,218 s    |    Pause 1,115 s
+Ajoute Revolut pour les achats du quotidien. Son solde entre aussi dans le montant disponible.
+
+01-07    Livret Jeune
+00:51,883 → 00:59,786    |    Voix 7,903 s    |    Pause 1,181 s
+Pour le Livret Jeune de la Caisse d’Épargne, choisis « Non, je le garde de côté ». Son solde reste visible dans Comptes.
+
+01-08    Le PEA
+01:00,967 → 01:06,768    |    Voix 5,801 s    |    Pause 1,115 s
+Ajoute le plan d’épargne en actions de la même banque. Garde aussi son solde de côté.
+
+01-09    Quatre comptes
+01:07,883 → 01:15,144    |    Voix 7,261 s    |    Fin 0,856 s
+Deux comptes pour les dépenses et deux pour l’épargne. Le crayon permet de corriger un nom ou un solde avant de continuer.

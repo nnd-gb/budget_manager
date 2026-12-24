@@ -1,0 +1,56 @@
+FINPILOT    /    ROMUALD    /    VIDÉO 04
+Analyser et gérer son budget    •    02:19,167
+
+Commence à 00:00,300. Lis seulement les paragraphes. La pause va jusqu’au départ suivant. « Fin » indique le silence restant.
+
+04-01    Répartition
+00:00,300 → 00:11,308    |    Voix 11,008 s    |    Pause 1,159 s
+Dans Analyses, compare les dépenses par catégorie. Ici, quatre cents euros de loyer et cinquante euros de courses donnent quatre cent cinquante euros dépensés sur les neuf cents euros prévus.
+
+04-02    Le rythme du mois
+00:12,467 → 00:21,223    |    Voix 8,756 s    |    Pause 1,160 s
+Déplace le curseur du suivi. Le loyer compte le jour prévu. Les dépenses sans échéance sont réparties sur les jours du mois.
+
+04-03    Les écarts
+00:22,383 → 00:30,771    |    Voix 8,388 s    |    Pause 1,112 s
+Sélectionne Alimentation pour retrouver le ticket de cinquante euros. Tu peux revenir dans Analyses et consulter aussi le bilan annuel.
+
+04-04    Un changement futur
+00:31,883 → 00:42,537    |    Voix 10,654 s    |    Pause 1,180 s
+Pour programmer une hausse, choisis Changer le montant. On essaie mille deux cents euros à partir de mars deux mille vingt-sept. Ici, annule pour conserver les mille cent euros de Romuald.
+
+04-05    Repartir de zéro
+00:43,717 → 00:53,098    |    Voix 9,381 s    |    Pause 1,119 s
+Réinitialiser efface les prévisions à partir du mois choisi, y compris les futures révisions. Ici, on ferme la fenêtre sans rien supprimer.
+
+04-06    Sauvegarde
+00:54,217 → 01:06,961    |    Voix 12,744 s    |    Pause 1,172 s
+Dans Paramètres, exporte ton budget au format J S O N. Le fichier C S V contient le journal. Pour une sauvegarde protégée, choisis l’export chiffré et garde ton mot de passe.
+
+04-07    Personnalisation
+01:08,133 → 01:15,267    |    Voix 7,134 s    |    Pause 1,116 s
+Les catégories peuvent avoir leurs propres icônes et sous-catégories. Ouvre Musique pour voir les choix possibles.
+
+04-08    Revoir la démo
+01:16,383 → 01:24,354    |    Voix 7,971 s    |    Pause 1,113 s
+Ouvre la démo pour découvrir les autres fonctions. Les opérations de Camille et Alex restent séparées du budget de Romuald.
+
+04-09    Dettes et couple
+01:25,467 → 01:33,294    |    Voix 7,827 s    |    Pause 2,756 s
+La démo montre un prêt et le partage des dépenses communes. Romuald reste en gestion individuelle, sans dette ajoutée.
+
+04-10    Le guide intégré
+01:36,050 → 01:44,857    |    Voix 8,807 s    |    Pause 1,110 s
+Le guide propose un exercice d’initialisation et une simulation de suivi. Ces exemples sont indépendants des quatre comptes de Romuald.
+
+04-11    Exercice libre
+01:45,967 → 01:56,467    |    Voix 10,500 s    |    Pause 1,166 s
+Dans cet exercice, on part de cinq cents euros, on valide vingt euros de courses puis on transfère cent euros vers le livret. Le disponible passe à trois cent quatre-vingts euros.
+
+04-12    Trouver une réponse
+01:57,633 → 02:05,891    |    Voix 8,258 s    |    Pause 1,159 s
+Dans le mode d’emploi, recherche « loyer ». Utilise le bouton sous la réponse pour rejoindre directement la rubrique concernée.
+
+04-13    Retour à Romuald
+02:07,050 → 02:18,344    |    Voix 11,294 s    |    Fin 0,823 s
+Reviens dans ton espace. Le prénom de Romuald et les cinq cent cinquante euros disponibles confirment que son budget est intact. Ses deux objectifs restent dans Épargne.

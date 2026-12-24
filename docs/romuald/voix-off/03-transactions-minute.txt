@@ -1,0 +1,48 @@
+FINPILOT    /    ROMUALD    /    VIDÉO 03
+Enregistrer les opérations    •    01:58,833
+
+Commence à 00:00,300. Lis seulement les paragraphes. La pause va jusqu’au départ suivant. « Fin » indique le silence restant.
+
+03-01    Le salaire reçu
+00:00,300 → 00:11,688    |    Voix 11,388 s    |    Pause 1,112 s
+Le premier décembre, le salaire est versé. Dans Budget, clique sur Enregistrer le solde pour reprendre les mille cent euros et la date prévue. Vérifie le compte puis valide.
+
+03-02    Le loyer
+00:12,800 → 00:20,299    |    Voix 7,499 s    |    Pause 1,168 s
+Retrouve le loyer dans le calendrier. Après le débit du trois décembre, confirme les quatre cents euros une seule fois.
+
+03-03    Vers Revolut
+00:21,467 → 00:30,579    |    Voix 9,112 s    |    Pause 1,138 s
+Depuis l’accueil, transfère deux cent cinquante euros du compte courant vers Revolut. L’argent reste disponible et le total des dépenses ne change pas.
+
+03-04    Vers le livret
+00:31,717 → 00:42,147    |    Voix 10,430 s    |    Pause 1,153 s
+Dans Épargne, ouvre le premier objectif. Vérifie les deux comptes et le montant de cent cinquante euros. Ce versement est un transfert lié à la réserve.
+
+03-05    Vers le PEA
+00:43,300 → 00:51,585    |    Voix 8,285 s    |    Pause 1,132 s
+Sur le second objectif, enregistre cinquante euros vers le P E A. Avec le livret, cela fait bien deux cents euros d’épargne.
+
+03-06    Un ticket de caisse
+00:52,717 → 01:02,840    |    Voix 10,123 s    |    Pause 1,127 s
+Dans Transactions, choisis Courses. Pour un achat de cinquante euros sur Revolut, l’application calcule deux cents euros restants sur les deux cent cinquante euros prévus.
+
+03-07    En attente
+01:03,967 → 01:12,952    |    Voix 8,985 s    |    Pause 1,181 s
+Si le débit tarde, ouvre les options et coche « En attente ». Le montant est réservé dans la prévision et le solde bancaire reste inchangé.
+
+03-08    Confirmer le débit
+01:14,133 → 01:23,128    |    Voix 8,995 s    |    Pause 1,172 s
+Quand le paiement apparaît sur le relevé, ouvre la même opération. Décoche « En attente » et enregistre. Tu évites un doublon.
+
+03-09    Aide des parents
+01:24,300 → 01:35,005    |    Voix 10,705 s    |    Pause 1,128 s
+Cette fois, Romuald reçoit cent euros. Dans Ajouter, sélectionne Revenu puis Autre. Nomme la source « Aide des parents » sans créer de répétition.
+
+03-10    Vérifier le journal
+01:36,133 → 01:44,437    |    Voix 8,304 s    |    Pause 1,113 s
+Le journal rassemble les opérations. Utilise les filtres pour retrouver un compte ou une catégorie, puis ouvre la ligne à corriger.
+
+03-11    Contrôle des soldes
+01:45,550 → 01:57,994    |    Voix 12,444 s    |    Fin 0,839 s
+Vérifie les quatre soldes dans Comptes. Trois cent cinquante euros sur le compte courant, plus deux cents sur Revolut, donnent cinq cent cinquante euros disponibles. Les deux comptes d’épargne sont séparés.

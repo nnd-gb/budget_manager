@@ -1,0 +1,1 @@
+Vérifie les quatre soldes dans Comptes. Trois cent cinquante euros sur le compte courant, plus deux cents sur Revolut, donnent cinq cent cinquante euros disponibles. Les deux comptes d’épargne sont séparés.

@@ -1,0 +1,1 @@
+Le journal rassemble les opérations. Utilise les filtres pour retrouver un compte ou une catégorie, puis ouvre la ligne à corriger.

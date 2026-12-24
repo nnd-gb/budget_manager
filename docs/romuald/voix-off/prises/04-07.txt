@@ -1,0 +1,1 @@
+Les catégories peuvent avoir leurs propres icônes et sous-catégories. Ouvre Musique pour voir les choix possibles.

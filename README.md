@@ -10,6 +10,8 @@
 
 FinPilot est une application web de gestion de budget personnel développée avec **Vue.js**. Retrouvez vos comptes au même endroit, suivez vos dépenses et voyez combien vous pouvez mettre de côté chaque mois. Vous pouvez commencer sans inscription.
 
+[Tutoriel de Romuald](docs/romuald/README.md) · Quatre vidéos en français et 28 captures de Firefox. Pour accéder au lecteur hors ligne, ouvrir `docs/romuald/index.html`.
+
 ### Fonctionnalités
 
 | | Ce que vous pouvez faire |

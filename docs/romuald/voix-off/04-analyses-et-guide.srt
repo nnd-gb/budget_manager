@@ -1,0 +1,51 @@
+1
+00:00:00,300 --> 00:00:11,308
+Dans Analyses, compare les dépenses par catégorie. Ici, quatre cents euros de loyer et cinquante euros de courses donnent quatre cent cinquante euros dépensés sur les neuf cents euros prévus.
+
+2
+00:00:12,467 --> 00:00:21,223
+Déplace le curseur du suivi. Le loyer compte le jour prévu. Les dépenses sans échéance sont réparties sur les jours du mois.
+
+3
+00:00:22,383 --> 00:00:30,771
+Sélectionne Alimentation pour retrouver le ticket de cinquante euros. Tu peux revenir dans Analyses et consulter aussi le bilan annuel.
+
+4
+00:00:31,883 --> 00:00:42,537
+Pour programmer une hausse, choisis Changer le montant. On essaie mille deux cents euros à partir de mars deux mille vingt-sept. Ici, annule pour conserver les mille cent euros de Romuald.
+
+5
+00:00:43,717 --> 00:00:53,098
+Réinitialiser efface les prévisions à partir du mois choisi, y compris les futures révisions. Ici, on ferme la fenêtre sans rien supprimer.
+
+6
+00:00:54,217 --> 00:01:06,961
+Dans Paramètres, exporte ton budget au format J S O N. Le fichier C S V contient le journal. Pour une sauvegarde protégée, choisis l’export chiffré et garde ton mot de passe.
+
+7
+00:01:08,133 --> 00:01:15,267
+Les catégories peuvent avoir leurs propres icônes et sous-catégories. Ouvre Musique pour voir les choix possibles.
+
+8
+00:01:16,383 --> 00:01:24,354
+Ouvre la démo pour découvrir les autres fonctions. Les opérations de Camille et Alex restent séparées du budget de Romuald.
+
+9
+00:01:25,467 --> 00:01:33,294
+La démo montre un prêt et le partage des dépenses communes. Romuald reste en gestion individuelle, sans dette ajoutée.
+
+10
+00:01:36,050 --> 00:01:44,857
+Le guide propose un exercice d’initialisation et une simulation de suivi. Ces exemples sont indépendants des quatre comptes de Romuald.
+
+11
+00:01:45,967 --> 00:01:56,467
+Dans cet exercice, on part de cinq cents euros, on valide vingt euros de courses puis on transfère cent euros vers le livret. Le disponible passe à trois cent quatre-vingts euros.
+
+12
+00:01:57,633 --> 00:02:05,891
+Dans le mode d’emploi, recherche « loyer ». Utilise le bouton sous la réponse pour rejoindre directement la rubrique concernée.
+
+13
+00:02:07,050 --> 00:02:18,344
+Reviens dans ton espace. Le prénom de Romuald et les cinq cent cinquante euros disponibles confirment que son budget est intact. Ses deux objectifs restent dans Épargne.

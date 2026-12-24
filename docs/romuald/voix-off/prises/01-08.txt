@@ -1,0 +1,1 @@
+Ajoute le plan d’épargne en actions de la même banque. Garde aussi son solde de côté.

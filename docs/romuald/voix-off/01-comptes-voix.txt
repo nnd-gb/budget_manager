@@ -1,0 +1,17 @@
+Bienvenue dans Fin Pilot. Pour créer le budget de Romuald, étudiant, on part de la démo. Clique sur Passer à mon budget.
+
+Saisis le prénom Romuald puis le nom de son compte courant à la Caisse d’Épargne. Les soldes de départ sont fictifs.
+
+On simule le premier décembre avant le salaire, avec zéro euro sur chaque compte. Chez toi, recopie le solde de ta banque à la date choisie.
+
+Le compte courant sert à payer le loyer et les achats. Choisis « Oui, je peux le dépenser ».
+
+Vérifie le prénom sur l’accueil. Lance ensuite l’initialisation pour ajouter les trois autres comptes.
+
+Ajoute Revolut pour les achats du quotidien. Son solde entre aussi dans le montant disponible.
+
+Pour le Livret Jeune de la Caisse d’Épargne, choisis « Non, je le garde de côté ». Son solde reste visible dans Comptes.
+
+Ajoute le plan d’épargne en actions de la même banque. Garde aussi son solde de côté.
+
+Deux comptes pour les dépenses et deux pour l’épargne. Le crayon permet de corriger un nom ou un solde avant de continuer.

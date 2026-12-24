@@ -1,0 +1,1 @@
+Dans Paramètres, exporte ton budget au format J S O N. Le fichier C S V contient le journal. Pour une sauvegarde protégée, choisis l’export chiffré et garde ton mot de passe.

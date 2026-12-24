@@ -1,0 +1,200 @@
+FINPILOT    /    LE BUDGET DE ROMUALD
+Script original de la voix off    •    4 vidéos    •    42 prises
+
+Chaque vidéo commence à zéro. Les repères donnent les minutes, les secondes et les millisecondes.
+Les plages correspondent aux fichiers de voix d’origine, respirations comprises. La durée est une cible.
+Si tu termines en avance, attends le prochain départ. Si tu fais une prise par fichier, commence à parler sans ajouter la pause.
+Pour un fichier continu par vidéo, garde 0,300 s de silence en tête et respecte les départs absolus.
+Prononce « P E A », « J S O N » et « C S V » lettre par lettre. Les nombres sont écrits en lettres.
+Seuls les paragraphes sous les horaires sont à lire. Les quatre vidéos durent ensemble 7 min 14 s d’image.
+
+FINPILOT    /    ROMUALD    /    VIDÉO 01
+Créer le profil et les comptes    •    01:16,000
+
+Commence à 00:00,300. Lis seulement les paragraphes. La pause va jusqu’au départ suivant. « Fin » indique le silence restant.
+
+01-01    Depuis la démo
+00:00,300 → 00:09,293    |    Voix 8,993 s    |    Pause 1,174 s
+Bienvenue dans Fin Pilot. Pour créer le budget de Romuald, étudiant, on part de la démo. Clique sur Passer à mon budget.
+
+01-02    Le profil
+00:10,467 → 00:17,884    |    Voix 7,417 s    |    Pause 1,166 s
+Saisis le prénom Romuald puis le nom de son compte courant à la Caisse d’Épargne. Les soldes de départ sont fictifs.
+
+01-03    Point de départ
+00:19,050 → 00:27,833    |    Voix 8,783 s    |    Pause 1,134 s
+On simule le premier décembre avant le salaire, avec zéro euro sur chaque compte. Chez toi, recopie le solde de ta banque à la date choisie.
+
+01-04    Argent disponible
+00:28,967 → 00:35,383    |    Voix 6,416 s    |    Pause 1,167 s
+Le compte courant sert à payer le loyer et les achats. Choisis « Oui, je peux le dépenser ».
+
+01-05    Créer le budget
+00:36,550 → 00:43,379    |    Voix 6,829 s    |    Pause 1,171 s
+Vérifie le prénom sur l’accueil. Lance ensuite l’initialisation pour ajouter les trois autres comptes.
+
+01-06    Revolut
+00:44,550 → 00:50,768    |    Voix 6,218 s    |    Pause 1,115 s
+Ajoute Revolut pour les achats du quotidien. Son solde entre aussi dans le montant disponible.
+
+01-07    Livret Jeune
+00:51,883 → 00:59,786    |    Voix 7,903 s    |    Pause 1,181 s
+Pour le Livret Jeune de la Caisse d’Épargne, choisis « Non, je le garde de côté ». Son solde reste visible dans Comptes.
+
+01-08    Le PEA
+01:00,967 → 01:06,768    |    Voix 5,801 s    |    Pause 1,115 s
+Ajoute le plan d’épargne en actions de la même banque. Garde aussi son solde de côté.
+
+01-09    Quatre comptes
+01:07,883 → 01:15,144    |    Voix 7,261 s    |    Fin 0,856 s
+Deux comptes pour les dépenses et deux pour l’épargne. Le crayon permet de corriger un nom ou un solde avant de continuer.
+
+
+FINPILOT    /    ROMUALD    /    VIDÉO 02
+Préparer le budget mensuel    •    01:40,000
+
+Commence à 00:00,300. Lis seulement les paragraphes. La pause va jusqu’au départ suivant. « Fin » indique le silence restant.
+
+02-01    Le salaire
+00:00,300 → 00:08,383    |    Voix 8,083 s    |    Pause 1,167 s
+Romuald gagne mille cent euros nets par mois chez Mac Do. Dans les revenus fixes, choisis Autre pour donner un nom à son salaire.
+
+02-02    Chaque mois
+00:09,550 → 00:16,756    |    Voix 7,206 s    |    Pause 1,127 s
+Le salaire arrive sur le compte courant. Ici, on choisit le premier du mois et on laisse la répétition activée.
+
+02-03    Aide familiale
+00:17,883 → 00:29,530    |    Voix 11,647 s    |    Pause 1,103 s
+Les parents de Romuald lui envoient parfois cent euros. On ne compte pas dessus pour couvrir les dépenses. Coche Aucune pour le moment. On enregistrera cette aide à sa réception.
+
+02-04    Le logement
+00:30,633 → 00:37,459    |    Voix 6,826 s    |    Pause 1,174 s
+Ajoute le loyer de quatre cents euros dans Logement. Le trois du mois est une échéance prise pour cet exemple.
+
+02-05    Le quotidien
+00:38,633 → 00:49,309    |    Voix 10,676 s    |    Pause 1,158 s
+Après le loyer et deux cents euros d’épargne, Romuald peut consacrer cinq cents euros à ses autres dépenses. Prenons deux cent cinquante euros de courses, payées avec Revolut.
+
+02-06    Autres dépenses
+00:50,467 → 01:01,479    |    Voix 11,012 s    |    Pause 3,238 s
+Pour illustrer les deux cent cinquante euros restants, prévois soixante-quinze euros de transports, cent euros de sorties et soixante-quinze euros d’imprévus. Ces montants sont modifiables.
+
+02-07    Épargne de sécurité
+01:04,717 → 01:16,081    |    Voix 11,364 s    |    Pause 1,136 s
+L’épargne totale est de deux cents euros. Pour illustrer la répartition, on prévoit cent cinquante euros par mois sur le Livret Jeune. La cible de mille deux cents euros est un exemple.
+
+02-08    Investissement
+01:17,217 → 01:26,482    |    Voix 9,265 s    |    Pause 1,151 s
+Affecte les cinquante euros restants au P E A. Coche Investissement. Les six cents euros indiquent une cible fictive, distincte du versement mensuel.
+
+02-09    Vérifier le plan
+01:27,633 → 01:39,185    |    Voix 11,552 s    |    Fin 0,815 s
+Le salaire couvre neuf cents euros de dépenses et deux cents euros d’épargne. Le reste prévu est donc nul. Enregistre le budget. Rien n’a encore bougé sur les comptes.
+
+
+FINPILOT    /    ROMUALD    /    VIDÉO 03
+Enregistrer les opérations    •    01:58,833
+
+Commence à 00:00,300. Lis seulement les paragraphes. La pause va jusqu’au départ suivant. « Fin » indique le silence restant.
+
+03-01    Le salaire reçu
+00:00,300 → 00:11,688    |    Voix 11,388 s    |    Pause 1,112 s
+Le premier décembre, le salaire est versé. Dans Budget, clique sur Enregistrer le solde pour reprendre les mille cent euros et la date prévue. Vérifie le compte puis valide.
+
+03-02    Le loyer
+00:12,800 → 00:20,299    |    Voix 7,499 s    |    Pause 1,168 s
+Retrouve le loyer dans le calendrier. Après le débit du trois décembre, confirme les quatre cents euros une seule fois.
+
+03-03    Vers Revolut
+00:21,467 → 00:30,579    |    Voix 9,112 s    |    Pause 1,138 s
+Depuis l’accueil, transfère deux cent cinquante euros du compte courant vers Revolut. L’argent reste disponible et le total des dépenses ne change pas.
+
+03-04    Vers le livret
+00:31,717 → 00:42,147    |    Voix 10,430 s    |    Pause 1,153 s
+Dans Épargne, ouvre le premier objectif. Vérifie les deux comptes et le montant de cent cinquante euros. Ce versement est un transfert lié à la réserve.
+
+03-05    Vers le PEA
+00:43,300 → 00:51,585    |    Voix 8,285 s    |    Pause 1,132 s
+Sur le second objectif, enregistre cinquante euros vers le P E A. Avec le livret, cela fait bien deux cents euros d’épargne.
+
+03-06    Un ticket de caisse
+00:52,717 → 01:02,840    |    Voix 10,123 s    |    Pause 1,127 s
+Dans Transactions, choisis Courses. Pour un achat de cinquante euros sur Revolut, l’application calcule deux cents euros restants sur les deux cent cinquante euros prévus.
+
+03-07    En attente
+01:03,967 → 01:12,952    |    Voix 8,985 s    |    Pause 1,181 s
+Si le débit tarde, ouvre les options et coche « En attente ». Le montant est réservé dans la prévision et le solde bancaire reste inchangé.
+
+03-08    Confirmer le débit
+01:14,133 → 01:23,128    |    Voix 8,995 s    |    Pause 1,172 s
+Quand le paiement apparaît sur le relevé, ouvre la même opération. Décoche « En attente » et enregistre. Tu évites un doublon.
+
+03-09    Aide des parents
+01:24,300 → 01:35,005    |    Voix 10,705 s    |    Pause 1,128 s
+Cette fois, Romuald reçoit cent euros. Dans Ajouter, sélectionne Revenu puis Autre. Nomme la source « Aide des parents » sans créer de répétition.
+
+03-10    Vérifier le journal
+01:36,133 → 01:44,437    |    Voix 8,304 s    |    Pause 1,113 s
+Le journal rassemble les opérations. Utilise les filtres pour retrouver un compte ou une catégorie, puis ouvre la ligne à corriger.
+
+03-11    Contrôle des soldes
+01:45,550 → 01:57,994    |    Voix 12,444 s    |    Fin 0,839 s
+Vérifie les quatre soldes dans Comptes. Trois cent cinquante euros sur le compte courant, plus deux cents sur Revolut, donnent cinq cent cinquante euros disponibles. Les deux comptes d’épargne sont séparés.
+
+
+FINPILOT    /    ROMUALD    /    VIDÉO 04
+Analyser et gérer son budget    •    02:19,167
+
+Commence à 00:00,300. Lis seulement les paragraphes. La pause va jusqu’au départ suivant. « Fin » indique le silence restant.
+
+04-01    Répartition
+00:00,300 → 00:11,308    |    Voix 11,008 s    |    Pause 1,159 s
+Dans Analyses, compare les dépenses par catégorie. Ici, quatre cents euros de loyer et cinquante euros de courses donnent quatre cent cinquante euros dépensés sur les neuf cents euros prévus.
+
+04-02    Le rythme du mois
+00:12,467 → 00:21,223    |    Voix 8,756 s    |    Pause 1,160 s
+Déplace le curseur du suivi. Le loyer compte le jour prévu. Les dépenses sans échéance sont réparties sur les jours du mois.
+
+04-03    Les écarts
+00:22,383 → 00:30,771    |    Voix 8,388 s    |    Pause 1,112 s
+Sélectionne Alimentation pour retrouver le ticket de cinquante euros. Tu peux revenir dans Analyses et consulter aussi le bilan annuel.
+
+04-04    Un changement futur
+00:31,883 → 00:42,537    |    Voix 10,654 s    |    Pause 1,180 s
+Pour programmer une hausse, choisis Changer le montant. On essaie mille deux cents euros à partir de mars deux mille vingt-sept. Ici, annule pour conserver les mille cent euros de Romuald.
+
+04-05    Repartir de zéro
+00:43,717 → 00:53,098    |    Voix 9,381 s    |    Pause 1,119 s
+Réinitialiser efface les prévisions à partir du mois choisi, y compris les futures révisions. Ici, on ferme la fenêtre sans rien supprimer.
+
+04-06    Sauvegarde
+00:54,217 → 01:06,961    |    Voix 12,744 s    |    Pause 1,172 s
+Dans Paramètres, exporte ton budget au format J S O N. Le fichier C S V contient le journal. Pour une sauvegarde protégée, choisis l’export chiffré et garde ton mot de passe.
+
+04-07    Personnalisation
+01:08,133 → 01:15,267    |    Voix 7,134 s    |    Pause 1,116 s
+Les catégories peuvent avoir leurs propres icônes et sous-catégories. Ouvre Musique pour voir les choix possibles.
+
+04-08    Revoir la démo
+01:16,383 → 01:24,354    |    Voix 7,971 s    |    Pause 1,113 s
+Ouvre la démo pour découvrir les autres fonctions. Les opérations de Camille et Alex restent séparées du budget de Romuald.
+
+04-09    Dettes et couple
+01:25,467 → 01:33,294    |    Voix 7,827 s    |    Pause 2,756 s
+La démo montre un prêt et le partage des dépenses communes. Romuald reste en gestion individuelle, sans dette ajoutée.
+
+04-10    Le guide intégré
+01:36,050 → 01:44,857    |    Voix 8,807 s    |    Pause 1,110 s
+Le guide propose un exercice d’initialisation et une simulation de suivi. Ces exemples sont indépendants des quatre comptes de Romuald.
+
+04-11    Exercice libre
+01:45,967 → 01:56,467    |    Voix 10,500 s    |    Pause 1,166 s
+Dans cet exercice, on part de cinq cents euros, on valide vingt euros de courses puis on transfère cent euros vers le livret. Le disponible passe à trois cent quatre-vingts euros.
+
+04-12    Trouver une réponse
+01:57,633 → 02:05,891    |    Voix 8,258 s    |    Pause 1,159 s
+Dans le mode d’emploi, recherche « loyer ». Utilise le bouton sous la réponse pour rejoindre directement la rubrique concernée.
+
+04-13    Retour à Romuald
+02:07,050 → 02:18,344    |    Voix 11,294 s    |    Fin 0,823 s
+Reviens dans ton espace. Le prénom de Romuald et les cinq cent cinquante euros disponibles confirment que son budget est intact. Ses deux objectifs restent dans Épargne.

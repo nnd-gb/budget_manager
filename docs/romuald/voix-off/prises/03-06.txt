@@ -1,0 +1,1 @@
+Dans Transactions, choisis Courses. Pour un achat de cinquante euros sur Revolut, l’application calcule deux cents euros restants sur les deux cent cinquante euros prévus.
