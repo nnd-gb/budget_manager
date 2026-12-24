@@ -44,10 +44,7 @@ export function validate(d: Book) {
   const debt = (id: string) => d.debts.find((g) => g.id === id);
   for (const a of [...d.accounts, ...d.goals, ...d.debts]) {
     check(text(a.name) && amount(a.start));
-    check(
-      !a.begin || (date(a.begin) && a.begin >= d.start),
-      "La date de départ précède le début du suivi.",
-    );
+    check(!a.begin || (date(a.begin) && a.begin >= d.start), "La date de départ précède le début du suivi.");
   }
   check(
     new Set(d.custom).size === d.custom.length && new Set(d.tags.map((t) => t.name)).size === d.tags.length,
@@ -70,8 +67,7 @@ export function validate(d: Book) {
       "Vérifie les montants et dates du projet.",
     );
     check(
-      (g.investment === undefined || typeof g.investment === "boolean") &&
-        (!g.account || account(g.account)),
+      (g.investment === undefined || typeof g.investment === "boolean") && (!g.account || account(g.account)),
       "Compte lié à un objectif.",
     );
     check(
@@ -85,7 +81,14 @@ export function validate(d: Book) {
     );
   }
   for (const r of d.reminders)
-    check(text(r.name) && date(r.date) && r.date >= d.start && amount(r.value) && r.value >= 0);
+    check(
+      text(r.name) &&
+        date(r.date) &&
+        r.date >= d.start &&
+        amount(r.value) &&
+        r.value >= 0 &&
+        (r.done === undefined || typeof r.done === "boolean"),
+    );
   const keys = new Set();
   for (const p of d.plans) {
     check(

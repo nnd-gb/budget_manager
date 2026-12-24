@@ -6,6 +6,7 @@ const {
   page,
   menu,
   mobile,
+  assistantEnabled,
   labels,
   symbols,
   edit,
@@ -25,6 +26,7 @@ const {
 } = useUI();
 
 import { ref, onMounted, watch, computed } from "vue";
+import Assistant from "./components/Assistant.vue";
 import Editor from "./components/Editor.vue";
 import { iso } from "./utils/date";
 const pass = ref(""),
@@ -96,11 +98,7 @@ onMounted(() => {
     <p>{{ failure || "Déverrouille ton espace local." }}</p>
     <form @submit.prevent="start(mode)">
       <label
-        >Mot de passe<input
-          v-model="pass"
-          type="password"
-          autocomplete="current-password"
-          required /></label
+        >Mot de passe<input v-model="pass" type="password" autocomplete="current-password" required /></label
       ><button class="primary">Déverrouiller</button>
     </form>
     <button class="text bottom" @click="start(mode === 'demo' ? 'own' : 'demo')">Changer d’espace</button>
@@ -146,7 +144,7 @@ onMounted(() => {
         </button>
       </div>
     </header>
-    <main>
+    <main :class="{ 'with-assistant': assistantEnabled }">
       <div class="pagehead" v-if="page && page !== 5 && page < 10">
         <h1>{{ labels[page] }}</h1>
         <div class="actions">
@@ -170,21 +168,23 @@ onMounted(() => {
       </aside>
       <RouterView />
       <footer v-if="page < 10">
-        <span>{{
-          mode === "demo" ? "Données de démonstration" : "Budget personnel · Stockage local"
-        }}</span>
+        <span>{{ mode === "demo" ? "Données de démonstration" : "Budget personnel · Stockage local" }}</span>
         <button class="text" v-if="mode === 'own'" @click="switchMode">Revoir la démo</button>
         <button class="text" @click="mode === 'demo' ? switchMode() : go(8)">
           {{ mode === "demo" ? "Passer à mon budget" : "Sauvegarder mes données" }}
         </button>
       </footer>
     </main>
-    <Editor
-  /></template>
+    <Assistant :key="mode" v-if="!mobile && assistantEnabled" />
+    <Editor />
+  </template>
   <div v-if="message" class="toast" role="status">{{ message }}</div>
 </template>
 
 <style scoped>
+.with-assistant {
+  padding-bottom: 72px;
+}
 .space-name {
   max-width: clamp(72px, 10vw, 138px);
   overflow: hidden;

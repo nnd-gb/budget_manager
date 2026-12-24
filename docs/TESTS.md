@@ -55,3 +55,7 @@ Sur un téléphone réel, valider l'installation, la reprise après éviction du
 ## Recherche et vidéos
 
 Le test guideSearch vérifie notamment les accents, les lettres interverties, les synonymes, le classement et les bornes des chapitres. Le parcours navigateur ouvre la galerie à 375 px et contrôle les quatre miniatures, le chargement à la demande, les sous-titres, la reprise, le saut depuis la recherche, la réponse HTTP 206 et l’exclusion des vidéos du cache initial.
+
+## Assistant Gabi
+
+Les tests couvrent les saisies ambiguës, les devises, les comptes exclus, les prévisions nommées, les dates relatives, le changement d’année et les rappels terminés. Le parcours navigateur simule une dépense sur Revolut depuis Analyses, contrôle le reste, crée un rappel, recharge la page, termine le rappel et vérifie la préférence de visibilité.

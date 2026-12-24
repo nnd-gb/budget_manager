@@ -5,7 +5,7 @@ import { useUI } from "../composables/ui";
 import { currencies, unit } from "../models/catalog";
 import { example } from "../models/demo";
 import DataTools from "../components/DataTools.vue";
-const { db, mode, s, switchMode, edit, iconFor, go, allCats } = useUI();
+const { db, mode, s, switchMode, edit, iconFor, go, allCats, assistantEnabled, toggleAssistant } = useUI();
 const { profile, partner, couple, share, currency, start } = db.value;
 const prefs = ref({
   profile: userName(profile),
@@ -113,6 +113,14 @@ async function reset() {
       </p>
       <button class="primary">Enregistrer les préférences</button>
     </form>
+    <article class="panel">
+      <h2>Assistant Gabi</h2>
+      <label class="check"
+        ><input type="checkbox" :checked="assistantEnabled" @change="toggleAssistant" />Afficher le raccourci
+        de saisie et les rappels sur cet appareil</label
+      >
+      <small>Tes rappels restent accessibles dans le calendrier.</small>
+    </article>
     <DataTools />
     <article class="panel">
       <div class="head">
@@ -121,10 +129,7 @@ async function reset() {
       </div>
       <p>Choisis un pictogramme et définis les sous-catégories.</p>
       <div class="tags">
-        <button
-          v-for="cat in [...new Set([...allCats, 'Salaire', 'Freelance', 'Aides'])]"
-          @click="tag(cat)"
-        >
+        <button v-for="cat in [...new Set([...allCats, 'Salaire', 'Freelance', 'Aides'])]" @click="tag(cat)">
           <Icon :name="iconFor({ kind: 0, cat })" />{{ cat }}
         </button>
       </div>

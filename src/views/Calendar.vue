@@ -28,7 +28,15 @@ const { page, types, edit, settle, last, money, month, day, scheduled } = useUI(
       <span class="stretch">
         {{ x.name || x.sub || x.cat }}
         <small>{{
-          x.reminder ? "Rappel" : x.plan ? "Prévu" : x.wait ? "En attente" : types[x.kind]
+          x.reminder
+            ? x.done
+              ? "Rappel terminé"
+              : "Rappel"
+            : x.plan
+              ? "Prévu"
+              : x.wait
+                ? "En attente"
+                : types[x.kind]
         }}</small>
       </span>
       {{ money(x.value) }}

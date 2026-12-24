@@ -584,6 +584,58 @@ try {
   assert.doesNotMatch(await (await media.request.get(base + "sw.js")).text(), /tutoriels\//);
   await media.close();
   console.log("Guide vidéo, recherche, sous-titres, chapitres et reprise vérifiés");
+  {
+    const p = await browser.newPage({ viewport: { width: 375, height: 780 } });
+    p.setDefaultTimeout(4500);
+    p.on("pageerror", (e) => errors.push(e.message));
+    const click = (s) => p.locator(s).first().click();
+    const input = p.locator(".gabi input");
+    const modal = p.locator("dialog");
+
+    await p.goto(base + "#/analyses");
+    await click(".gabi-launch");
+    await input.fill("25 € de courses sur Revolut");
+    assert.match(await p.locator(".gabi form b").innerText(), /83,45/);
+
+    await click(".send");
+
+    assert.equal(await modal.getByLabel("Montant").first().inputValue(), "25");
+    assert.equal(await modal.locator(".account-date select").inputValue(), "c");
+    await click("dialog .primary");
+    await modal.waitFor({ state: "hidden" });
+    await click(".gabi-launch");
+    await input.fill("Rappelle-moi de payer les courses aujourd’hui");
+    await input.press("Enter");
+    assert.equal(await modal.getByLabel("Nom", { exact: true }).inputValue(), "payer les courses");
+    await click("dialog .primary");
+    await modal.waitFor({ state: "hidden" });
+    await p.reload();
+    await click(".gabi-launch");
+    await p.locator(".agenda button").filter({ hasText: "payer les courses" }).waitFor();
+    await p.setViewportSize({ width: 320, height: 590 });
+    assert.equal(await p.locator(".gabi").evaluate((el) => el.scrollWidth === el.clientWidth), true);
+    await p.setViewportSize({ width: 1280, height: 800 });
+
+    await p.locator(".agenda button").filter({ hasText: "payer les courses" }).click();
+    await modal.getByLabel("Rappel terminé").check();
+    await click("dialog .primary");
+    await modal.waitFor({ state: "hidden" });
+    await click(".gabi-launch");
+    assert.equal(await p.locator(".agenda button").filter({ hasText: "payer les courses" }).count(), 0);
+    assert.equal(new URL(p.url()).hash, "#/analyses");
+    await p.keyboard.press("Escape");
+    await p.locator("#gabi").waitFor({ state: "hidden" });
+    await p.goto(base + "#/parametres");
+    const enabled = p.getByLabel("Afficher le raccourci de saisie");
+    await enabled.uncheck();
+    await p.reload();
+    await enabled.waitFor();
+    assert.equal(await p.locator(".gabi-launch").count(), 0);
+    await enabled.check();
+    await p.locator(".gabi-launch").waitFor();
+    await p.close();
+    console.log("Assistant Gabi, saisie rapide et rappels vérifiés");
+  }
   const fresh = await browser.newPage();
   const v1 = {
     accounts: [{ id: "one", name: "Ancien solde", bank: "", start: 123456, color: 0 }],

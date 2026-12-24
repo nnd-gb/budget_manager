@@ -8,6 +8,11 @@ import { useBudget } from "../stores/budget";
 import { uid, today, now, pad, monthText, shift, short, last } from "../utils/date";
 import { cents, sum, percent, inc, out } from "../services/finance";
 import { labels, symbols, types, cats, unit } from "../models/catalog";
+const assistantEnabled = ref(localStorage.getItem("gbudget:assistant") !== "off");
+function toggleAssistant() {
+  assistantEnabled.value = !assistantEnabled.value;
+  localStorage.setItem("gbudget:assistant", assistantEnabled.value ? "on" : "off");
+}
 const menu = ref(false),
   mobile = ref(false),
   modal = ref<HTMLDialogElement>(),
@@ -145,13 +150,14 @@ export function useUI() {
       }
     });
   }
-  function settle(p: Record<string, any>) {
+  function settle(p: Record<string, any>, month = s.month) {
     const dt = p.day
-      ? s.month + "-" + pad(Math.min(p.day, last(s.month)))
-      : s.month > now
-        ? s.month + "-01"
+      ? month + "-" + pad(Math.min(p.day, last(month)))
+      : month > now
+        ? month + "-01"
         : s.dateLimit;
     edit("tx", null, {
+      m: month,
       value: p.remaining ?? p.value,
       kind: p.kind,
       cat: p.cat,
@@ -258,7 +264,8 @@ export function useUI() {
             exclude: !!f.exclude,
             archived: !!f.archived,
           });
-        if (k === "reminders") Object.assign(x, { date: f.date, value: amount(f.value || 0, false) });
+        if (k === "reminders")
+          Object.assign(x, { date: f.date, value: amount(f.value || 0, false), done: !!f.done });
         if (["goals", "debts"].includes(k))
           Object.assign(x, {
             begin: f.begin,
@@ -361,6 +368,8 @@ export function useUI() {
     s,
     page,
     menu,
+    assistantEnabled,
+    toggleAssistant,
     mobile,
     modal,
     kind,
