@@ -1,25 +1,25 @@
 {
-  "hash": "4d820cba",
+  "hash": "b5324fdb",
   "configHash": "b8d14bf0",
-  "lockfileHash": "1a67c4a8",
-  "browserHash": "da62401f",
+  "lockfileHash": "7b55017e",
+  "browserHash": "0ae40a86",
   "optimized": {
     "vue": {
       "src": "../../node_modules/vue/dist/vue.runtime.esm-bundler.js",
       "file": "vue.js",
-      "fileHash": "ebfe85c0",
+      "fileHash": "eedca0f3",
       "needsInterop": false
     },
     "pinia": {
       "src": "../../node_modules/pinia/dist/pinia.mjs",
       "file": "pinia.js",
-      "fileHash": "816c2672",
+      "fileHash": "67eae50a",
       "needsInterop": false
     },
     "vue-router": {
       "src": "../../node_modules/vue-router/dist/vue-router.mjs",
       "file": "vue-router.js",
-      "fileHash": "d4d23ff5",
+      "fileHash": "33c5ba4d",
       "needsInterop": false
     }
   },

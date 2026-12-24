@@ -35,3 +35,7 @@ La saisie tient compte de la prévision choisie, des opérations en attente et d
 ## Guide et vidéos
 
 Les quatre vidéos de Romuald sont accessibles dans **Guide → Vidéos** et depuis la démo. Les captures Firefox ont été refaites sous GBudget. Le stockage des espaces et la lecture des sauvegardes précédentes conservent leurs identifiants. Voir le [dossier de montage](docs/romuald/README.md).
+
+## Assistant Gabi
+
+La démo et le budget personnel utilisent chacun leurs propres données. Gabi réutilise le calendrier et les formulaires de GBudget. La saisie rapide prépare un brouillon modifiable. Les rappels restent dans le site. La préférence de visibilité du robot est commune aux espaces de ce navigateur.

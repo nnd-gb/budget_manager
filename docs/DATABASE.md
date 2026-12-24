@@ -24,3 +24,7 @@ localStorage conserve fpMode, fpBackup et fpTimeout. Les anciennes clés sont lu
 Le schéma Dexie reste inchangé. Le champ facultatif `plans[].sub` précise le nom de la dépense dans la catégorie `cat`. Les anciennes lignes restent lisibles. Les brouillons restent en mémoire et disparaissent à la sortie du parcours. Les lignes confirmées utilisent `plans` avec `kind` (1 revenu, 0 dépense, 3 épargne), `fixed`, `rec`, `m`, `day`, `account` et, pour l’épargne, `goal`. Les anciens revenus sans indicateur fixe restent libellés « Revenu ». Les compléments du mois courant sont des lignes ordinaires avec `rec: false`.
 
 Les noms personnalisés de sources de revenus restent dans les prévisions et le journal. Les catégories de dépenses supplémentaires rejoignent `custom` et les projets créés rejoignent `goals` dans le même enregistrement que les prévisions. Aucun mouvement n’est ajouté à `tx`. Le premier compte et son profil sont enregistrés ensemble avant les prévisions. Le nom d’utilisateur utilise le champ existant `profile`. Le partenaire utilise `partner`. Les valeurs historiques « Moi » et « Partenaire » restent des libellés de remplacement. Le tutoriel conserve son propre nom en mémoire.
+
+## État des rappels
+
+Le champ booléen facultatif `done` des rappels vaut faux par défaut. Les anciennes sauvegardes restent lisibles. Un rappel terminé demeure dans le calendrier et disparaît de la liste de Gabi. La clé locale `gbudget:assistant` conserve uniquement la visibilité du raccourci.

@@ -16,6 +16,16 @@ GBudget est une application web de gestion de budget personnel développée avec
 
 Le [dossier du tutoriel](docs/romuald/README.md) contient aussi les 28 captures de Firefox. Ouvrez `docs/romuald/index.html` pour utiliser le lecteur local hors ligne.
 
+### Gabi, l’assistant du budget
+
+Ouvrez le robot en bas à droite depuis n’importe quelle page. Essayez **25 € de courses sur Revolut**. Gabi propose le compte, la catégorie et le reste après l’achat si une prévision existe. Choisissez **Revenu** pour saisir un salaire ou **Transfert** pour préparer un virement. La flèche ouvre la fiche à contrôler. Seul **Enregistrer** valide l’opération.
+
+Pour un rappel, essayez **Rappelle-moi de payer le loyer le 5**. Le 5 désigne la prochaine occurrence, aujourd’hui inclus. Le point vert signale les échéances à venir, le compteur orange les éléments à vérifier aujourd’hui ou déjà passés. Ouvrez un rappel et cochez **Rappel terminé** pour le retirer de la liste de Gabi. Le calendrier permet de le réactiver.
+
+Le traitement des phrases courtes est local. Les rappels sont visibles dans le site ouvert. **Paramètres → Assistant Gabi** permet de masquer le robot sur cet appareil.
+
+[Aperçu sur mobile](docs/gabi-mobile.png) · [Aperçu sur ordinateur](docs/gabi-bureau.png)
+
 ### Fonctionnalités
 
 | | Ce que vous pouvez faire |

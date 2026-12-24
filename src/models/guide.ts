@@ -4,6 +4,16 @@ export const topics = [
     icon: "Wallet",
     articles: [
       {
+        q: "Comment utiliser Gabi pour noter une dépense ou créer un rappel ?",
+        page: 4,
+        steps: [
+          "Ouvre le petit robot en bas à droite. Essaie « 25 € de courses sur Revolut » ou « cinéma 12 hier ». Vérifie le compte, la date et la catégorie, puis enregistre.",
+          "Pour un rappel, écris « rappelle-moi de payer le loyer demain » ou choisis Rappel. Tu peux aussi indiquer « le 5 » pour viser le prochain 5 du mois. Vérifie la date. Le compteur signale les éléments à vérifier aujourd’hui ou déjà passés.",
+          "Gabi affiche les rappels et les opérations en attente jusqu’à leur traitement, ainsi que les échéances prévues sur sept jours avant et après aujourd’hui. Pour terminer un rappel, ouvre-le et coche Rappel terminé. Tu peux le réactiver dans Calendrier.",
+          "Gabi fonctionne sur cet appareil, pendant ta visite. Il n’envoie aucune notification quand le site est fermé. Paramètres → Assistant Gabi permet de masquer ou rétablir le raccourci.",
+        ],
+      },
+      {
         q: "Où regarder les vidéos de Romuald ?",
         page: 10,
         steps: [

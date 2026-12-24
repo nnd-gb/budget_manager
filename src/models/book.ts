@@ -69,7 +69,7 @@ export interface Book {
   plans: Plan[];
   goals: Project[];
   debts: Project[];
-  reminders: (Entity & { date: string; value: number })[];
+  reminders: (Entity & { date: string; value: number; done?: boolean })[];
 }
 export const blank = (): Book => ({
   profile: "Moi",

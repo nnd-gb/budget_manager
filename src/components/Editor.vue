@@ -104,7 +104,10 @@ const choices = [
           <template v-if="kind === 'reminders'"
             ><label>Date<input type="date" required v-model="form.date" /></label
             ><label>Montant facultatif<input inputmode="decimal" v-model="form.value" /></label
-          ></template>
+            ><label class="check" v-if="form.id"
+              ><input type="checkbox" v-model="form.done" /> Rappel terminé</label
+            ></template
+          >
           <label v-if="['accounts', 'debts', 'goals'].includes(kind)"
             >Date de départ<input
               type="date"

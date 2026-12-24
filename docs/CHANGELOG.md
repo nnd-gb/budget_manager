@@ -44,3 +44,7 @@
 ## Guide vidéo et identité GBudget
 
 Nouvel emblème en G, icônes installables et exports GBudget. Le guide relie les questions aux 42 chapitres de Romuald. La recherche comprend les synonymes, les accents et les petites fautes de frappe.
+
+## Assistant Gabi
+
+Ajout de la saisie rapide et des rappels directement depuis chaque page. Les rappels terminés restent consultables dans le calendrier.
