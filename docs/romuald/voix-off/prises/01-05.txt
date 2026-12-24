@@ -1,1 +1,1 @@
-Vérifie le prénom sur l’accueil. Lance ensuite l’initialisation pour ajouter les trois autres comptes.
+Vérifie le prénom sur l’accueil, puis lance l’initialisation pour ajouter les trois autres comptes.

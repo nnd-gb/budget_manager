@@ -9,11 +9,13 @@ Ouvrir [index.html](index.html) dans Firefox pour lire les quatre vidéos, aller
 | [Enregistrer les opérations](03-transactions.mp4) | 1 min 59 s | Salaire, loyer, virements, courses, attente, validation, aide et vérification des soldes |
 | [Analyser et gérer son budget](04-analyses-et-guide.mp4) | 2 min 19 s | Graphiques, simulation de révision, réinitialisation annulée, sauvegarde, catégories, démo et guide |
 
-Les captures sont issues d’un parcours automatisé de FinPilot dans Firefox 162.0.2 sous Windows, sur un profil temporaire distinct. Les vidéos assemblent ces captures avec un curseur animé, des explications à l’écran et une voix française de synthèse. Les fichiers VTT reprennent les consignes affichées.
+Dans GBudget, ouvrir **Guide → Vidéos** ou le bouton **Vidéos** de la démo. La recherche retrouve les réponses et les chapitres. Le lecteur reprend la lecture sur le même navigateur et permet de partager un instant précis.
 
-## Vérification du son
+## Image et son
 
-Les quatre pistes ont été réassemblées en respectant les limites des échantillons audio de 16 bits. Les 42 répliques ont été comparées aux enregistrements sources après décodage. La vidéo et les fichiers VTT restent identiques.
+Les 159 captures du parcours de GBudget ont été réalisées dans Firefox sur un profil temporaire distinct. Le montage Full HD affiche les consignes et le pointeur. Les 28 captures principales sont disponibles séparément.
+
+Les quatre pistes AAC viennent exclusivement des quatre MP4 du dossier de livraison final de Romuald. Chaque piste a été extraite puis réinsérée sans réencodage. La comparaison SHA-256 des flux audio a confirmé leur identité. Les VTT français de la même livraison donnent les horaires des 42 répliques. Le dossier `audio` distingue les extractions `-original.m4a` (mixage complet) des fichiers historiques `-voix-seule.m4a`. Seul le mixage complet est utilisé dans les vidéos.
 
 ## Réenregistrer la narration
 
@@ -38,13 +40,9 @@ Le disponible de **550 €** doit encore couvrir 450 € de dépenses prévues, 
 
 ## Reprendre l’exercice
 
-La consultation des vidéos ne modifie aucun espace. Pour refaire les opérations, utiliser FinPilot dans un profil de navigateur réservé aux essais, puis ouvrir **Paramètres → Restaurer JSON**. **La restauration remplace les données de l’espace choisi.** Conserver une copie séparée des données personnelles et sélectionner décembre 2026 après import.
+La consultation des vidéos ne modifie aucun espace. Pour refaire les opérations, utiliser GBudget dans un profil de navigateur réservé aux essais, puis ouvrir **Paramètres → Restaurer JSON**. **La restauration remplace les données de l’espace choisi.** Conserver une copie séparée des données personnelles et sélectionner décembre 2026 après import.
 
 - [Budget initial](budget-initial.json) avec huit prévisions, deux objectifs et aucune opération.
 - [Budget suivi](budget-suivi.json) avec les sept opérations validées.
 
 [Création de Romuald](captures/02-creation-romuald.png) · [Quatre comptes](captures/05-quatre-comptes.png) · [Budget initial](captures/12-budget-initial.png) · [Soldes](captures/23-comptes.png) · [Analyses](captures/25-analyses.png)
-
-## Bande-son finale
-
-Les quatre vidéos utilisent le nouvel enregistrement et le script chaleureux, avec une musique de fond. Les fichiers VTT à la racine suivent ce texte. Le dossier audio contient la voix sans musique. Les fichiers du dossier voix-off décrivent encore l’ancienne narration.

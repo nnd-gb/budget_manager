@@ -1,25 +1,25 @@
-Dans Analyses, compare les dépenses par catégorie. Ici, quatre cents euros de loyer et cinquante euros de courses donnent quatre cent cinquante euros dépensés sur les neuf cents euros prévus.
+Regardons où part l’argent. 450 € sont dépensés, sur les 900 € prévus.
 
-Déplace le curseur du suivi. Le loyer compte le jour prévu. Les dépenses sans échéance sont réparties sur les jours du mois.
+Déplace doucement le curseur. Chaque dépense prévue apparaît à sa date, ou se répartit sur le mois.
 
-Sélectionne Alimentation pour retrouver le ticket de cinquante euros. Tu peux revenir dans Analyses et consulter aussi le bilan annuel.
+Sélectionne « Alimentation » pour retrouver ton ticket. Le bilan annuel est là aussi.
 
-Pour programmer une hausse, choisis Changer le montant. On essaie mille deux cents euros à partir de mars deux mille vingt-sept. Ici, annule pour conserver les mille cent euros de Romuald.
+Ton salaire change ? Choisis « Changer le montant ». Ici, on annule, car ce n’était qu’un essai.
 
-Réinitialiser efface les prévisions à partir du mois choisi, y compris les futures révisions. Ici, on ferme la fenêtre sans rien supprimer.
+« Réinitialiser » efface les prévisions à partir du mois choisi. Ici, on referme sans rien supprimer.
 
-Dans Paramètres, exporte ton budget au format J S O N. Le fichier C S V contient le journal. Pour une sauvegarde protégée, choisis l’export chiffré et garde ton mot de passe.
+Dans Paramètres, tu peux exporter ton budget. Pour le protéger, choisis l’export chiffré et garde bien ton mot de passe.
 
-Les catégories peuvent avoir leurs propres icônes et sous-catégories. Ouvre Musique pour voir les choix possibles.
+Envie de personnaliser ? Chaque catégorie a ses icônes. Ouvre « Musique » pour les découvrir.
 
-Ouvre la démo pour découvrir les autres fonctions. Les opérations de Camille et Alex restent séparées du budget de Romuald.
+La démo te montre d’autres fonctions. Les opérations de Camille et Alex restent séparées.
 
-La démo montre un prêt et le partage des dépenses communes. Romuald reste en gestion individuelle, sans dette ajoutée.
+Tu y verras aussi un prêt et des dépenses partagées. Romuald, lui, gère seul son budget.
 
-Le guide propose un exercice d’initialisation et une simulation de suivi. Ces exemples sont indépendants des quatre comptes de Romuald.
+Le guide te propose un exercice et une simulation, indépendants des comptes de Romuald.
 
-Dans cet exercice, on part de cinq cents euros, on valide vingt euros de courses puis on transfère cent euros vers le livret. Le disponible passe à trois cent quatre-vingts euros.
+Pars de 500 €, ajoute 20 € de courses, mets-en 100 de côté : il reste 380 €.
 
-Dans le mode d’emploi, recherche « loyer ». Utilise le bouton sous la réponse pour rejoindre directement la rubrique concernée.
+Une question ? Cherche « loyer » dans le mode d’emploi, puis suis le bouton sous la réponse.
 
-Reviens dans ton espace. Le prénom de Romuald et les cinq cent cinquante euros disponibles confirment que son budget est intact. Ses deux objectifs restent dans Épargne.
+Te revoilà chez toi. Romuald retrouve son solde et ses objectifs. À toi de jouer, à ton rythme !

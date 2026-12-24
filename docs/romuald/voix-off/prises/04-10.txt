@@ -1,1 +1,1 @@
-Le guide propose un exercice d’initialisation et une simulation de suivi. Ces exemples sont indépendants des quatre comptes de Romuald.
+Le guide te propose un exercice et une simulation, indépendants des comptes de Romuald.

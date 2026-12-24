@@ -16,7 +16,8 @@ body {
   margin-bottom: 7px;
 }
 .overview b {
-  font: 500 clamp(16px, 1.5vw, 22px) var(--display);
+  font: 620 clamp(16px, 1.5vw, 22px) var(--body);
+  letter-spacing: -0.018em;
 }
 .overview div:nth-child(3) b,
 .tags svg,

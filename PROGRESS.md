@@ -1,4 +1,4 @@
-# FinPilot 2.0 — Rapport de livraison
+# GBudget 2.0 — Rapport de livraison
 
 ## Terminé
 
@@ -31,3 +31,7 @@ Aucune tâche locale de compilation en cours. Les contrôles sur téléphone phy
 ## Suivi mensuel
 
 La saisie tient compte de la prévision choisie, des opérations en attente et des corrections. Les révisions datées et la réinitialisation préservent les mois antérieurs. Les deux graphiques comparent la répartition et le rythme des dépenses. Voir le [parcours illustré](docs/INITIALISATION.md#enregistrer-un-achat).
+
+## Guide et vidéos
+
+Les quatre vidéos de Romuald sont accessibles dans **Guide → Vidéos** et depuis la démo. Les captures Firefox ont été refaites sous GBudget. Le stockage des espaces et la lecture des sauvegardes précédentes conservent leurs identifiants. Voir le [dossier de montage](docs/romuald/README.md).

@@ -1,1 +1,1 @@
-Quand le paiement apparaît sur le relevé, ouvre la même opération. Décoche « En attente » et enregistre. Tu évites un doublon.
+Dès qu’il apparaît, rouvre la même opération, décoche « En attente », et enregistre. Aucun doublon.

@@ -1,17 +1,17 @@
-Romuald gagne mille cent euros nets par mois chez Mac Do. Dans les revenus fixes, choisis Autre pour donner un nom à son salaire.
+Ajoutons maintenant le salaire. Choisis « Autre », pour donner un nom au job étudiant chez McDo.
 
-Le salaire arrive sur le compte courant. Ici, on choisit le premier du mois et on laisse la répétition activée.
+Il arrive sur le compte courant, le 1er du mois. Laisse simplement la répétition activée.
 
-Les parents de Romuald lui envoient parfois cent euros. On ne compte pas dessus pour couvrir les dépenses. Coche Aucune pour le moment. On enregistrera cette aide à sa réception.
+Les 100 € des parents ne sont pas réguliers. Choisis « Aucune pour le moment », tu les ajouteras à leur arrivée.
 
-Ajoute le loyer de quatre cents euros dans Logement. Le trois du mois est une échéance prise pour cet exemple.
+Place le loyer, 400 €, dans Logement. Ici, il est prévu le 3 du mois.
 
-Après le loyer et deux cents euros d’épargne, Romuald peut consacrer cinq cents euros à ses autres dépenses. Prenons deux cent cinquante euros de courses, payées avec Revolut.
+Après le loyer et l’épargne, il reste 500 €. Prévoyons 250 € de courses.
 
-Pour illustrer les deux cent cinquante euros restants, prévois soixante-quinze euros de transports, cent euros de sorties et soixante-quinze euros d’imprévus. Ces montants sont modifiables.
+Puis 75 € de transports, 100 € de sorties, et 75 € d’imprévus. Tu pourras tout ajuster.
 
-L’épargne totale est de deux cents euros. Pour illustrer la répartition, on prévoit cent cinquante euros par mois sur le Livret Jeune. La cible de mille deux cents euros est un exemple.
+Côté épargne, mettons 150 € par mois sur le Livret Jeune, avec un objectif de 1 200 €.
 
-Affecte les cinquante euros restants au P E A. Coche Investissement. Les six cents euros indiquent une cible fictive, distincte du versement mensuel.
+Les 50 € restants vont sur le PEA. Coche « Investissement ». La cible de 600 € est un exemple.
 
-Le salaire couvre neuf cents euros de dépenses et deux cents euros d’épargne. Le reste prévu est donc nul. Enregistre le budget. Rien n’a encore bougé sur les comptes.
+Tout est équilibré : 900 € de dépenses, 200 € d’épargne. Les comptes, eux, n’ont pas encore bougé.

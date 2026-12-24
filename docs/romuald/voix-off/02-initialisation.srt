@@ -1,35 +1,35 @@
 1
-00:00:00,300 --> 00:00:08,383
-Romuald gagne mille cent euros nets par mois chez Mac Do. Dans les revenus fixes, choisis Autre pour donner un nom à son salaire.
+00:00:00,300 --> 00:00:06,130
+Ajoutons maintenant le salaire. Choisis « Autre », pour donner un nom au job étudiant chez McDo.
 
 2
-00:00:09,550 --> 00:00:16,756
-Le salaire arrive sur le compte courant. Ici, on choisit le premier du mois et on laisse la répétition activée.
+00:00:09,550 --> 00:00:14,450
+Il arrive sur le compte courant, le 1er du mois. Laisse simplement la répétition activée.
 
 3
-00:00:17,883 --> 00:00:29,530
-Les parents de Romuald lui envoient parfois cent euros. On ne compte pas dessus pour couvrir les dépenses. Coche Aucune pour le moment. On enregistrera cette aide à sa réception.
+00:00:17,883 --> 00:00:24,063
+Les 100 € des parents ne sont pas réguliers. Choisis « Aucune pour le moment », tu les ajouteras à leur arrivée.
 
 4
-00:00:30,633 --> 00:00:37,459
-Ajoute le loyer de quatre cents euros dans Logement. Le trois du mois est une échéance prise pour cet exemple.
+00:00:30,633 --> 00:00:35,833
+Place le loyer, 400 €, dans Logement. Ici, il est prévu le 3 du mois.
 
 5
-00:00:38,633 --> 00:00:49,309
-Après le loyer et deux cents euros d’épargne, Romuald peut consacrer cinq cents euros à ses autres dépenses. Prenons deux cent cinquante euros de courses, payées avec Revolut.
+00:00:38,633 --> 00:00:44,523
+Après le loyer et l’épargne, il reste 500 €. Prévoyons 250 € de courses.
 
 6
-00:00:50,467 --> 00:01:01,479
-Pour illustrer les deux cent cinquante euros restants, prévois soixante-quinze euros de transports, cent euros de sorties et soixante-quinze euros d’imprévus. Ces montants sont modifiables.
+00:00:50,466 --> 00:00:57,756
+Puis 75 € de transports, 100 € de sorties, et 75 € d’imprévus. Tu pourras tout ajuster.
 
 7
-00:01:04,717 --> 00:01:16,081
-L’épargne totale est de deux cents euros. Pour illustrer la répartition, on prévoit cent cinquante euros par mois sur le Livret Jeune. La cible de mille deux cents euros est un exemple.
+00:01:04,716 --> 00:01:11,166
+Côté épargne, mettons 150 € par mois sur le Livret Jeune, avec un objectif de 1 200 €.
 
 8
-00:01:17,217 --> 00:01:26,482
-Affecte les cinquante euros restants au P E A. Coche Investissement. Les six cents euros indiquent une cible fictive, distincte du versement mensuel.
+00:01:17,216 --> 00:01:23,676
+Les 50 € restants vont sur le PEA. Coche « Investissement ». La cible de 600 € est un exemple.
 
 9
-00:01:27,633 --> 00:01:39,185
-Le salaire couvre neuf cents euros de dépenses et deux cents euros d’épargne. Le reste prévu est donc nul. Enregistre le budget. Rien n’a encore bougé sur les comptes.
+00:01:27,633 --> 00:01:33,983
+Tout est équilibré : 900 € de dépenses, 200 € d’épargne. Les comptes, eux, n’ont pas encore bougé.

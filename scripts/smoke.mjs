@@ -19,6 +19,15 @@ page.on("pageerror", (e) => {
 page.on("console", (m) => {
   if (m.type() === "error") errors.push(m.text());
 });
+async function checkFonts() {
+  const fonts = await page.evaluate(async () => {
+    await document.fonts.ready;
+    return Array.from(document.fonts)
+      .filter((font) => font.status === "loaded")
+      .map((font) => font.family.replaceAll('"', ""));
+  });
+  assert.ok(fonts.includes("Satoshi") && fonts.includes("Clash Display"), fonts.join(", "));
+}
 const click = (s) => page.locator(s).first().click();
 const field = (name) => page.locator("dialog").getByLabel(name, { exact: false }).first();
 const save = async () => {
@@ -28,6 +37,7 @@ const save = async () => {
 try {
   await page.goto(base);
   await page.waitForSelector(".amount");
+  await checkFonts();
   await page.evaluate(() => navigator.serviceWorker.ready.then(() => true));
   for (const width of [320, 375, 390, 430, 768, 1024, 1440, 1920]) {
     await page.setViewportSize({ width, height: 860 });
@@ -440,6 +450,7 @@ try {
   await page.locator(".unlock input").fill("test-only-123");
   await click(".unlock .primary");
   await page.waitForSelector(".voyage img");
+  await checkFonts();
   await page.waitForFunction(() => document.querySelector(".voyage img")?.naturalWidth > 0);
   await page.goto(base + "#/guide");
   await page.waitForSelector(".planner");
@@ -531,6 +542,48 @@ try {
   assert.match(await salaryRow.innerText(), /2\s?850/);
   await planPage.close();
   console.log("Prévisions, saisie, graphiques et réinitialisation datée vérifiés");
+  const media = await browser.newPage({ viewport: { width: 375, height: 812 } });
+  media.setDefaultTimeout(7500);
+  const requests = [];
+  media.on("request", (r) => {
+    if (r.url().endsWith(".mp4")) requests.push(r.url());
+  });
+  await media.goto(base);
+  await media.locator(".welcome .videos-link").click();
+  await media.waitForFunction(
+    () =>
+      document.querySelectorAll(".gallery img").length === 4 &&
+      [...document.querySelectorAll(".gallery img")].every((i) => i.naturalWidth > 0),
+  );
+  assert.equal(requests.length, 0);
+  assert.equal(await media.evaluate(() => document.documentElement.scrollWidth), 375);
+  await media.locator(".episode").first().click();
+  await media.waitForFunction(() => document.querySelector("video")?.readyState >= 1);
+  await media.locator("video").evaluate((v) => (v.textTracks[0].mode = "hidden"));
+  await media.waitForFunction(() => document.querySelector("video").textTracks[0].cues?.length === 9);
+  await media.locator(".screen aside button").nth(2).click();
+  await media.waitForFunction(() => document.querySelector("video").currentTime >= 18.7);
+  assert.equal(await media.evaluate(() => document.documentElement.scrollWidth), 375);
+  await media.locator(".video-head button").first().click();
+  await media.getByText("Reprendre à", { exact: false }).first().waitFor();
+  await media.locator(".episode").first().click();
+  await media.waitForFunction(() => document.querySelector("video")?.currentTime >= 18.7);
+  await media.getByRole("searchbox").fill("loyre");
+  await media.locator(".clips button").first().click();
+  await media.waitForFunction(
+    () =>
+      document.querySelector("video")?.dataset.id === "03-transactions" &&
+      document.querySelector("video").currentTime >= 12.5,
+  );
+  assert.match(await media.locator(".screen [aria-current]").innerText(), /Le loyer/);
+  const range = await media.request.get(base + "tutoriels/03-transactions.mp4", {
+    headers: { Range: "bytes=0-2047" },
+  });
+  assert.equal(range.status(), 206);
+  assert.equal((await range.body()).length, 2048);
+  assert.doesNotMatch(await (await media.request.get(base + "sw.js")).text(), /tutoriels\//);
+  await media.close();
+  console.log("Guide vidéo, recherche, sous-titres, chapitres et reprise vérifiés");
   const fresh = await browser.newPage();
   const v1 = {
     accounts: [{ id: "one", name: "Ancien solde", bank: "", start: 123456, color: 0 }],

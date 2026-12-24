@@ -11,3 +11,9 @@ Depuis la racine du dépôt budget_manager, utiliser Node 22.12 ou plus récent 
 7. Pour installer la version compilée, ouvrir le site en HTTPS, attendre le premier chargement, puis utiliser le menu d'installation du navigateur ou le partage vers l'écran d'accueil sur iOS. Tester une réouverture hors ligne.
 
 Le développement et la prévisualisation ont généralement des ports différents. Ils ne partagent pas les données. Ne pas ouvrir index.html par double-clic.
+
+## Polices de caractères
+
+`npm run dev` et `npm run build` lancent automatiquement `npm run fonts`. La première exécution demande un accès à Fontshare et utilise `tar.exe` sous Windows ou `unzip` sous macOS et Linux. Les archives restent dans `node_modules`. Les WOFF2 sont vérifiés puis servis localement. Les deux fichiers déjà installés suffisent pour reconstruire le site sans contacter Fontshare.
+
+En cas d’accès réseau restreint, placer les archives officielles [Satoshi](https://api.fontshare.com/v2/fonts/download/satoshi) et [Clash Display](https://api.fontshare.com/v2/fonts/download/clash-display) dans `node_modules` sous les noms `satoshi.zip` et `clash-display.zip` après `npm ci`. Si la version change, vérifier la licence et les empreintes des fichiers dans `scripts/fonts.mjs`.

@@ -1,1 +1,1 @@
-Romuald gagne mille cent euros nets par mois chez Mac Do. Dans les revenus fixes, choisis Autre pour donner un nom à son salaire.
+Ajoutons maintenant le salaire. Choisis « Autre », pour donner un nom au job étudiant chez McDo.

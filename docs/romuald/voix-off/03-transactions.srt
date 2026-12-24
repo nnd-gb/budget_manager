@@ -1,43 +1,43 @@
 1
-00:00:00,300 --> 00:00:11,688
-Le premier décembre, le salaire est versé. Dans Budget, clique sur Enregistrer le solde pour reprendre les mille cent euros et la date prévue. Vérifie le compte puis valide.
+00:00:00,300 --> 00:00:06,700
+Le salaire est arrivé ! Dans Budget, choisis « Enregistrer le solde », puis vérifie le montant et la date.
 
 2
-00:00:12,800 --> 00:00:20,299
-Retrouve le loyer dans le calendrier. Après le débit du trois décembre, confirme les quatre cents euros une seule fois.
+00:00:12,800 --> 00:00:18,180
+Retrouve le loyer dans le calendrier. Après le 3 décembre, confirme-le une seule fois.
 
 3
-00:00:21,467 --> 00:00:30,579
-Depuis l’accueil, transfère deux cent cinquante euros du compte courant vers Revolut. L’argent reste disponible et le total des dépenses ne change pas.
+00:00:21,466 --> 00:00:27,446
+Transfère 250 € vers Revolut. Ton argent reste disponible, ce n’est pas une dépense.
 
 4
-00:00:31,717 --> 00:00:42,147
-Dans Épargne, ouvre le premier objectif. Vérifie les deux comptes et le montant de cent cinquante euros. Ce versement est un transfert lié à la réserve.
+00:00:31,716 --> 00:00:37,766
+Dans Épargne, ouvre le premier objectif, et vérifie les deux comptes ainsi que les 150 €.
 
 5
-00:00:43,300 --> 00:00:51,585
-Sur le second objectif, enregistre cinquante euros vers le P E A. Avec le livret, cela fait bien deux cents euros d’épargne.
+00:00:43,300 --> 00:00:48,610
+Verse ensuite 50 € vers le PEA. Tes 200 € d’épargne sont bien là.
 
 6
-00:00:52,717 --> 00:01:02,840
-Dans Transactions, choisis Courses. Pour un achat de cinquante euros sur Revolut, l’application calcule deux cents euros restants sur les deux cent cinquante euros prévus.
+00:00:52,716 --> 00:00:57,856
+50 € de courses avec Revolut ? Il te reste alors 200 € sur ton budget.
 
 7
-00:01:03,967 --> 00:01:12,952
-Si le débit tarde, ouvre les options et coche « En attente ». Le montant est réservé dans la prévision et le solde bancaire reste inchangé.
+00:01:03,966 --> 00:01:09,616
+Le paiement tarde à apparaître ? Coche « En attente ». Il est réservé, sans changer le solde bancaire.
 
 8
-00:01:14,133 --> 00:01:23,128
-Quand le paiement apparaît sur le relevé, ouvre la même opération. Décoche « En attente » et enregistre. Tu évites un doublon.
+00:01:14,133 --> 00:01:19,603
+Dès qu’il apparaît, rouvre la même opération, décoche « En attente », et enregistre. Aucun doublon.
 
 9
-00:01:24,300 --> 00:01:35,005
-Cette fois, Romuald reçoit cent euros. Dans Ajouter, sélectionne Revenu puis Autre. Nomme la source « Aide des parents » sans créer de répétition.
+00:01:24,300 --> 00:01:30,430
+Bonne nouvelle, 100 € des parents ! Ajoute un revenu, choisis « Autre », sans répétition.
 
 10
-00:01:36,133 --> 00:01:44,437
-Le journal rassemble les opérations. Utilise les filtres pour retrouver un compte ou une catégorie, puis ouvre la ligne à corriger.
+00:01:36,133 --> 00:01:41,403
+Toutes tes opérations sont dans le journal. Les filtres t’aident à retrouver la ligne à corriger.
 
 11
-00:01:45,550 --> 00:01:57,994
-Vérifie les quatre soldes dans Comptes. Trois cent cinquante euros sur le compte courant, plus deux cents sur Revolut, donnent cinq cent cinquante euros disponibles. Les deux comptes d’épargne sont séparés.
+00:01:45,550 --> 00:01:51,470
+Romuald a 550 € disponibles. Son épargne, elle, reste bien au chaud, à part.

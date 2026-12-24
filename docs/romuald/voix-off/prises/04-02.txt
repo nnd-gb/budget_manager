@@ -1,1 +1,1 @@
-Déplace le curseur du suivi. Le loyer compte le jour prévu. Les dépenses sans échéance sont réparties sur les jours du mois.
+Déplace doucement le curseur. Chaque dépense prévue apparaît à sa date, ou se répartit sur le mois.

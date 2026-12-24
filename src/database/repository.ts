@@ -4,6 +4,7 @@ import { seal, openBox, type Secret } from "../services/crypto";
 import { validate } from "../services/validate";
 import { blank, type Book } from "../models/book";
 import { example } from "../models/demo";
+// Conserver la base historique après le changement de nom pour retrouver les budgets existants.
 const db = new Dexie("FinPilotDB");
 db.version(1).stores({ spaces: "id" });
 const spaces = db.table("spaces");

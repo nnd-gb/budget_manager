@@ -1,1 +1,1 @@
-Ajoute le loyer de quatre cents euros dans Logement. Le trois du mois est une échéance prise pour cet exemple.
+Place le loyer, 400 €, dans Logement. Ici, il est prévu le 3 du mois.

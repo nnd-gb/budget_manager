@@ -1,1 +1,1 @@
-Réinitialiser efface les prévisions à partir du mois choisi, y compris les futures révisions. Ici, on ferme la fenêtre sans rien supprimer.
+« Réinitialiser » efface les prévisions à partir du mois choisi. Ici, on referme sans rien supprimer.

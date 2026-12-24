@@ -1,1 +1,1 @@
-Dans cet exercice, on part de cinq cents euros, on valide vingt euros de courses puis on transfère cent euros vers le livret. Le disponible passe à trois cent quatre-vingts euros.
+Pars de 500 €, ajoute 20 € de courses, mets-en 100 de côté : il reste 380 €.

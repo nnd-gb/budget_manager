@@ -640,7 +640,7 @@ h3 {
 .net strong {
   display: block;
   font: 500 clamp(23px, 3vw, 40px) var(--display);
-  letter-spacing: -0.04em;
+  letter-spacing: -0.025em;
 }
 .planner [role="alert"],
 .net strong.warn {

@@ -1,4 +1,4 @@
-<h1 align="center">Budget_manager : FinPilot</h1>
+<h1 align="center">GBudget</h1>
 
 <p align="center">
   <a href="#français">Français</a> · <a href="#english">English</a>
@@ -8,9 +8,13 @@
 
 **Gérez votre argent, donnez vie à vos projets.**
 
-FinPilot est une application web de gestion de budget personnel développée avec **Vue.js**. Retrouvez vos comptes au même endroit, suivez vos dépenses et voyez combien vous pouvez mettre de côté chaque mois. Vous pouvez commencer sans inscription.
+GBudget est une application web de gestion de budget personnel développée avec **Vue.js**. Retrouvez vos comptes au même endroit, suivez vos dépenses et voyez combien vous pouvez mettre de côté chaque mois. Vous pouvez commencer sans inscription.
 
-[Tutoriel de Romuald](docs/romuald/README.md) · Quatre vidéos en français et 28 captures de Firefox. Pour accéder au lecteur hors ligne, ouvrir `docs/romuald/index.html`.
+**Guide → Vidéos** propose les quatre épisodes de Romuald (7 min 14 s). On peut aussi les ouvrir depuis la démo. Cherchez « loyer » ou « virement Revolut » pour accéder directement au chapitre et aux questions associées. Le lecteur propose les sous-titres français, la reprise sur cet appareil et un lien à partager au moment voulu.
+
+[Aperçu de la galerie](docs/guide-videos.png) · [Lecture par chapitre](docs/guide-lecture.png) · [Recherche](docs/guide-recherche.png)
+
+Le [dossier du tutoriel](docs/romuald/README.md) contient aussi les 28 captures de Firefox. Ouvrez `docs/romuald/index.html` pour utiliser le lecteur local hors ligne.
 
 ### Fonctionnalités
 
@@ -28,7 +32,7 @@ FinPilot est une application web de gestion de budget personnel développée ave
 
 ### Confidentialité
 
-FinPilot conserve vos données dans le navigateur de votre appareil. Elles ne sont pas synchronisées automatiquement entre vos appareils.
+GBudget conserve vos données dans le navigateur de votre appareil. Elles ne sont pas synchronisées automatiquement entre vos appareils.
 
 **Pensez à exporter une sauvegarde** avant d’effacer les données du navigateur ou de changer de téléphone. Le JSON simple et le CSV contiennent vos informations en clair. Vous pouvez aussi chiffrer votre espace et vos sauvegardes dans Paramètres. Conservez-le dans un endroit privé et ne le publiez pas sur GitHub.
 
@@ -55,7 +59,9 @@ Avec Node 22.12 ou ultérieur, lancez `npm install` puis `npm run dev` dans le d
 
 **Manage your money, bring your goals to life.**
 
-FinPilot is a personal budgeting web app built with **Vue.js**. See all your accounts in one place, track your spending and work out how much you can save each month. No sign-up required.
+GBudget is a personal budgeting web app built with **Vue.js**. See all your accounts in one place, track your spending and work out how much you can save each month. No sign-up required.
+
+Open **Guide → Vidéos** to watch the four French tutorials. Search the guide to jump to a chapter or copy a link to a specific moment.
 
 ### Features
 
@@ -73,7 +79,7 @@ FinPilot is a personal budgeting web app built with **Vue.js**. See all your acc
 
 ### Privacy
 
-FinPilot stores your data locally in your browser. It doesn’t automatically sync your data across devices.
+GBudget stores your data locally in your browser. It doesn’t automatically sync your data across devices.
 
 **Export a backup** before clearing your browser data or switching phones. Plain JSON and CSV exports are unencrypted. You can also encrypt your local space and backups in Settings. Keep it private and never upload it to GitHub.
 

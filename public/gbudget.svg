@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 84 72">
+  <title>GBudget</title>
+  <g transform="translate(18 0) skewX(-14)">
+    <path d="M1 22Q2 3 22 3H63L60 17H22Q16 17 16 22Z" fill="#ffce62"/>
+    <path d="M1 27H16V45H1Z M29 27H62V45H47V40H29Z" fill="#e7df75"/>
+    <path d="M1 50H16Q16 55 22 55H47V50H62V69H21Q2 69 1 50Z" fill="#b9e890"/>
+  </g>
+</svg>

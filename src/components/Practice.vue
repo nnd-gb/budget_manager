@@ -260,7 +260,7 @@ function back(n: number) {
 }
 .bank-total strong {
   font: 500 clamp(30px, 3.8vw, 52px) var(--display);
-  letter-spacing: -0.05em;
+  letter-spacing: -0.025em;
 }
 .figures {
   justify-content: space-between;

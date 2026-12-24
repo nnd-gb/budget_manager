@@ -1,1 +1,1 @@
-Ajoute Revolut pour les achats du quotidien. Son solde entre aussi dans le montant disponible.
+Ajoutons Revolut, pour les achats de tous les jours. Son solde compte aussi dans l’argent disponible.

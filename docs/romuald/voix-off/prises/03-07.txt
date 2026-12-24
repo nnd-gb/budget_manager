@@ -1,1 +1,1 @@
-Si le débit tarde, ouvre les options et coche « En attente ». Le montant est réservé dans la prévision et le solde bancaire reste inchangé.
+Le paiement tarde à apparaître ? Coche « En attente ». Il est réservé, sans changer le solde bancaire.

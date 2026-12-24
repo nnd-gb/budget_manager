@@ -1,4 +1,4 @@
-# Bien démarrer dans FinPilot
+# Bien démarrer dans GBudget
 
 ## Choisir son parcours
 

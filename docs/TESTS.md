@@ -51,3 +51,7 @@ Sur un téléphone réel, valider l'installation, la reprise après éviction du
 
 - Les tests de calcul couvrent le salaire et le loyer décalés, l’exception mensuelle, les bornes de série, les conflits, la réinitialisation, les remboursements, les attentes et le calendrier de février à 29 jours.
 - Dans un profil Edge isolé, le parcours vérifie un achat de 50 €, un dépassement, l’attente du mois suivant et sa modification sans double déduction. Il contrôle le graphique, le curseur par jour, le changement de salaire dans trois mois et les deux réponses à la confirmation de réinitialisation.
+
+## Recherche et vidéos
+
+Le test guideSearch vérifie notamment les accents, les lettres interverties, les synonymes, le classement et les bornes des chapitres. Le parcours navigateur ouvre la galerie à 375 px et contrôle les quatre miniatures, le chargement à la demande, les sous-titres, la reprise, le saut depuis la recherche, la réponse HTTP 206 et l’exclusion des vidéos du cache initial.

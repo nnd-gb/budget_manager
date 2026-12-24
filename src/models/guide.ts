@@ -4,6 +4,22 @@ export const topics = [
     icon: "Wallet",
     articles: [
       {
+        q: "Où regarder les vidéos de Romuald ?",
+        page: 10,
+        steps: [
+          "Depuis l’accueil de la démo, choisis Vidéos. Tu peux aussi ouvrir Guide puis Vidéos depuis ton espace.",
+          "Sélectionne un épisode ou cherche un sujet, comme le loyer, pour rejoindre le chapitre correspondant. Les sous-titres français sont disponibles dans le lecteur.",
+        ],
+      },
+      {
+        q: "Comment créer mon premier compte ou ajouter une banque ?",
+        page: 2,
+        steps: [
+          "Depuis la démo, choisis Passer à mon budget. Renseigne ton prénom, le nom du compte, ton solde et sa date.",
+          "Pour un compte supplémentaire, ouvre Comptes puis Ajouter. Indique si son solde est disponible ou gardé de côté.",
+        ],
+      },
+      {
         q: "Puis-je passer le tutoriel et préparer mon budget plus tard ?",
         page: 0,
         steps: [
@@ -192,6 +208,7 @@ export const topics = [
         page: 0,
         steps: [
           "Sur l’accueil, clique sur Transfert. Sélectionne le compte débité puis le compte crédité. Pour un virement interne ordinaire, laisse l’objectif vide.",
+          "Dans la vidéo, Romuald transfère 250 € de son compte courant vers Revolut. Les deux comptes sont disponibles, le total reste donc identique.",
           "Pour épargner, associe l’objectif au même transfert. Avec 100 € vers le livret, le courant baisse de 100 €, le livret et l’objectif gagnent 100 €. Le solde disponible baisse de 100 €, sans créer de dépense.",
           "Pour reprendre de l’épargne, ouvre Épargne → Retirer et saisis un montant positif. Vérifie que le livret est débité et le courant crédité.",
         ],

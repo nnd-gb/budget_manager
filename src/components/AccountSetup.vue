@@ -208,7 +208,7 @@ function submit() {
 h3 {
   margin: 0;
   font: 500 21px var(--display);
-  letter-spacing: -0.03em;
+  letter-spacing: -0.012em;
 }
 h3:focus {
   outline: none;
